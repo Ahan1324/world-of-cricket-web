@@ -57,13 +57,14 @@ import saves as SAVES  # noqa: E402  (save slots)
 import start_world as SW  # noqa: E402  (the prebuilt starting world)
 import team_preview as TP  # noqa: E402  (the start screen's team preview)
 import challenges as CHL  # noqa: E402  (daily challenges: catalogue, history)
+import challenge_board as BOARD  # noqa: E402  (web: global challenge stats and leaderboards)
 import support as SUP  # noqa: E402  (log file, bug reports, update notice)
 from engine import challenge as ECH  # noqa: E402
 
 HERE = GAME / "webapp"
 USER = "user"
 VERSION = "Beta 1.0"                              # the release, shown on the launcher
-API_VERSION = 12                                  # the page checks this to spot a server still running old code
+API_VERSION = 13                                  # the page checks this to spot a server still running old code
 # The hosted web version (CRICKET_WEB=1, webapp/wsgi.py): daily challenges only, for many players at once. No world or
 # saves; each player's history stays in his browser; the day is the player's own (challenges.use_day).
 WEB = os.environ.get("CRICKET_WEB", "").strip().lower() in ("1", "true", "yes", "on")
@@ -704,7 +705,8 @@ def crashed(e):
 
 
 WEB_ROUTES = {"index", "static", "status", "challenges_list", "challenge_start", "live_get", "live_cmd", "live_pick",
-              "live_aggr", "live_orders", "live_player", "live_balls", "live_h2h", "about", "bug_report", "update_check"}
+              "live_aggr", "live_orders", "live_player", "live_balls", "live_h2h", "about", "bug_report", "update_check",
+              "challenge_global", "challenge_name"}
 
 
 @app.before_request
@@ -1684,10 +1686,55 @@ def challenges_list():
     cat = CHL.catalog()
     tid = CHL.today_id()
     order = sorted(cat.values(), key=lambda c: (c.get("daily") or "", c["id"]))
+    coming = [c["daily"] for c in order if CHL.status(c) == "upcoming"]
+    if not CHL.unlocked():                             # a future day's challenge stays hidden until its day
+        order = [c for c in order if CHL.status(c) != "upcoming"]
     recent = [{k: v for k, v in r.items() if k not in ("log", "innings")} for r in rows][::-1][:40]
-    return jsonify(today=tid and CHL.brief(cat[tid], summ["by"]), all=[CHL.brief(c, summ["by"]) for c in order],
-                   summary={k: v for k, v in summ.items() if k != "by"}, recent=recent,
-                   share=CHL.config().get("share") or {}, date=CHL.today().isoformat(), unlocked=CHL.unlocked())
+    out = dict(today=tid and CHL.brief(cat[tid], summ["by"]), all=[CHL.brief(c, summ["by"]) for c in order],
+               summary={k: v for k, v in summ.items() if k != "by"}, recent=recent, next_daily=coming[0] if coming else None,
+               share=CHL.config().get("share") or {}, date=CHL.today().isoformat(), unlocked=CHL.unlocked(), board=WEB)
+    if WEB and tid:
+        me = BOARD.player_id(request.headers.get("X-Player"))
+        g = BOARD.challenge(cat[tid], me)
+        out["today_global"] = dict(players=g["players"], attempts=g["attempts"], me=g["me"],
+                                   sides={t: dict(name=v["name"], win_pct=v["win_pct"]) for t, v in g["sides"].items()})
+    return jsonify(out)
+
+
+@app.route("/api/challenges/global")
+def challenge_global():
+    """Web: a challenge's global stats and leaderboard (?id=), or the overall leaderboard (no id), with the
+    player's own place (X-Player) and name."""
+    if not WEB:
+        return jsonify(error="global stats are on the web version"), 404
+    me = BOARD.player_id(request.headers.get("X-Player"))
+    cat = CHL.catalog()
+    cid = request.args.get("id")
+    out = dict(name=BOARD.name_of(me), player=me)
+    if not cid:
+        shown = {k for k, c in cat.items() if CHL.unlocked() or CHL.status(c) != "upcoming"}
+        out.update(BOARD.overall(me, shown), kind="overall")
+        return jsonify(out)
+    ch = cat.get(cid)
+    if ch is None or (CHL.status(ch) == "upcoming" and not CHL.unlocked()):
+        return jsonify(error="unknown challenge"), 404
+    out.update(BOARD.challenge(ch, me), kind="challenge", id=cid, title=ch["title"], subtitle=ch.get("subtitle"),
+               daily=ch.get("daily"), status=CHL.status(ch))
+    return jsonify(out)
+
+
+@app.route("/api/challenges/name", methods=["POST"])
+def challenge_name():
+    """Web: {"name"}: the name the player shows on the leaderboards."""
+    if not WEB:
+        return jsonify(error="global stats are on the web version"), 404
+    me = BOARD.player_id(request.headers.get("X-Player"))
+    if not me:
+        return jsonify(error="this browser has no player id"), 400
+    try:
+        return jsonify(name=BOARD.set_name(me, (request.get_json(silent=True) or {}).get("name")))
+    except ValueError as e:
+        return jsonify(error=str(e)), 400
 
 
 @app.route("/api/challenge/start", methods=["POST"])
@@ -1707,6 +1754,7 @@ def challenge_start():
     seed = secrets.randbelow(2 ** 31)
     fid = f"ch-{ch['id']}-{seed}"
     day = CHL.today()
+    player = BOARD.player_id(request.headers.get("X-Player")) if WEB else None
     w, f = CHL.world(ch, fid), CHL.fixture(ch, side, fid)
     f["challenge"]["seed"] = seed
     fmt = ch["rules"]["skill_format"]
@@ -1728,6 +1776,11 @@ def challenge_start():
         f["status"] = "played"
         if not WEB:
             CHL.add_attempt(row)
+        elif player:
+            try:
+                BOARD.record(ch, side, player, out, day.isoformat())
+            except Exception as e:                     # the board never stops a result reaching the page
+                print(f"challenge board: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
     with CH_LOCK:
         if WEB:
             who = _who()

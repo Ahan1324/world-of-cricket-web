@@ -70,7 +70,13 @@ PP_PATH = ("odi",)                           # the par path in the powerplay no 
 # Setting a total, the plan reads the pitch only after the powerplay (ai_intent). Real full members' internationals
 # (tools/flow_report.py) lose more powerplay wickets on bowling pitches and fewer on roads; read in the powerplay too, the
 # plan had sides keep wickets on a slow pitch and go hard on a road there, so the pitch decided the powerplay both ways.
-NEW_BATTER = {True: 0.12, False: 0.05}        # limited / multi-day: a new batter plays himself in over his first balls (real
+# Tests: a good attack is met by losing wickets more than by stopping scoring (real Test run rates hardly move with the
+# attack: about 3 an over against the best). Digging in against the bowler (MD_THREAT_DOWN) and to see off the new ball
+# (MD_NEW_BALL, which comes on to the bat: flow.NEW_R) is small, and away from saving the match or the day's last overs
+# the plan is at most MD_DIG_MAX (a level) below home; before, the three stacked to level 1-2 against a strong attack
+# with a new ball, 1.5-2 an over.
+MD_THREAT_DOWN, MD_NEW_BALL, MD_DIG_MAX = 0.1, 0.05, 0.13
+NEW_BATTER = {True: 0.12, False: 0.05}       # limited / multi-day: a new batter plays himself in over his first balls (real
                                              # T20Is: out as often in his first 5 balls as later, so only a little below
                                              # home; his slow start is his confidence, flow.SETTLE_NEW; flow.played_in)
 
@@ -123,7 +129,7 @@ def ai_intent(st, striker, non_striker=None, plan: bool = False) -> float:
         else:                                  # chasing: the gear that gets there, on the same curve
             x += lo - F.home(fmt)
     else:
-        x += _md_intent(st, striker) - THREAT_DOWN * thr
+        x += _md_intent(st, striker, thr)
     if plan:                                   # a manager's batter comes in at the plan, playing in is his own choice
         return x
     return x - NEW_BATTER[st.limited] * (1 - F.played_in(fmt, _faced(st, striker)))
@@ -353,12 +359,19 @@ def save_weight(st) -> float:
     return min(1.0, dug / ov) ** 2 if lead_end < chase else 0.0
 
 
-def _md_intent(st, striker) -> float:
+def _seeing_out(st, striker) -> bool:
+    """Multi-day: the day's last three overs, with a new batter or the tail on strike."""
+    return 90 - (st.clock["balls"] % 540) / 6 <= 3 and (_faced(st, striker) < 10 or striker.pos >= 7)
+
+
+def _md_intent(st, striker, thr: float = 0.0) -> float:
+    """Multi-day: the AI's log gear against home from the match situation and the bowler's threat (thr), no
+    lower than MD_DIG_MAX below home unless it is batting for the draw or seeing out the day."""
     rr = md_run_rate(st.inn_no)
     ov_left = time_left(st.clock) / 6
-    day_left = 90 - (st.clock["balls"] % 540) / 6
     x = 0.0
     save = save_weight(st)
+    shut = bool(save)
     if save:
         x -= SAVE_DIG * save                                        # bat out time for the draw
     elif st.inn_no == 4 and st.target is not None:
@@ -366,6 +379,7 @@ def _md_intent(st, striker) -> float:
         ratio = need / max(1.0, rr * ov_left)
         if st.wkts >= 6 and ratio > 0.95:
             x -= 0.3                                                # too many down to chase it
+            shut = True
         elif ratio > 0.8 and st.wkts <= 5:
             x += 0.15                                               # gettable: go for it
     elif st.inn_no == 3 and st.declare_at is not None:
@@ -374,14 +388,16 @@ def _md_intent(st, striker) -> float:
             x += 0.3                                                # quick runs before a declaration
     elif st.inn_no in (1, 2) and st.clock["balls"] > 3 * 540 and st.runs > 350:
         x += 0.15
-    if day_left <= 3 and (_faced(st, striker) < 10 or striker.pos >= 7):
+    if _seeing_out(st, striker):
         x -= 0.15                                                   # see out the day
+        shut = True
     if st.recent_wkts(30) >= 2:
         x -= 0.05
-    x -= 0.3 * (st.ball_h - F.h_profile("test")[1])                 # see off the new ball
+    x -= MD_NEW_BALL * (st.ball_h - F.h_profile("test")[1])         # see off the new ball, a little
+    x -= MD_THREAT_DOWN * max(0.0, thr)
     if not save and st.wkts >= 7 and striker.pos < 7 and F.played_in(st.fmt, _faced(st, striker)) > 0.6:
         x += 0.15                                                   # the tail is in: the set batter takes it on
-    return x
+    return x if shut else max(x, -MD_DIG_MAX)
 
 
 def nightwatchman(st, order: list, nxt: int):

@@ -63,8 +63,8 @@ scale by the median gap between the game's values and the model's; his shown pro
 
 ## Daily challenges and testing
 
-A challenge with a `daily` date can be played on that day only (the launcher lists it as coming up before, and as
-played or missed after); one without a date can be played any day, and is today's on a day with no daily one.
+A challenge with a `daily` date can be played on that day only (before it, it is hidden: the launcher shows only the
+next one's date; after it, it is listed as played or missed); one without a date can be played any day, and is today's on a day with no daily one.
 To test them all, set environment variables before starting the game:
 
     set CRICKET_UNLOCK_CHALLENGES=1         (Windows cmd; PowerShell: $env:CRICKET_UNLOCK_CHALLENGES = "1")

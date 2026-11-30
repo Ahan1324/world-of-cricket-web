@@ -45,7 +45,11 @@ NEW_W = {"t20": 0.08, "odi": 0.2, "test": 0.25}    # log pace wickets per unit o
                                                  # the first fewest; ODIs: the first ten overs about a fifth more wickets
                                                  # than the middle overs at the same runs: openers bat at the middle
                                                  # overs' tempo with two out, tactics.PP_PATH, flow.CIRCLE_GEAR)
-REVERSE_H = 0.22               # multi-day: the ball reverses once it is this worn
+NEW_R = {"test": 0.15}   # log runs per unit of h above the innings' average ball (a design choice, Tests): a hard red ball
+                         # comes on to the bat and races away, a soft old one is hard to time and to get off the square
+                         # (new ball about +12%, an old ball about -3%; the second new ball brings runs as well as
+                         # wickets). Limited overs keep none: their first overs are the slowest (two new batters).
+REVERSE_H = 0.22              # multi-day: the ball reverses once it is this worn
 
 FIELD_REF = 5
 
@@ -156,10 +160,11 @@ def project_h(fmt: str, h: float, balls: int) -> float:
 
 
 def newness(fmt: str, h: float, pace: bool) -> tuple[float, float]:
-    """(log wickets, log runs) of the ball's condition: a hard new ball does more for the quicks. It does not
-    bring runs: real first overs are the slowest of an innings (two new batters, flow.SETTLE_NEW)."""
+    """(log wickets, log runs) of the ball's condition: a hard new ball does more for the quicks. In limited overs
+    it does not bring runs (real first overs are the slowest of an innings: two new batters, flow.SETTLE_NEW); in
+    Tests it comes on to the bat and a soft old ball is hard to score off (NEW_R), off every bowler."""
     d = h - h_profile(fmt)[1]
-    return (NEW_W.get(fmt, 0.25) * d if pace else 0.0), 0.0
+    return (NEW_W.get(fmt, 0.25) * d if pace else 0.0), NEW_R.get(fmt, 0.0) * d
 
 
 def swing_weight(fmt: str, h: float) -> float:

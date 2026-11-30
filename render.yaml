@@ -7,8 +7,14 @@ services:
     startCommand: gunicorn --chdir webapp wsgi:app --workers 1 --threads 32 --timeout 120 --bind 0.0.0.0:$PORT
     healthCheckPath: /api/status
     autoDeploy: true
+    disk:
+      name: board
+      mountPath: /var/data
+      sizeGB: 1
     envVars:
       - key: CRICKET_WEB
         value: "1"
+      - key: CRICKET_BOARD_DB
+        value: /var/data/challenge_board.db
       - key: PYTHON_VERSION
         value: "3.14.6"

@@ -6,8 +6,8 @@ The catalogue is every challenge file shipped with the game (data/challenges/*.j
 challenges folder next to the saves (saves/challenges/, packaged: %LOCALAPPDATA%\\CricketManager\\saves\\challenges),
 where downloaded challenges go; a file there with a challenge's id and a higher `version` wins.
 
-A daily challenge (one with a `daily` date) can be played on that day only: before it, it is listed as coming up,
-after it as played or missed. One without a date is open every day, and on a day with no daily challenge one of
+A daily challenge (one with a `daily` date) can be played on that day only: before it, it is hidden (the launcher
+learns only the next one's date), after it it is listed as played or missed. One without a date is open every day, and on a day with no daily challenge one of
 those is today's, picked by the date (the same for everyone). For testing, CRICKET_UNLOCK_CHALLENGES=1 opens them
 all and CRICKET_TODAY=YYYY-MM-DD sets the day (environment variables, read on each request). On the web server
 (webapp/app.py WEB) the day is the player's own date, which the page sends with each request (use_day).

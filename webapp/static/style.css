@@ -1661,6 +1661,23 @@ tr.mineRow td { background: var(--sunWash); }
 .chGoal { margin-top: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-weight: 600; }
 .chShot { width: 100%; max-width: 900px; border-radius: 10px; border: 2px solid var(--line2); display: block; }
 .chHist td { vertical-align: middle; }
+.chGlobal { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line2); }
+.chGlobal b { color: #ffffff; }
+.chBoardBar { display: flex; justify-content: flex-end; margin: -6px 0 12px; }
+.chBoardBtn { margin-top: 8px; }
+.chStats.sm b { font-size: 20px; }
+.chSideStats { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 12px; }
+.chSideStat { display: flex; flex-direction: column; gap: 4px; }
+.chBarRow { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--line2); max-width: 420px; }
+.chBarRow i { display: block; min-width: 3px; }
+.chBarRow .o-win { background: #2340ff; } .chBarRow .o-tie { background: var(--sun); } .chBarRow .o-draw { background: var(--muted); } .chBarRow .o-loss { background: var(--orange); }
+.chDist { margin-bottom: 10px; }
+.chBoardWrap { margin: 6px 0 8px; max-height: 46vh; overflow: auto; }
+.chBoard tr.me td { background: var(--mine); font-weight: 700; }
+.chBoard tr.gap td { border-top: 2px dashed var(--line2); }
+.chName { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-top: 14px; }
+.chName label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.chBoardNav { display: flex; gap: 8px; margin-top: 12px; }
 @media (max-width: 700px) { .chStats { grid-template-columns: repeat(2, 1fr); } }
 .lnVersion { margin-top: 8px; font: 700 11px/1 var(--mono); letter-spacing: .08em; color: var(--muted); }
 
@@ -1703,3 +1720,44 @@ tr.mineRow td { background: var(--sunWash); }
 /* the web version: the launcher's link to the full game is a link styled as its Continue button */
 a.lnGo { text-decoration: none; box-sizing: border-box; }
 a.lnGo .saveIcon svg { width: 22px; height: 22px; }
+/* ...and a plain note on it under the challenge list and after a challenge's result */
+.chFull { margin-top: 26px; padding: 16px 18px; border: 2px solid var(--line2); border-radius: 14px; background: rgba(255, 255, 255, .02); }
+.chFull p { margin: 0 0 10px; font-size: 14px; line-height: 1.55; color: var(--ink2); max-width: 680px; }
+.chFull .btnGo { display: inline-flex; margin-top: 4px; text-decoration: none; }
+.chPlug { margin: 12px 0 0; max-width: 640px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.chPlug a { color: var(--sun); font-weight: 700; white-space: nowrap; }
+
+/* the domestic game's rules as a control panel (org.js rulesPanel): switches, choices and steppers; planned changes marked */
+.ctlHead { font: 700 10.5px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+.compCards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.compCard { border: 2px solid var(--edge); border-radius: 12px; padding: 12px; background: var(--panel); }
+.compCard.isOff { background: var(--raise); border-color: var(--line2); }
+.compCard .ch { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.compCard .ch b { font: 800 16px/1.1 var(--display); }
+.ctlCols { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 0 24px; }
+.ctl { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 8px 6px; border-top: 1px solid var(--line); border-left: 3px solid transparent; }
+.ctl .cl { font-size: 13px; font-weight: 600; }
+.ctl .cc { justify-self: end; display: flex; align-items: center; gap: 6px; }
+.ctl .cn { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; }
+.ctl .cn .was { color: var(--muted); text-decoration: line-through; }
+.ctl.chg { border-left-color: var(--sun); background: var(--sunWash); }
+.ctl.dim .cl { color: var(--faint); }
+.sw { display: inline-flex; align-items: center; gap: 7px; padding: 3px 9px 3px 3px; border-radius: 999px; font-size: 11.5px; font-weight: 800; box-shadow: none; }
+.sw i { width: 30px; height: 18px; border-radius: 999px; background: var(--line2); position: relative; transition: background .12s; }
+.sw i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #ffffff; transition: left .12s; }
+.sw.on i { background: var(--accent); }
+.sw.on i::after { left: 14px; }
+.sw:hover { transform: none; box-shadow: none; }
+.segSm button { padding: 5px 9px; font-size: 11.5px; }
+.seg button:disabled { opacity: .45; }
+.stepper { display: inline-flex; align-items: center; border: 2px solid var(--edge); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.stepper button { border: none; border-radius: 0; box-shadow: none; padding: 3px 10px; font-weight: 800; background: transparent; }
+.stepper button:hover:not(:disabled) { background: var(--raise); transform: none; box-shadow: none; }
+.stepper b { min-width: 44px; padding: 0 6px; text-align: center; font: 700 12.5px/1 var(--mono); white-space: nowrap; }
+.clubStrip { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 6px 10px; }
+.clubChip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; border: 1.5px solid var(--line2); font-size: 11.5px; font-weight: 600; }
+.clubChip.new { border: 1.5px dashed var(--accent); color: var(--accentText); background: var(--accentWash); }
+.clubChip.closing { border-color: var(--orange); background: var(--orangeWash); color: var(--orangeText); text-decoration: line-through; }
+.ctlBar { position: sticky; bottom: 0; display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 10px 12px; border-top: 2px solid var(--line); background: var(--panel); z-index: 2; }
+.ctlBar > div { flex: 1; font-size: 13px; }
+.ctlBar.live { border: 2px solid var(--edge); border-radius: 12px; box-shadow: 3px 3px 0 var(--shadowC); }

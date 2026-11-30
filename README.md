@@ -16,6 +16,14 @@ the site links to it.
 - A player holds at most two matches at once. A match nobody has looked at for 40 minutes is closed (10 minutes once
   it is finished), and the server takes at most 300 matches at once (`CRICKET_WEB_MAX_MATCHES` changes that).
 - Bug reports from the site go to the server's log as a line starting with `BUG REPORT`.
+- A challenge for a future day is hidden until its day: the site shows only the date the next one opens.
+- **Global stats and leaderboards.** Every match the server finishes is recorded (`webapp/challenge_board.py`), so
+  the numbers come from matches really played. Each browser gets a random player id and can choose a name. A
+  challenge's leaderboard ranks each player's best stars, then the fewest attempts to reach them, then who got there
+  first, counting only attempts on the challenge's own day; the global leaderboard adds up best stars over all daily
+  challenges. The records live in a SQLite file on a small persistent disk (`render.yaml`: 1 GB at `/var/data`,
+  `CRICKET_BOARD_DB`), which keeps them through redeploys. Players are anonymous, so someone who clears their browser
+  starts as a new player.
 
 ## Putting it online the first time
 
@@ -37,7 +45,8 @@ the site links to it.
    GitHub Desktop works too: choose "Add an existing repository", pick `dist/web`, then publish it.
 4. **Create the service on Render.** Sign in at render.com with GitHub. Choose **New > Blueprint**, pick the
    repository, and Render reads `render.yaml`: one web service on the **Starter** plan ($7 a month, always on, so
-   there is no wake-up wait). Approve it, and the first deploy takes a few minutes.
+   there is no wake-up wait) with a 1 GB disk for the leaderboards (about $0.25 a month). Approve it, and the first
+   deploy takes a few minutes.
 5. **Open the site.** Render shows the address, for example `https://world-of-cricket.onrender.com`. Share cards
    made on the site link to this address, so a friend who sees one can play straight away.
 6. **Optional: your own domain.** In the service's Settings, add a custom domain and follow Render's DNS steps.

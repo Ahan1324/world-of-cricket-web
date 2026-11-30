@@ -158,6 +158,7 @@ async function boardView(_, tk) {
     },
     proposals: () => {
       const open = d.proposals.filter(p => p.status === "open"), past = d.proposals.filter(p => p.status !== "open");
+      const other = d.scopes.filter(s => !s.scope.startsWith("domestic:")), dom = d.scopes.some(s => s.scope.startsWith("domestic:"));
       const sure = c => c == null ? "" : c < 0.34 ? "open to persuasion" : c < 0.67 ? "leaning" : "firm";
       const motion = p => {
         const S = vstate("motion" + p.id, { all: false });
@@ -182,11 +183,12 @@ async function boardView(_, tk) {
         <section class="panel pad s5"><div class="ph">Raise a motion</div>
           <p class="sub2">Cricket's rules are decided by its bodies: the ICC (every board; the Big Three's votes count most), each board's domestic game (the board holds half the vote, its clubs share the rest) and each league (its board and franchises).
           A motion is raised in the first ${d.open_weeks} weeks of the season and decided at the start of the next by weighted vote. Lobby members to turn their votes: the surer they are and the bigger their vote, the more it costs.</p>
-          ${d.motions_open ? proposeForm(d.scopes) : `<div class="empty">Motions open again at the start of next season (this is week ${d.season_week} of the season).</div>`}</section></div>`;
+          ${dom ? `<p class="sub2">Your domestic game's rules are changed on the <a data-nav="domestic">Domestic</a> page's control panel.</p>` : ""}
+          ${!d.motions_open ? `<div class="empty">Motions open again at the start of next season (this is week ${d.season_week} of the season).</div>` : other.length || !dom ? proposeForm(other) : ""}</section></div>`;
       $$("[data-vote]").forEach(b => b.onclick = () => { const [id, v] = b.dataset.vote.split("|"); order("vote", { team: d.team, id, vote: v }).then(refresh); });
       $$("[data-lobby]").forEach(b => b.onclick = () => { const [id, target, side] = b.dataset.lobby.split("|"); order("lobby", { team: d.team, id, target, side }).then(refresh); });
       $$("[data-allm]").forEach(b => b.onclick = () => { const S = vstate("motion" + b.dataset.allm, { all: false }); S.all = !S.all; saveUI(); T.proposals(); });
-      if (d.motions_open) bindProposeForm(d);
+      if (d.motions_open) bindProposeForm({ ...d, scopes: other });
     },
     tours: () => {
       $("#bBody").innerHTML = `<div class="grid"><section class="panel pad s7"><div class="ph">Series proposals</div>
@@ -707,29 +709,168 @@ async function domesticView(_, tk) {
       <div class="grid">${setupPanel(d.setup)}</div>`;
     bindPending(); bindSetup(d.setup); return;
   }
-  const comp = { fc: "First-class", la: "List A", t20: "T20" };
   const b = await api("/api/org/board");
   if (stale(tk)) return;
   $("#view").innerHTML = `${pendingPanel(b.pending)}<div class="pageHead"><div><h1>${esc(d.board_name)} domestic game</h1><div class="sub">${d.mine ? "Changes are motions: you hold half the vote, your clubs share the rest; raised in the first weeks of the season, decided at the start of the next." : "Run by the board with its clubs: raise a motion in the first weeks of the season; the board holds half the vote, the clubs share the rest."}</div></div></div>
-    <div class="grid">${scoutingPanel(d.scouting)}<section class="panel pad s6"><div class="ph">Structure</div><table class="t"><tbody>
-      ${Object.entries(d.matches).map(([k, n]) => { const w = d.windows[k];
-        return `<tr><td>${comp[k]}</td><td class="num">${n ? `${n} matches a club` : `<span class="faint">off</span>`}</td><td class="sub2">${n ? `${w.first} – ${w.last} (weeks ${w.start}–${w.end})` : `weeks ${w.start}–${w.end} if played`}${k !== "fc" && n ? ` · finals: ${esc(d.finals[k] || "semis")}` : ""}${d.founded[k] ? ` · founded ${d.founded[k]}` : ""}</td></tr>`; }).join("")}
-      <tr><td>Clubs</td><td class="num">${d.clubs.length}</td><td class="sub2">${d.clubs_target != null ? `${d.clubs_target} from the new year` : ""}</td></tr>
-      <tr><td>Professional contracts</td><td class="num">${d.squad_size} a club</td><td></td></tr>
-      <tr><td>Domestic level</td><td class="num">${d.level.toFixed(3)}</td><td class="sub2">started at ${d.level_start.toFixed(3)}: investment and stars playing at home lift it</td></tr>
-      <tr><td>Selection pathway</td><td class="num">${d.pathway || "none"}</td><td class="sub2">domestic matches before a national debut</td></tr>
-      <tr><td>Overseas places</td><td class="num">${d.overseas_slots}</td><td></td></tr>
-      <tr><td>Internationals during the home league</td><td class="num">${d.plays_during_home_league ? "yes" : "no"}</td><td></td></tr>
-      <tr><td>Grants to clubs</td><td class="num">${money(d.grants)}</td><td class="sub2">set in Finances</td></tr>
-      <tr><td>NOC policy</td><td colspan="2" class="sub2">${d.leagues.map(lg => `${lg.toUpperCase()}: ${esc(d.noc[lg] || d.noc.default)}`).join(" · ")}</td></tr></tbody></table></section>
-    <section class="panel pad s6"><div class="ph">Propose a change</div>${proposeForm(b.scopes.filter(s => s.scope.startsWith("domestic:")))}</section>
+    <div class="grid">${scoutingPanel(d.scouting)}<section class="panel pad s12" id="domRules"></section>
     ${setupPanel(d.setup)}
     <section class="panel pad s12"><div class="ph">Clubs</div>${d.placeholders ? `<p class="sub2"><span class="chip warn">Stand-ins</span> ${d.placeholders} players are temporary stand-ins for domestic players the data do not have yet (weak, generated); they leave when the data are added.</p>` : ""}
       <table class="t"><thead><tr><th>Club</th><th class="num">Players</th><th class="num">Stand-ins</th><th class="num">Cash</th><th>Facilities</th><th>Academy</th><th class="num">Fans</th></tr></thead><tbody>
       ${d.clubs.map(c => `<tr><td>${badge(c.id, c.name, "sm")} ${esc(c.name)}</td><td class="num">${c.players}</td><td class="num">${c.placeholders || ""}</td><td class="num ${c.cash < 0 ? "loss" : ""}">${money(c.cash)}</td>
         <td>${bar(c.facilities)} ${c.facilities}</td><td>${bar(c.academy)} ${c.academy}</td><td class="num">${c.fans?.toFixed ? c.fans.toFixed(0) : c.fans}</td></tr>`).join("")}</tbody></table></section></div>`;
   bindPending(); bindSetup(d.setup); bindScouting();
-  bindProposeForm({ ...b, scopes: b.scopes.filter(s => s.scope.startsWith("domestic:")) });
+  rulesPanel(d, b);
+}
+
+// The domestic game's rules as a control panel. Every control starts at the rule as it stands; what the manager changes
+// is a plan (kept in the UI state, so it survives leaving the page) that is raised as motions, one a rule, in one go.
+const DOM_COMPS = [["fc", "First-class"], ["la", "List A"], ["t20", "T20"]];
+const NOC_LABEL = { always: "Always", no_clash: "No clash", core_no_clash: "Core: no clash", never: "Never" };
+const NOC_TIP = { always: "every player may go", no_clash: "only if he misses no national duty",
+  core_no_clash: "core players only if they miss no national duty, the rest always", never: "no one goes" };
+const FINALS_LABEL = { none: "League only", final: "Final", semis: "Semis and final" };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const weekMonth = w => MONTHS[Math.min(11, Math.floor((w - 1) * 7 / 30.44))];
+function domRuleLabel(rule, d) {
+  const [a, k] = rule.split(".");
+  const comp = Object.fromEntries(DOM_COMPS)[k];
+  if (a === "matches") return `${comp}: matches a club`;
+  if (a === "finals") return `${comp}: finals`;
+  if (a === "start") return `${comp}: first week`;
+  if (a === "end") return `${comp}: last week`;
+  if (a === "noc") return `NOCs for the ${d.league_names[k] || k.toUpperCase()}`;
+  return { clubs: "Clubs", squad_size: "Professional contracts a club", overseas_slots: "Overseas places a club",
+    pathway_min_domestic: "Selection pathway", max_foreign_leagues: "Foreign leagues a player",
+    plays_during_home_league: "Internationals during the home league", "match.format": "T20: format",
+    "match.impact_player": "T20: Impact Player" }[rule] || rule;
+}
+function domRuleShow(rule, v) {
+  const a = rule.split(".")[0];
+  if (a === "matches") return v ? `${v} matches` : "off";
+  if (a === "finals") return FINALS_LABEL[v] || v;
+  if (a === "start" || a === "end") return `week ${v} (${weekMonth(v)})`;
+  if (a === "noc") return NOC_LABEL[v] || v;
+  if (rule === "plays_during_home_league") return v ? "allowed" : "not allowed";
+  if (rule === "match.impact_player") return v ? "on" : "off";
+  if (rule === "match.format") return v === "hundred" ? "100 balls" : "20 overs";
+  if (rule === "pathway_min_domestic") return v ? `${v} matches` : "none";
+  return String(v);
+}
+const PRICES = new Map();
+function rulesPanel(d, b) {
+  const box = $("#domRules"), sid = "domestic:" + d.board;
+  const scope = (b.scopes || []).find(s => s.scope === sid);
+  const R = Object.fromEntries((scope ? scope.rules : []).map(r => [r.rule, r]));
+  const S = vstate("domrules-" + d.board, { draft: {} });
+  const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+  const cur = rule => R[rule] ? R[rule].current : undefined;
+  const val = rule => rule in S.draft ? S.draft[rule] : cur(rule);
+  const open = Object.fromEntries(b.proposals.filter(p => p.status === "open" && p.scope === sid).map(p => [p.rule, p]));
+  const queued = Object.fromEntries((b.pending || []).filter(p => p.kind === "proposal" && p.item.scope === sid).map(p => [p.item.rule, p.item]));
+  const busy = rule => !R[rule] || open[rule] || queued[rule];
+  for (const r of Object.keys(S.draft)) if (busy(r) || same(S.draft[r], cur(r))) delete S.draft[r];   // the world moved on since it was planned
+  PRICES.clear();
+  const on = k => (val("matches." + k) || 0) > 0;
+  const off = rule => { const k = rule.split(".")[1]; return /^(finals|start|end)\./.test(rule) && !on(k) || rule.startsWith("match.") && !on("t20"); };
+  const dis = rule => !scope || busy(rule) || off(rule) ? "disabled" : "";
+  const key = rule => `${rule}|${JSON.stringify(val(rule))}`;
+
+  const sw = (rule, isOn, to) => `<button class="sw ${isOn ? "on" : ""}" role="switch" aria-checked="${isOn}" data-set="${rule}" data-v='${JSON.stringify(to)}' ${dis(rule)}><i></i><span>${isOn ? "On" : "Off"}</span></button>`;
+  const seg = (rule, opts, labels, tips = {}) => `<div class="seg segSm">${opts.map(o => `<button data-set="${rule}" data-v='${JSON.stringify(o)}' class="${same(o, val(rule)) ? "on" : ""}" title="${esc(tips[o] || "")}" ${dis(rule)}>${esc(labels[o] ?? String(o))}</button>`).join("")}</div>`;
+  const step = (rule, fmt = v => v) => { const r = R[rule] || {}, v = val(rule);
+    return `<span class="stepper"><button data-step="${rule}" data-d="-1" ${dis(rule) || (v <= r.min ? "disabled" : "")} aria-label="less">−</button><b>${fmt(v)}</b><button data-step="${rule}" data-d="1" ${dis(rule) || (v >= r.max ? "disabled" : "")} aria-label="more">+</button></span>`; };
+  const note = rule => {
+    if (open[rule]) { const p = open[rule]; return `<span class="chip warn" title="Decided at the start of next season">Vote under way: ${esc(domRuleShow(rule, p.value))} · ${Math.round(100 * p.yes)}% yes</span>`; }
+    if (queued[rule]) return `<span class="chip acc">Raised tomorrow: ${esc(domRuleShow(rule, queued[rule].value))}</span>`;
+    if (!(rule in S.draft)) return "";
+    const pr = PRICES.get(key(rule));
+    return `<span class="was">now ${esc(domRuleShow(rule, cur(rule)))}</span>
+      ${!pr ? `<span class="faint">pricing…</span>` : pr.err ? `<span class="loss">${esc(pr.err)}</span>`
+        : `<span class="mono">◆${Math.round(pr.cost)}</span><span class="sub2">about ${Math.round(100 * pr.lean)}% would back it${pr.lean > pr.need ? "" : `; it needs more than ${Math.round(100 * pr.need)}%`}</span>`}
+      <button class="sm ghost" data-undo="${rule}">Undo</button>`;
+  };
+  const row = (rule, control, hint = "") => R[rule] || open[rule] ? `<div class="ctl ${rule in S.draft ? "chg" : ""} ${off(rule) ? "dim" : ""}">
+    <div class="cl">${esc(domRuleLabel(rule, d))}${hint ? `<div class="sub2">${hint}</div>` : ""}</div><div class="cc">${control}</div>
+    ${note(rule) ? `<div class="cn">${note(rule)}</div>` : ""}</div>` : "";
+
+  const compCard = ([k, name]) => {
+    const w = d.windows[k], moved = ["start." + k, "end." + k].some(r => r in S.draft);
+    const when = on(k) ? (moved ? `weeks ${val("start." + k)}–${val("end." + k)} from next year` : `${w.first} – ${w.last}`) : "not played";
+    const matches = "matches." + k, typ = d.typical[k] || Math.round((R[matches]?.max || 10) / 2);
+    return `<div class="compCard ${on(k) ? "" : "isOff"}"><div class="ch"><div><b>${name}</b><div class="sub2">${esc(when)}${d.founded[k] ? ` · founded ${d.founded[k]}` : ""}</div></div>
+        ${R[matches] ? sw(matches, on(k), on(k) ? 0 : typ) : ""}</div>
+      ${row(matches, step(matches, v => v || "off"))}
+      ${k !== "fc" ? row("finals." + k, seg("finals." + k, R["finals." + k]?.options || [], FINALS_LABEL)) : ""}
+      ${row("start." + k, step("start." + k, v => `wk ${v} · ${weekMonth(v)}`))}
+      ${row("end." + k, step("end." + k, v => `wk ${v} · ${weekMonth(v)}`))}
+      ${k === "t20" ? row("match.format", seg("match.format", ["t20", "hundred"], { t20: "20 overs", hundred: "100 balls" }))
+        + row("match.impact_player", sw("match.impact_player", !!val("match.impact_player"), !val("match.impact_player"))) : ""}</div>`;
+  };
+  const clubStrip = () => {   // the clubs as planned: new ones added, the likeliest to close (fewest fans) marked
+    const now = d.clubs.length, to = val("clubs") ?? now;
+    const closing = [...d.clubs].sort((x, y) => (x.fans || 0) - (y.fans || 0)).slice(0, Math.max(0, now - to)).map(c => c.id);
+    return d.clubs.map(c => `<span class="clubChip ${closing.includes(c.id) ? "closing" : ""}" title="${closing.includes(c.id) ? "Likely to close (the newest club closes first, else the one with fewest fans); its players become free agents" : ""}">${badge(c.id, c.name, "sm")} ${esc(c.name)}</span>`).join("")
+      + Array.from({ length: Math.max(0, to - now) }, (_, i) => `<span class="clubChip new">+ New club ${i + 1}</span>`).join("");
+  };
+  const draw = () => {
+    const ch = Object.keys(S.draft), pr = ch.map(r => PRICES.get(key(r))), errs = pr.filter(p => p && p.err).length;
+    const clubsTo = val("clubs") ?? d.clubs.length;
+    const total = pr.reduce((s, p) => s + (p && !p.err ? p.cost : 0), 0), ready = ch.length && pr.every(p => p) && !errs;
+    box.innerHTML = `<div class="ph">Rules of the domestic game ${scope ? `<span class="sub2">your vote ${(100 * scope.my_share).toFixed(1)}% of ${scope.members} members</span>` : ""}</div>
+      <p class="sub2">Flip a switch, pick an option or step a number to plan a change. Each change is raised as its own motion, decided by vote at the start of next season and in force from then on (dates and clubs from the next calendar year).
+      ${b.motions_open ? `Motions can be raised until week ${b.open_weeks} of the season (this is week ${b.season_week}).` : `Motions open again at the start of next season (this is week ${b.season_week}); your plan is kept until then.`}
+      Domestic level ${d.level.toFixed(3)} (started at ${d.level_start.toFixed(3)}) · grants to clubs ${money(d.grants)}, set in <a data-nav="finances">Finances</a>.</p>
+      ${scope ? "" : `<div class="empty">Your side has no vote in this domestic game.</div>`}
+      <div class="ctlHead">Competitions</div><div class="compCards">${DOM_COMPS.map(compCard).join("")}</div>
+      <div class="ctlCols"><div><div class="ctlHead">Clubs</div>
+          ${row("clubs", `${step("clubs")} <button class="sm ghost" data-step="clubs" data-d="1" ${dis("clubs") || (clubsTo >= (R.clubs?.max ?? 99) ? "disabled" : "")}>Add a club</button>`, d.clubs_target != null ? `${d.clubs_target} from the new year` : "new clubs get a generated squad; the newest club, else the one with fewest fans, closes")}
+          <div class="clubStrip">${clubStrip()}</div>
+          ${row("squad_size", step("squad_size"), "the intake keeps clubs at this size")}
+          ${row("overseas_slots", step("overseas_slots"))}</div>
+        <div><div class="ctlHead">Players and the national side</div>
+          ${row("pathway_min_domestic", step("pathway_min_domestic", v => v || "none"), "domestic matches last season before a national debut")}
+          ${row("plays_during_home_league", sw("plays_during_home_league", !!val("plays_during_home_league"), !val("plays_during_home_league")), "whether national duty may clash with the home franchise league")}
+          ${row("max_foreign_leagues", step("max_foreign_leagues"), "franchise leagues abroad a player may play in a year")}
+          ${d.leagues.map(lg => row("noc." + lg, seg("noc." + lg, R["noc." + lg]?.options || [], NOC_LABEL, NOC_TIP))).join("")}</div></div>
+      <div class="ctlBar ${ch.length ? "live" : ""}"><div>${ch.length ? `<b>${ch.length} change${ch.length > 1 ? "s" : ""}</b> · ◆${Math.round(total)} to raise (you hold ◆${Math.round(b.influence)})${errs ? ` · <span class="loss">${errs} cannot be raised as set</span>` : ""}`
+        : `<span class="sub2">No changes planned.</span>`}</div>
+        <button class="ghost" id="drDiscard" ${ch.length ? "" : "disabled"}>Discard</button>
+        <button class="go" id="drGo" ${ready && b.motions_open && total <= b.influence ? "" : "disabled"}>${ch.length > 1 ? `Raise ${ch.length} motions` : "Raise the motion"}</button></div>`;
+    bind();
+  };
+  const set = (rule, v) => {
+    if (same(v, cur(rule))) delete S.draft[rule]; else S.draft[rule] = v;
+    if (rule.startsWith("matches.") && !v) for (const r of Object.keys(S.draft)) if (off(r)) delete S.draft[r];   // nothing to change in a competition switched off
+    saveUI(); draw(); price();
+  };
+  const bind = () => {
+    $$("#domRules [data-set]").forEach(x => x.onclick = () => set(x.dataset.set, JSON.parse(x.dataset.v)));
+    $$("#domRules [data-step]").forEach(x => x.onclick = () => { const r = R[x.dataset.step];
+      set(r.rule, Math.max(r.min, Math.min(r.max, (val(r.rule) || 0) + +x.dataset.d))); });
+    $$("#domRules [data-undo]").forEach(x => x.onclick = () => set(x.dataset.undo, cur(x.dataset.undo)));
+    $("#drDiscard").onclick = () => { S.draft = {}; saveUI(); draw(); };
+    $("#drGo").onclick = raise;
+  };
+  const price = () => Object.keys(S.draft).forEach(async rule => {
+    const k = key(rule);
+    if (PRICES.has(k)) return;
+    PRICES.set(k, null);
+    try { const c = await api(`/api/org/proposal_cost?scope=${encodeURIComponent(sid)}&rule=${encodeURIComponent(rule)}&value=${encodeURIComponent(JSON.stringify(val(rule)))}`);
+      PRICES.set(k, { cost: c.cost, lean: c.lean_yes, need: c.need }); } catch (e) { PRICES.set(k, { err: e.message }); }
+    if (key(rule) === k) draw();
+  });
+  const raise = async () => {
+    const bad = [];
+    $("#drGo").disabled = true;
+    for (const [rule, value] of Object.entries(S.draft)) {
+      try { await api("/api/org/order", { kind: "proposal", item: { team: b.team, scope: sid, rule, value } }); delete S.draft[rule]; }
+      catch (e) { bad.push(`${domRuleLabel(rule, d)}: ${e.message}`); }
+    }
+    saveUI();
+    toast(bad.length ? `<b>Not all raised:</b> ${esc(bad.join("; "))}` : `<b>Queued:</b> the motions are raised tomorrow.`, 3500);
+    refresh();
+  };
+  draw(); price();
 }
 
 // ═══ STADIUM ═════════════════════════════════════════════════════════════════════════════════════════════════════════

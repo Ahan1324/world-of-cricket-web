@@ -1102,6 +1102,10 @@ def domestic():
         windows[k] = dict(start=wd[0], end=wd[1], first=day_text(dict(season=ws[0][0], week=ws[0][1], day=1)),
                           last=day_text(dict(season=ws[-1][0], week=ws[-1][1], day=7)), weeks=len(ws))
     B = w.ftp_config["boards"].get(b, {})
+    typical = {}                                      # the size a competition switched back on starts at: the boards' median
+    for k in ("fc", "la", "t20"):
+        ns = sorted(x["matches"].get(k, 0) for x in w.lifecycle_config["domestic"].values() if x.get("matches", {}).get(k, 0) > 0)
+        typical[k] = ns[len(ns) // 2] if ns else None
     scouting = None
     if me.kind == "domestic":
         from engine.lifecycle.scouting import settings as SCS
@@ -1116,7 +1120,8 @@ def domestic():
                    overseas_slots=PR.current(w, f"domestic:{b}", "overseas_slots"), clubs=clubs, windows=windows,
                    clubs_target=d.get("clubs_target"), founded=d.get("founded", {}), placeholders=sum(c["placeholders"] for c in clubs),
                    disabled=w.meta.get("domestic_disabled", {}).get(b, {}), leagues=sorted(w.ftp_config["leagues"]),
-                   grants=money(w.orgs[b]["budget"].get("domestic_grants", 0)), setup=setup, scouting=scouting)
+                   grants=money(w.orgs[b]["budget"].get("domestic_grants", 0)), setup=setup, scouting=scouting, typical=typical,
+                   league_names={lg: H["comp_name"](w, lg) for lg in w.ftp_config["leagues"]})
 
 
 # ── a player and the manager's side ──────────────────────────────────────────

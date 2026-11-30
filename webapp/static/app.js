@@ -140,10 +140,21 @@ function bindNums() {
 
 // every request to the game's server says what day it is where the player is (the web version's daily challenge)
 const LOCAL_DAY = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+// and, for the web version's leaderboards, which player this browser is (a random id kept in its storage)
+const PLAYER_ID = (() => {
+  try {
+    let id = localStorage.getItem("cm.player.id");
+    if (!id || !/^[A-Za-z0-9-]{8,64}$/.test(id)) {
+      id = crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
+      localStorage.setItem("cm.player.id", id);
+    }
+    return id;
+  } catch (e) { return ""; }
+})();
 {
   const raw = window.fetch.bind(window);
   window.fetch = (u, o = {}) => typeof u === "string" && u.startsWith("/api/")
-    ? raw(u, Object.assign({}, o, { headers: Object.assign({}, o.headers || {}, { "X-Local-Date": LOCAL_DAY() }) })) : raw(u, o);
+    ? raw(u, Object.assign({}, o, { headers: Object.assign({}, o.headers || {}, { "X-Local-Date": LOCAL_DAY() }, PLAYER_ID ? { "X-Player": PLAYER_ID } : {}) })) : raw(u, o);
 }
 // the hosted web version (webapp/app.py WEB): challenges only, the history kept in this browser
 let WEB = false, WEB_SHARE = {};
@@ -372,7 +383,7 @@ function header() {
 // ── boot & start screen ─────────────────────────────────────────────────────────────────────────────────────
 async function boot() {
   const s = await api("/api/status");
-  if ((s.api || 0) < 12) {     // the page was updated but the Python server is still running the old code
+  if ((s.api || 0) < 13) {     // the page was updated but the Python server is still running the old code
     document.body.insertAdjacentHTML("afterbegin", `<div style="position:fixed;inset:0 0 auto 0;z-index:100;padding:12px 18px;background:var(--bad);color:#fff;font-weight:600">
       The game server is running old code. Stop it and start it again (python webapp/app.py), then reload this page.</div>`);
   }
@@ -431,9 +442,10 @@ function showWeb() {
   get.classList.toggle("hidden", !dl);
   if (dl) get.innerHTML = `<a class="lnGo" id="lnGetGame" href="${esc(dl)}" target="_blank" rel="noopener">
       <span class="saveIcon">${icon("home")}</span>
-      <span class="lnGoText"><span class="lnGoLabel">Get the full game</span><span class="lnGoSub">Manage any side in world cricket</span></span>
+      <span class="lnGoText"><span class="lnGoLabel">Get the full game</span><span class="lnGoSub">A free cricket manager for Windows</span></span>
       <span class="lnArrow">→</span></a>`;
-  $(".lnFoot").firstChild.textContent = "A real match every day, played in your browser. The full game is a download for Windows.";
+  $(".lnFoot").firstChild.textContent = "The daily challenge is one part of The World of Cricket, a free cricket management game for Windows. "
+    + "In the full game you run a side for a whole career, and you can captain any of its matches the way you captain this one.";
   $$("#startTabs button").forEach(b => b.onclick = () => startTab(b.dataset.t));
   $("#bugLink").onclick = e => { e.preventDefault(); openReport(); };
   startTab("challenges");
@@ -1823,6 +1835,7 @@ function liveClick(e) {
   if (t.dataset.chshare !== undefined) return chShare(LV.d.challenge.card);
   if (t.dataset.lbug !== undefined) return openReport();
   if (t.dataset.chagain !== undefined) return chPlay(LV.d.challenge.id, LV.d.challenge.side);
+  if (t.dataset.chboard !== undefined) return chBoard(t.dataset.chboard || null);
   if (t.dataset.lopt) { const [k, v] = t.dataset.lopt.split(":"); LV[k] = v === "1" ? true : v === "0" ? false : v; return lvDrawTable(LV.d); }
 }
 const lvBack = d => d && d.challenge ? "Back to challenges" : "Back to the game";
@@ -2747,14 +2760,17 @@ function lvHub(d) {
   box.classList.remove("hidden");
   const title = d.error ? "The match stopped" : d.done ? "Result" : q && q.kind === "toss" ? "You won the toss"
     : q && q.kind === "follow_on" ? "The follow-on" : H ? H.title : !d.innings.length ? "The toss" : "Match centre";
-  let lead = "", acts = "";
+  let lead = "", acts = "", plug = "";
   const C = d.challenge;
   if (d.error) { lead = esc(d.error); acts = `<button class="go big" data-lend>${lvBack(d)} ${icon("play")}</button><button class="ghost big" data-lbug>Report this</button>`; }
   else if (d.done && C && C.outcome) {
     lead = `<div class="verdict">${esc(d.result || "Match over")}</div>${chStars(C.outcome.stars, C.outcome.max_stars, "big")}
       ${C.outcome.line ? `<div class="chLine">${esc(C.outcome.line)}</div>` : ""}`;
-    acts = `<button class="go big" data-chshare>Share result ${icon("play")}</button><button class="ghost big" data-chagain>Play again as ${esc(C.side_name)}</button>
+    acts = `<button class="go big" data-chshare>Share result ${icon("play")}</button><button class="ghost big" data-chagain>Play again as ${esc(C.side_name)}</button>${WEB ? `<button class="ghost big" data-chboard="${esc(C.id)}">Leaderboard</button>` : ""}
       <button class="ghost big" data-lreview>Full scorecard and charts</button><button class="ghost big" data-lend>Back to challenges</button>`;
+    if (WEB && WEB_SHARE.download_url) plug = `<p class="chPlug">This match ran on the engine of The World of Cricket, a free cricket management game for Windows.
+      In the full game you pick the squads, bid at the auctions and captain your side through whole seasons.
+      <a href="${esc(WEB_SHARE.download_url)}" target="_blank" rel="noopener">Get the full game</a></p>`;
   }
   else if (d.done) {
     lead = `<div class="verdict">${esc(d.result || "Match over")}</div>${lvPotm(d)}`;
@@ -2788,7 +2804,7 @@ function lvHub(d) {
       ${lead ? `<div class="hubLead">${lead}</div>` : ""}
       ${info.length ? `<div class="sub2 hubInfo">${info.join(" · ")}</div>` : ""}
       ${rainBanner(d.rain_notes)}
-      ${acts ? `<div class="choiceBtns">${acts}</div>` : ""}
+      ${acts ? `<div class="choiceBtns">${acts}</div>` : ""}${plug}
       <div class="hubCols"><div>${d.innings.length ? `<div class="ph">Scorecard</div>${lvSummary(Object.assign({}, d, { result: null, chase: null }))}` : `<div class="sub2">No balls bowled yet.</div>`}</div>${pitch}</div>
     </div>`;
 }
@@ -4532,14 +4548,15 @@ async function drawChallenges() {
       <div class="chScores">${t.score.map(chScore).join(" · ")}</div>
       <p class="chSit">${esc(t.situation || "")}</p>${story(t)}
       <div class="chSides">${sideBtns(t)}</div>
-      <div class="chRec">${rec(t)}<span class="sub2">Each attempt is a fresh match: new weather, new luck.</span></div></div>`
-    : `<div class="empty">No challenge today.${d.all.find(c => c.status === "upcoming") ? ` The next opens ${chIso(d.all.find(c => c.status === "upcoming").daily)}.` : ""}</div>`;
+      <div class="chRec">${rec(t)}<span class="sub2">Each attempt is a fresh match: new weather, new luck.</span></div>${chGlobalLine(d.today_global, t)}</div>`
+    : `<div class="empty">No challenge today.${d.next_daily ? ` The next opens ${chIso(d.next_daily)}.` : ""}</div>`;
   const others = d.all.filter(c => !t || c.id !== t.id);
   const item = c => `<div class="chItem ${c.can_play ? "" : "locked"}">
       <div class="chItemHead"><b>${esc(c.title)}</b> ${c.status === "upcoming" ? `<span class="chip">Opens ${chIso(c.daily)}</span>` : c.status === "past" && !c.record ? `<span class="chip">Missed</span>` : rec(c)}</div>
       <div class="sub2">${esc(c.subtitle || "")}${c.daily && c.status !== "upcoming" ? ` · daily challenge ${chIso(c.daily)}` : ""}</div>
       ${c.status === "upcoming" && !d.unlocked ? "" : `<div class="sub2">${c.score.map(chScore).join(" · ")}</div>${story(c)}`}
-      ${c.can_play ? `<div class="chSides sm">${sideBtns(c)}</div>` : ""}</div>`;
+      ${c.can_play ? `<div class="chSides sm">${sideBtns(c)}</div>` : ""}
+      ${d.board && c.status !== "upcoming" ? `<button class="ghost sm chBoardBtn" data-chboard="${esc(c.id)}">Leaderboard</button>` : ""}</div>`;
   const group = (title, cs) => cs.length ? `<div class="ph" style="margin-top:22px">${title}</div><div class="chList">${cs.map(item).join("")}</div>` : "";
   const list = group("Coming up", others.filter(c => c.status === "upcoming"))
     + group("Any day", others.filter(c => c.status === "open"))
@@ -4548,11 +4565,72 @@ async function drawChallenges() {
       ${d.recent.map((r, i) => `<tr><td class="sub2">${esc(r.at)}</td><td>${esc(r.title)}</td><td>${esc(r.side_name)}</td><td><span class="fr ${r.outcome === "win" ? "W" : r.outcome === "loss" ? "L" : "D"}" title="${OUTCOME[r.outcome] || esc(r.outcome)}">${(r.outcome || "?")[0].toUpperCase()}</span> <span class="sub2">${esc(r.result)}</span></td>
         <td>${chStars(r.stars, r.max_stars)}</td><td>${r.card ? `<button class="ghost sm" data-chhist="${i}">Share</button>` : ""}</td></tr>`).join("")}</tbody></table></div>`
     : `<div class="sub2" style="margin-top:22px">Your finished challenges are kept ${WEB ? "in this browser" : "on this computer"} and listed here.</div>`;
-  box.innerHTML = `${d.unlocked ? `<div class="chTest">Test mode: every challenge is open (CRICKET_UNLOCK_CHALLENGES)${d.date ? ` · today is ${chIso(d.date)}` : ""}</div>` : ""}<div class="chStats"><div><b>${S.attempts}</b><span>played</span></div><div><b>${S.wins}</b><span>won</span></div>
-      <div><b>${S.stars}</b><span>stars</span></div><div><b>${S.streak}</b><span>day streak</span></div></div>${today}${list}${hist}`;
+  const dl = WEB && WEB_SHARE.download_url;
+  const full = dl ? `<div class="chFull"><div class="ph">The full game</div>
+      <p>These challenges come from The World of Cricket, a free cricket management game for Windows. You take charge of any side
+        in the world, from a Test nation to a T20 franchise or a domestic club, and run it day by day for as long as you like.
+        You pick the squads, sign players, bid at the auctions and keep the board happy, while every other side is run by the AI.</p>
+      <p>Any of your matches can be played ball by ball as captain, just as you play these, or simulated when you'd rather get on.</p>
+      <a class="btnGo" href="${esc(dl)}" target="_blank" rel="noopener">Download it free</a></div>` : "";
+  box.innerHTML =`${d.unlocked ? `<div class="chTest">Test mode: every challenge is open (CRICKET_UNLOCK_CHALLENGES)${d.date ? ` · today is ${chIso(d.date)}` : ""}</div>` : ""}<div class="chStats"><div><b>${S.attempts}</b><span>played</span></div><div><b>${S.wins}</b><span>won</span></div>
+      <div><b>${S.stars}</b><span>stars</span></div><div><b>${S.streak}</b><span>day streak</span></div></div>
+      ${d.board ? `<div class="chBoardBar"><button class="ghost sm" data-chboard="">Global leaderboard</button></div>` : ""}${today}${list}${hist}${full}`;
   $$("[data-chplay]", box).forEach(b => b.onclick = () => { const [id, side] = b.dataset.chplay.split("|"); chPlay(id, side); });
   $$("[data-chhist]", box).forEach(b => b.onclick = () => chShare(d.recent[+b.dataset.chhist].card));
+  $$("[data-chboard]", box).forEach(b => b.onclick = () => chBoard(b.dataset.chboard || null));
   if (WEB) setTimeout(() => { if (!$("#startChallenges").classList.contains("hidden")) tour("web"); }, 400);
+}
+// the web version: everyone's results on today's card, and the leaderboards (webapp/challenge_board.py)
+function chGlobalLine(g, t) {
+  if (!g) return "";
+  if (!g.players) return `<div class="chGlobal"><span class="sub2">Nobody has finished it yet today. Be the first on the leaderboard.</span>
+      <button class="ghost sm" data-chboard="${esc(t.id)}">Leaderboard</button></div>`;
+  const sides = Object.values(g.sides).filter(s => s.win_pct != null).map(s => `${esc(s.name)} won ${s.win_pct}%`).join(" · ");
+  return `<div class="chGlobal"><span class="sub2"><b>${g.players}</b> player${g.players === 1 ? "" : "s"}, <b>${g.attempts}</b> attempt${g.attempts === 1 ? "" : "s"}${sides ? ` · ${sides}` : ""}${g.me ? ` · you're <b>#${g.me.rank}</b>` : ""}</span>
+      <button class="ghost sm" data-chboard="${esc(t.id)}">Leaderboard</button></div>`;
+}
+async function chBoard(id) {
+  modal(`<div class="loading"><span class="spinner"></span></div>`);
+  let g;
+  try { g = await fresh(`/api/challenges/global${id ? `?id=${encodeURIComponent(id)}` : ""}`); }
+  catch (e) { $("#modalBody").innerHTML = `<div class="empty">The leaderboard didn't load: ${esc(e.message)}</div>`; return; }
+  const me = g.me, nm = g.name || "";
+  const head = g.kind === "overall"
+    ? `<div class="ph">Global leaderboard</div><div class="sub2">Each player's best stars in every daily challenge, played on its day, added up. Ties go to more challenges won, then fewer attempts.</div>`
+    : `<div class="ph">${esc(g.title)}</div><div class="sub2">${esc(g.subtitle || "")}${g.daily ? ` · daily challenge ${chIso(g.daily)}` : ""}</div>`;
+  let body = "";
+  if (g.kind === "challenge") {
+    const oc = s => ["win", "tie", "draw", "loss"].filter(o => s.outcomes[o]);
+    const sides = Object.values(g.sides).map(s => `<div class="chSideStat"><b>${esc(s.name)}</b>
+        ${s.attempts ? `<span class="chBarRow">${oc(s).map(o => `<i class="o-${o}" style="flex:${s.outcomes[o]}" title="${OUTCOME[o]}: ${s.outcomes[o]}"></i>`).join("")}</span>
+        <span class="sub2">${s.attempts} attempt${s.attempts === 1 ? "" : "s"} · won ${s.win_pct}% · ${oc(s).map(o => `${OUTCOME[o].toLowerCase()} ${s.outcomes[o]}`).join(", ")} · ${s.stars} stars on average</span>`
+        : `<span class="sub2">Not played yet</span>`}</div>`).join("");
+    const dist = Object.entries(g.best_stars), top = g.leaderboard[0] ? g.leaderboard[0].max_stars : 3;
+    body = `<div class="chStats sm"><div><b>${g.players}</b><span>players</span></div><div><b>${g.attempts}</b><span>attempts</span></div>
+        <div><b>${g.ranked}</b><span>on the board</span></div>
+        <div><b>${me ? "#" + me.rank : "–"}</b><span>your place</span></div></div>
+      <div class="chSideStats">${sides}</div>
+      ${dist.length ? `<div class="sub2 chDist">Best result per player: ${dist.map(([k, v]) => `${chStars(+k, top)} ${v}`).join(" &nbsp; ")}</div>` : ""}`;
+  }
+  const rows = g.leaderboard.slice();
+  if (me && !rows.some(r => r.me)) rows.push(Object.assign({ gap: true }, me));
+  const cls = r => `${r.me ? "me" : ""}${r.gap ? " gap" : ""}`;
+  const table = !rows.length ? `<div class="empty">No results yet${g.kind === "challenge" && g.daily ? " on its day" : ""}.</div>`
+    : g.kind === "overall"
+      ? `<table class="t chBoard"><thead><tr><th>#</th><th>Player</th><th>Stars</th><th>Won</th><th>Played</th><th>Attempts</th></tr></thead><tbody>
+        ${rows.map(r => `<tr class="${cls(r)}"><td>${r.rank}</td><td>${esc(r.name)}${r.me ? " (you)" : ""}</td><td><b>${r.stars}</b> ★</td><td>${r.won}</td><td>${r.played}</td><td>${r.attempts}</td></tr>`).join("")}</tbody></table>`
+      : `<table class="t chBoard"><thead><tr><th>#</th><th>Player</th><th>Best</th><th>As</th><th title="The attempt that first reached the best">On try</th><th>Attempts</th></tr></thead><tbody>
+        ${rows.map(r => `<tr class="${cls(r)}"><td>${r.rank}</td><td>${esc(r.name)}${r.me ? " (you)" : ""}</td><td>${chStars(r.stars, r.max_stars)}</td><td>${esc(r.side || "")}</td><td>${r.tries}</td><td>${r.attempts}</td></tr>`).join("")}</tbody></table>`;
+  const rule = g.kind === "challenge" ? `<div class="sub2">Ranked by best stars, then the fewest attempts to reach them, then who got there first.${g.daily ? " Only attempts on the challenge's own day count." : ""}</div>` : "";
+  $("#modalBody").innerHTML = `${head}${body}<div class="tableWrap flat chBoardWrap">${table}</div>${rule}
+    <div class="chName"><label>Your name on the leaderboards <input id="chNameIn" maxlength="20" value="${esc(nm)}"></label><button class="go sm" id="chNameSave">Save</button></div>
+    <div class="chBoardNav">${g.kind === "challenge" ? `<button class="ghost sm" data-chboard="">Global leaderboard</button>` : ""}
+      ${g.kind === "overall" && CHD && CHD.today ? `<button class="ghost sm" data-chboard="${esc(CHD.today.id)}">Today's challenge</button>` : ""}</div>`;
+  $("#chNameSave").onclick = async () => {
+    try { await api("/api/challenges/name", { name: $("#chNameIn").value }); toast("Name saved."); chBoard(id); }
+    catch (e) { toast(`<b>Name:</b> ${esc(e.message)}`); }
+  };
+  $$("#modalBody [data-chboard]").forEach(b => b.onclick = () => chBoard(b.dataset.chboard || null));
 }
 async function chPlay(id, side) {
   try {
@@ -4725,7 +4803,7 @@ const TOURS = {
     { title: "Welcome to The World of Cricket", text: "Every day there's a new challenge: a real match, taken up at the moment it turned. You're the captain, and your job is to change how it ended." },
     { el: "#chBody .chToday .chSides", title: "Pick your side", text: "Choose the side you'll captain. Every attempt is a fresh match with new weather and new luck, so you can try again as often as you like." },
     { el: "#chBody .chStats", title: "Your record", text: "Your wins, stars and daily streak are kept in this browser. Win each day's challenge to build your streak." },
-    { el: "#lnGetGame", title: "The full game", text: "The full game lets you manage any side in world cricket for a whole career. It's a download for Windows." },
+    { el: "#lnGetGame", title: "The full game", text: "The World of Cricket is also a full cricket management game, free for Windows. You can run any side in world cricket for a whole career and captain its matches the way you do here." },
   ],
   launcher: [
     { title: "Welcome to The World of Cricket", text: "A cricket world that plays itself, one day at a time. Take charge of any side for a whole career, or jump into a real match and change how it ended. Here's a quick look around." },
@@ -4883,7 +4961,7 @@ async function drawAbout() {
       const dl = WEB_SHARE.download_url;
       box.innerHTML = `<div class="lnSetting"><div><b>The World of Cricket · ${esc(a.version)}</b><div class="sub2">Daily challenges in your browser. Your history and streak are kept in this browser.</div></div>
           <button class="go" id="aboutBug">Report a bug or idea</button></div>
-        ${dl ? `<div class="lnSetting"><div><b>The full game</b><div class="sub2">Manage any side in world cricket for a whole career: <a href="${esc(dl)}" target="_blank" rel="noopener">${esc(WEB_SHARE.link_text || dl)}</a></div></div></div>` : ""}
+        ${dl ? `<div class="lnSetting"><div><b>The full game</b><div class="sub2">A free cricket management game for Windows, in which you run any side in world cricket for a whole career. Download it at <a href="${esc(dl)}" target="_blank" rel="noopener">${esc(WEB_SHARE.link_text || dl)}</a>.</div></div></div>` : ""}
         ${sp.email ? `<div class="lnSetting"><div><b>Support</b><div class="sub2">Email: ${esc(sp.email)}</div></div></div>` : ""}
         <div class="lnSetting"><div><b>Credits</b>${(a.credits || []).map(c => `<div class="sub2">${esc(c)}</div>`).join("")}</div></div>`;
       $("#aboutBug").onclick = openReport;
