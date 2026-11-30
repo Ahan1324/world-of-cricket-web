@@ -1,0 +1,67 @@
+{
+  "_doc": "Influence: one currency per organisation for soft power, political capital and institutional authority. It is a stock with no upper limit; the board's displeasure (a bad season, debt, low confidence) can take it below 0, down to floor, and a manager below 0 is on an ultimatum (see confidence). Organisations that win more, and matter more commercially, hold more of it and can do more. Earned mostly by winning series and tournaments, scaled by what the public and the institution care about; a little from the key players' relationship with the side and from the board's priorities. No passive base income. Spent on actions that override normal expectations; every cost scales with the stakes (the player's public standing, the competition's commercial weight, how disruptive the change is) and with the organisation's own commercial weight (less than one for one), so a big board earns more from big wins and pays more to move big players, but can still afford more moves than a small one.",
+
+  "floor": -50,
+  "_floor": "the lowest influence can go. Only losses (debt, the board's verdict and displeasure, a change of direction) go below 0; spending never does (an action needs the influence in hand).",
+
+  "start": {"national_base": 20, "national_power": 40, "franchise_base": 12, "franchise_attract": 15, "domestic": 8},
+  "_start": "starting influence: national = base + power x commercial power / 100; franchise = base + attract x league attractiveness / 100; clubs = domestic.",
+
+  "weight": {"floor": 0.3, "domestic_share": 0.4, "cost_power": 0.5},
+  "_weight": "an organisation's commercial weight (multiplies what it earns; what it pays is x weight ^ cost_power, so a bigger organisation pays more for the same move but less in proportion to what it earns): national = floor + (1 - floor) x commercial power / 100 (India 1.0, Zimbabwe 0.38); franchise = the same on its league's attractiveness (IPL 1.0, a small league about 0.5); a domestic club = domestic_share x its board's weight.",
+
+  "series": {"base": 5.0, "opposition": [0.4, 1.6], "away": 1.35, "neutral": 1.15, "pop_ref": 65, "length_ref": 3, "length_cap": 1.4, "draw_share": 0.25},
+  "_series": "a bilateral series won (per format of a tour), paid when its last match is played: base x weight x opposition x venue x popularity x length. opposition: from the first number (the weakest board's strength in that format) to the second (the strongest), by the beaten side's strength rank among the boards. venue: x away for winning on the other board's soil, x neutral elsewhere. popularity: the winner's public appetite for the format / pop_ref. length: sqrt(matches / length_ref), at most length_cap. A drawn series pays draw_share of it to each side. Defeats pay nothing.",
+
+  "tournaments": {
+    "base": {"icc": 20, "league": 16, "domestic": 6, "tri_series": 6},
+    "prestige": {"odi_world_cup": 1.5, "t20_world_cup": 1.4, "wtc_final": 1.3, "champions_trophy": 1.0, "olympics": 0.8,
+                 "fc": 1.0, "la": 0.7, "t20": 0.8},
+    "stage": {"title": 1.0, "final": 0.45, "knockouts": 0.2}
+  },
+  "_tournaments": "a title (ICC event, league edition, domestic trophy, tri-series) pays base by kind x prestige of the event x the organisation's weight x stage: title in full, a lost final and a knockout exit a share. Paid when the final is played (first-class: the table at season end, 2nd counts as a final). League prestige is its attractiveness, already in the franchises' weight.",
+
+  "drip": {"yearly": 4.0, "from": 10, "full": 40, "key_standing": 0.6},
+  "_drip": "a modest weekly drip from the relationship of the key players (standing >= key_standing) with the side, weighted by standing: yearly x weight x clamp((relation - from) / (full - from), 0, 1), paid / 52 each week. Nothing below `from`.",
+
+  "crisis": {"rate": 0.5, "debt_weeks": 13, "confidence_weeks": 4},
+  "_crisis": "a public crisis cuts what the organisation earns (series, titles, drip, priorities) to rate for a period: debt_weeks after each debt-crisis check, confidence_weeks after each week ending with the board's confidence at or below its warning level. Spending and refunds are not affected.",
+
+  "costs": {
+    "release": 18, "noc_override": 4, "cushion": 4,
+    "demand_appease": 5, "objective_renegotiate": 8,
+    "propose_tour": 4, "retire_talk": 6,
+    "lobby": {"request_series": 8, "format_bias": 6, "protect_window": 6, "block_tour": 12, "host_event": 18}
+  },
+  "_costs": "base cost of each action, x the organisation's weight ^ cost_power. Actions on a player are also x his stakes (see relevance). cushion is added to a harsh action to halve the relation hit it causes; it is small and also x weight ^ cost_power.",
+
+  "squad_drop": {"per_year": 1.5, "max_years": 8},
+  "_squad_drop": "dropping a player from a national squad costs per_year x his years in that format's squad (at most max_years) x the organisation's weight ^ cost_power. Under free_below (see relevance) it is waived. Paid when the squad is confirmed.",
+
+  "relevance": {"standing": 0.45, "rating": 0.4, "form": 0.15, "z_lo": 0.0, "z_hi": 2.0, "against_relation": 1.0,
+                "stakes_floor": 0.05, "stakes_span": 2.5, "stakes_power": 1.5, "free_below": 1.0,
+                "form_norm": {"t20": [25, 1.0], "odi": [33, 1.3], "test": [36, 3.0]}, "form_min_matches": 4},
+  "_relevance": "a player's public standing / fan relevance (0-1) = standing x his centrality in the side (0-1, by rank) + rating x his best z between z_lo and z_hi + form x recent form (this season and last, batting average and wickets per match against form_norm per format, -1..1 mapped to 0..1; 0.5 with fewer than form_min_matches). Stakes multiplier = stakes_floor + stakes_span x relevance ^ stakes_power (a fringe player about 0.15, a national icon about 2.4), x (1 + against_relation x max(0, -relation) / 100) when the action goes against him. A player cost below free_below is waived (a fringe player costs nothing to speak of).",
+
+  "tours": {"reluctance": 1.5, "sensitive": 0.75},
+  "_tours": "an extra series: propose_tour x weight x (1 + reluctance x (1 - the other board's chance of agreeing)) x (1 + sensitive if the window is politically sensitive: it overlaps a franchise league window either board's players play in, an ICC event, or either board is past 85% of its yearly limit).",
+
+  "proposals": {"base": {"mechanism": 30, "purse": 14, "squad_min": 8, "squad_max": 8, "overseas_squad": 12, "overseas_xi": 12,
+                         "retentions": 10, "mega_every": 16, "contract_years": 8,
+                         "matches": 10, "finals": 6, "squad_size": 12, "competition": 20, "noc": 8, "max_foreign_leagues": 8,
+                         "plays_during_home_league": 10, "pathway_min_domestic": 12, "overseas_slots": 8,
+                         "active": 35, "every": 25, "start": 6, "end": 6, "clubs": 20, "membership": 30},
+                "default": 12, "size": 1.0, "size_cap": 1.0, "switch": 0.5, "harm": 0.6, "comp_floor": 0.4,
+                "non_owner": 3.0, "support_discount": 0.8, "vote_weeks": 3, "refund_failed": 0.5},
+  "_proposals": "rule changes. cost = base by rule x competition weight x size x harm. competition weight: a league's attractiveness, a board's commercial power for its domestic game, 1 for the ICC (comp_floor + (1 - comp_floor) x value / 100). size: 1 + size x min(size_cap, |new - old| / |old|) for numbers; 1 + switch for anything else (a mechanism, a policy, an event held or not). harm: 1 + harm x (1 - support) for the owner and ICC proposals (pushing through what the stakeholders oppose costs more). Anyone else pays x non_owner x (1 - support_discount x support) instead of harm, and needs the owner to accept. The cost at no support is reserved at submission; the unused part (and refund_failed of it when the proposal fails) comes back at resolution.",
+
+  "confidence": {"start": 60, "warn": 25, "crisis": 10, "reset": 35, "budget_cut": 0.15, "influence_cut": 0.5, "collapse_cost": 10,
+                 "displeasure": 12, "sackable": true},
+  "_confidence": "the board's or owners' confidence in the manager (0-100). At or below warn: a warning when it first gets there, influence earns at the crisis rate, and the board's displeasure costs displeasure x weight x (warn - confidence) / warn influence a year (paid weekly). At crisis (season end): a change of direction (budgets cut by budget_cut, influence x influence_cut if positive and then - collapse_cost x weight, the priorities' memory wiped, confidence back to reset). sackable: the human manager can lose his job (see ultimatum); false turns ultimatums and sackings off.",
+
+  "ultimatum": {"weeks": 52, "final_warning": 8, "drop": 0.9, "choices": 4, "new_confidence": 50},
+  "_ultimatum": "a managed side whose influence ends a week below 0 gets an ultimatum: influence back to 0 or more within weeks, or the manager is sacked. A final warning comes final_warning weeks before the deadline. Sacked, he takes over a worse side: one of the choices AI-run national or franchise sides closest below drop x his old side's commercial weight (with influence >= 0; a domestic club if there is none), drawn by the seeded stream. His new board starts at new_confidence; the old side passes to the AI with its influence back to 0, confidence at start and the priorities' memory wiped.",
+
+  "ai": {"tour_proposal_chance": 0.15, "rule_proposal_chance": 0.25, "min_reserve": 15},
+  "_ai": "AI organisations: chance per season to propose an extra tour / a rule change, keeping at least min_reserve influence."
+}

@@ -1,0 +1,21 @@
+{
+  "_doc": "Stadium investment (engine/venues.py). A team pays for one project at a time at a ground it plays at (its home ground; a national board: any ground in its country). The cost is paid in weekly instalments over the project's weeks and the change comes in step by step, so a cancelled project keeps what was done. Pitch changes are log offsets on the ground's learned profile (a shift of 0.05 = about 5% more or fewer wickets / runs for that type), capped at max_shift either way.",
+
+  "projects": {
+    "pace":     {"label": "Seam-friendly pitch",  "what": "more grass and a harder surface: pace takes wickets, more so with the new ball",
+                 "shift": {"pace_wkt": 0.05, "pace_econ": -0.02, "new_ball_pace": 0.03, "spin_wkt": -0.02}, "cost": 300000, "weeks": 10},
+    "spin":     {"label": "Spin-friendly pitch",  "what": "drier and slower: spinners take more wickets, more so as it wears",
+                 "shift": {"spin_wkt": 0.05, "spin_econ": -0.02, "wear_spin": 0.04, "pace_wkt": -0.02}, "cost": 300000, "weeks": 10},
+    "batting":  {"label": "Batting pitch",        "what": "flatter and quicker outfield: fewer wickets and more runs for everyone",
+                 "shift": {"pace_wkt": -0.03, "spin_wkt": -0.03, "pace_econ": 0.03, "spin_econ": 0.03}, "cost": 300000, "weeks": 10},
+    "bowling":  {"label": "Sporting pitch",       "what": "livelier and slower outfield: more wickets and fewer runs for everyone",
+                 "shift": {"pace_wkt": 0.03, "spin_wkt": 0.03, "pace_econ": -0.03, "spin_econ": -0.03}, "cost": 300000, "weeks": 10},
+    "restore":  {"label": "Relay the square",     "what": "takes half of the past changes back towards the ground's natural pitch",
+                 "restore": 0.5, "cost": 200000, "weeks": 8},
+    "capacity": {"label": "New stand",            "what": "more seats: gate takings grow with the ground's size",
+                 "size": 0.1, "cost": 2500000, "weeks": 26}
+  },
+  "max_shift": 0.2,
+  "max_size": 1.8,
+  "_max": "max_shift: the most a pitch key can move from its learned value (log scale, either way). max_size: the largest a ground can grow (gate x size)."
+}

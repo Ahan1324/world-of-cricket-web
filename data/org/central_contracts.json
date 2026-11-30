@@ -1,0 +1,1522 @@
+{
+ "_doc": "Real men's central contracts for the Test nations at the start of the game. players: [name, game player id, grade]. retainers: yearly USD per grade (which the game uses as the player's salary). pay: published (the board's figures), reported (press figures) or estimated (the board publishes nothing; sized as the note says). grades: where each player's grade comes from: boards that publish no tiers have their real list ranked by the game's ratings. Afghanistan and Zimbabwe are absent: no reliable current list exists, so they keep the game's generated contracts (economy.json). Edit by hand; rerun nothing.",
+ "boards": {
+  "india": {
+   "period": "2025-26",
+   "pay": "reported",
+   "grades": "published",
+   "source": "https://www.wisden.com/cricket-news/bcci-announce-2025-26-central-contracts-list-kohli-rohit-demoted-champions-trophy-winning-quick-mohammad-shami-excluded",
+   "note": "Rs 5 / 3 / 1 crore at 88 to the dollar. The BCCI did not publish 2025-26 pay; these are the last announced rates, which outlets repeat.",
+   "retainers": {
+    "A": 568000,
+    "B": 341000,
+    "C": 114000
+   },
+   "players": [
+    [
+     "Shubman Gill",
+     "b4b99816",
+     "A"
+    ],
+    [
+     "Jasprit Bumrah",
+     "462411b3",
+     "A"
+    ],
+    [
+     "Ravindra Jadeja",
+     "fe93fd9d",
+     "A"
+    ],
+    [
+     "Virat Kohli",
+     "ba607b88",
+     "B"
+    ],
+    [
+     "Yashasvi Jaiswal",
+     "6c19c6e5",
+     "B"
+    ],
+    [
+     "Kuldeep Yadav",
+     "8d2c70ad",
+     "B"
+    ],
+    [
+     "Suryakumar Yadav",
+     "271f83cd",
+     "B"
+    ],
+    [
+     "Rishabh Pant",
+     "919a3be2",
+     "B"
+    ],
+    [
+     "Mohammed Siraj",
+     "2f49c897",
+     "B"
+    ],
+    [
+     "KL Rahul",
+     "b17e2f24",
+     "B"
+    ],
+    [
+     "Rohit Sharma",
+     "740742ef",
+     "B"
+    ],
+    [
+     "Shreyas Iyer",
+     "85ec8e33",
+     "B"
+    ],
+    [
+     "Washington Sundar",
+     "f19ccfad",
+     "B"
+    ],
+    [
+     "Hardik Pandya",
+     "dbe50b21",
+     "B"
+    ],
+    [
+     "Abhishek Sharma",
+     "f29185a1",
+     "C"
+    ],
+    [
+     "Tilak Varma",
+     "b0482a1d",
+     "C"
+    ],
+    [
+     "Arshdeep Singh",
+     "244048f6",
+     "C"
+    ],
+    [
+     "Axar Patel",
+     "2e171977",
+     "C"
+    ],
+    [
+     "Varun Chakaravarthy",
+     "5b7ab5a9",
+     "C"
+    ],
+    [
+     "Ravi Bishnoi",
+     "df064e1a",
+     "C"
+    ],
+    [
+     "Rinku Singh",
+     "0a509d6b",
+     "C"
+    ],
+    [
+     "Sanju Samson",
+     "a4cc73aa",
+     "C"
+    ],
+    [
+     "Harshit Rana",
+     "77b1aa15",
+     "C"
+    ],
+    [
+     "Shivam Dube",
+     "a4e37e47",
+     "C"
+    ],
+    [
+     "Ruturaj Gaikwad",
+     "45a43fe2",
+     "C"
+    ],
+    [
+     "Prasidh Krishna",
+     "85e0cf10",
+     "C"
+    ],
+    [
+     "Nitish Kumar Reddy",
+     "aad0c365",
+     "C"
+    ],
+    [
+     "Dhruv Jurel",
+     "bcf325d2",
+     "C"
+    ],
+    [
+     "Sai Sudharsan",
+     "d5130a30",
+     "C"
+    ],
+    [
+     "Akash Deep",
+     "0a67aec0",
+     "C"
+    ]
+   ]
+  },
+  "england": {
+   "period": "2026-27",
+   "pay": "estimated",
+   "grades": "central list published, tiers by game rating; D = England Development contracts",
+   "source": "https://www.icc-cricket.com/news/england-announce-new-men-s-central-contracts",
+   "note": "The ECB does not publish pay. Scaled on press reports of up to about 900k pounds for multi-format deals.",
+   "retainers": {
+    "A": 900000,
+    "B": 500000,
+    "C": 250000,
+    "D": 100000
+   },
+   "players": [
+    [
+     "Harry Brook",
+     "4ae1755b",
+     "A"
+    ],
+    [
+     "Joe Root",
+     "a343262c",
+     "A"
+    ],
+    [
+     "Will Jacks",
+     "9caf69a1",
+     "A"
+    ],
+    [
+     "Ollie Robinson",
+     "0f3ee070",
+     "A"
+    ],
+    [
+     "Jofra Archer",
+     "5574750c",
+     "A"
+    ],
+    [
+     "Sonny Baker",
+     "78c12883",
+     "A"
+    ],
+    [
+     "Ben Duckett",
+     "5f26f677",
+     "B"
+    ],
+    [
+     "Phil Salt",
+     "3d284ca3",
+     "B"
+    ],
+    [
+     "Jamie Smith",
+     "c834c290",
+     "B"
+    ],
+    [
+     "Sam Curran",
+     "e94915e6",
+     "B"
+    ],
+    [
+     "Jordan Cox",
+     "ff154ecd",
+     "B"
+    ],
+    [
+     "Jos Buttler",
+     "99b75528",
+     "B"
+    ],
+    [
+     "Jacob Bethell",
+     "3c55c703",
+     "B"
+    ],
+    [
+     "Ollie Pope",
+     "e94bc520",
+     "B"
+    ],
+    [
+     "Tom Banton",
+     "25f7b7d6",
+     "C"
+    ],
+    [
+     "Dan Lawrence",
+     "4b685e2d",
+     "C"
+    ],
+    [
+     "Adil Rashid",
+     "249d60c9",
+     "C"
+    ],
+    [
+     "Jamie Overton",
+     "59559bc2",
+     "C"
+    ],
+    [
+     "Emilio Gay",
+     "aa710a58",
+     "C"
+    ],
+    [
+     "Gus Atkinson",
+     "70d57519",
+     "C"
+    ],
+    [
+     "Sam Cook",
+     "679cd31e",
+     "C"
+    ],
+    [
+     "Matthew Fisher",
+     "8f2dfebf",
+     "C"
+    ],
+    [
+     "Rehan Ahmed",
+     "0ecb4de6",
+     "C"
+    ],
+    [
+     "Josh Tongue",
+     "1f1b4c89",
+     "C"
+    ],
+    [
+     "Matthew Potts",
+     "894b2d25",
+     "C"
+    ],
+    [
+     "Saqib Mahmood",
+     "0f6db197",
+     "C"
+    ],
+    [
+     "Brydon Carse",
+     "cad40f5e",
+     "C"
+    ],
+    [
+     "Liam Dawson",
+     "4a461c24",
+     "C"
+    ],
+    [
+     "Henry Crocombe",
+     "27fc5808",
+     "C"
+    ],
+    [
+     "Shoaib Bashir",
+     "e36e9dd3",
+     "C"
+    ],
+    [
+     "Thomas Rew",
+     "a8ffcd4f",
+     "D"
+    ],
+    [
+     "Ben McKinney",
+     "1db6e336",
+     "D"
+    ],
+    [
+     "James Coles",
+     "9c643d7b",
+     "D"
+    ],
+    [
+     "Mason Crane",
+     "f0a0204e",
+     "D"
+    ],
+    [
+     "Matthew Revis",
+     "28217d89",
+     "D"
+    ],
+    [
+     "Eddie Jack",
+     "52912da9",
+     "D"
+    ],
+    [
+     "Liam Patterson-White",
+     "d48c0f40",
+     "D"
+    ],
+    [
+     "Josh Hull",
+     "1cc0a83d",
+     "D"
+    ],
+    [
+     "Mitch Stanley",
+     "faa8cfba",
+     "D"
+    ]
+   ]
+  },
+  "australia": {
+   "period": "2026-27",
+   "pay": "estimated",
+   "grades": "list published, tiers by game rating",
+   "source": "https://www.cricket.com.au/news/4479643/cricket-australia-mens-contract-list-2026-27-weatherald-webster-murphy-doggett-neser-jhye-richardson",
+   "note": "Individual pay is not published. Tiers sized to the reported total pool of just under AU$22M (about US$14.5M).",
+   "retainers": {
+    "A": 1200000,
+    "B": 650000,
+    "C": 400000
+   },
+   "players": [
+    [
+     "Pat Cummins",
+     "ded9240e",
+     "A"
+    ],
+    [
+     "Travis Head",
+     "12b610c2",
+     "A"
+    ],
+    [
+     "Steve Smith",
+     "30a45b23",
+     "A"
+    ],
+    [
+     "Marnus Labuschagne",
+     "fa433be6",
+     "A"
+    ],
+    [
+     "Josh Hazlewood",
+     "03806cf8",
+     "A"
+    ],
+    [
+     "Mitchell Starc",
+     "3fb19989",
+     "B"
+    ],
+    [
+     "Cameron Green",
+     "eaa76d3c",
+     "B"
+    ],
+    [
+     "Josh Inglis",
+     "989889ff",
+     "B"
+    ],
+    [
+     "Mitchell Marsh",
+     "3d8feaf8",
+     "B"
+    ],
+    [
+     "Beau Webster",
+     "56b93d46",
+     "B"
+    ],
+    [
+     "Adam Zampa",
+     "14f96089",
+     "B"
+    ],
+    [
+     "Alex Carey",
+     "69d03465",
+     "B"
+    ],
+    [
+     "Scott Boland",
+     "d167edd3",
+     "B"
+    ],
+    [
+     "Nathan Ellis",
+     "9eb1455b",
+     "C"
+    ],
+    [
+     "Xavier Bartlett",
+     "3b53243a",
+     "C"
+    ],
+    [
+     "Jake Weatherald",
+     "edc7ddb6",
+     "C"
+    ],
+    [
+     "Matthew Kuhnemann",
+     "7b953689",
+     "C"
+    ],
+    [
+     "Todd Murphy",
+     "ac2e7ec0",
+     "C"
+    ],
+    [
+     "Michael Neser",
+     "0164b064",
+     "C"
+    ],
+    [
+     "Nathan Lyon",
+     "96a6a7ad",
+     "C"
+    ],
+    [
+     "Brendan Doggett",
+     "898e628d",
+     "C"
+    ]
+   ]
+  },
+  "pakistan": {
+   "period": "2025-26",
+   "pay": "reported",
+   "grades": "published",
+   "source": "https://www.dawn.com/news/1931867",
+   "note": "Monthly PKR 2.5M (C) and 1.5M (D) reported for 2025-26, at 281 to the dollar. B was reported unchanged with no figure given: PKR 3M a month is an assumption. No player holds grade A. The 2026-27 list is delayed.",
+   "retainers": {
+    "B": 128000,
+    "C": 107000,
+    "D": 64000
+   },
+   "players": [
+    [
+     "Babar Azam",
+     "8a75e999",
+     "B"
+    ],
+    [
+     "Shaheen Shah Afridi",
+     "45a7e761",
+     "B"
+    ],
+    [
+     "Abrar Ahmed",
+     "abb7c76c",
+     "B"
+    ],
+    [
+     "Shadab Khan",
+     "9de62878",
+     "B"
+    ],
+    [
+     "Salman Ali Agha",
+     "89c16049",
+     "B"
+    ],
+    [
+     "Fakhar Zaman",
+     "1777c020",
+     "B"
+    ],
+    [
+     "Saim Ayub",
+     "33609a8c",
+     "B"
+    ],
+    [
+     "Mohammad Rizwan",
+     "2f26ac1a",
+     "B"
+    ],
+    [
+     "Haris Rauf",
+     "24bb1c2f",
+     "B"
+    ],
+    [
+     "Hasan Ali",
+     "2911de16",
+     "B"
+    ],
+    [
+     "Sahibzada Farhan",
+     "1aba45cd",
+     "C"
+    ],
+    [
+     "Hasan Nawaz",
+     "26a8b2fe",
+     "C"
+    ],
+    [
+     "Naseem Shah",
+     "9c9af282",
+     "C"
+    ],
+    [
+     "Saud Shakeel",
+     "d07c1b2f",
+     "C"
+    ],
+    [
+     "Abdullah Shafique",
+     "fc2fffb5",
+     "C"
+    ],
+    [
+     "Faheem Ashraf",
+     "bd4ea627",
+     "C"
+    ],
+    [
+     "Noman Ali",
+     "54c58a5e",
+     "C"
+    ],
+    [
+     "Mohammad Haris",
+     "ff3f6fc1",
+     "C"
+    ],
+    [
+     "Sajid Khan",
+     "bbc192a4",
+     "C"
+    ],
+    [
+     "Mohammad Nawaz",
+     "3086f7a4",
+     "C"
+    ],
+    [
+     "Sufyan Moqim",
+     "4277234d",
+     "D"
+    ],
+    [
+     "Mohammad Abbas",
+     "a089f93f",
+     "D"
+    ],
+    [
+     "Mohammad Wasim",
+     "9e9af5f2",
+     "D"
+    ],
+    [
+     "Khushdil Shah",
+     "fce581b5",
+     "D"
+    ],
+    [
+     "Mohammad Abbas Afridi",
+     "2cec2a92",
+     "D"
+    ],
+    [
+     "Shan Masood",
+     "6843a783",
+     "D"
+    ],
+    [
+     "Salman Mirza",
+     "7ab1eab7",
+     "D"
+    ],
+    [
+     "Ahmed Daniyal",
+     "9656afbf",
+     "D"
+    ],
+    [
+     "Hussain Talat",
+     "bb4b445b",
+     "D"
+    ],
+    [
+     "Khurram Shahzad",
+     "27c5715d",
+     "D"
+    ]
+   ]
+  },
+  "south-africa": {
+   "period": "2026-27",
+   "pay": "estimated",
+   "grades": "list published, tiers by game rating; D = Simon Harmer's hybrid contract",
+   "source": "https://www.icc-cricket.com/news/new-faces-rewarded-as-south-africa-name-contracted-squads",
+   "note": "CSA does not publish pay.",
+   "retainers": {
+    "A": 350000,
+    "B": 220000,
+    "C": 120000,
+    "D": 60000
+   },
+   "players": [
+    [
+     "Dewald Brevis",
+     "844e79d1",
+     "A"
+    ],
+    [
+     "Kagiso Rabada",
+     "e62dd25d",
+     "A"
+    ],
+    [
+     "Marco Jansen",
+     "81c36ee9",
+     "A"
+    ],
+    [
+     "Aiden Markram",
+     "6a26221c",
+     "A"
+    ],
+    [
+     "Tristan Stubbs",
+     "85b3fab2",
+     "B"
+    ],
+    [
+     "Wiaan Mulder",
+     "c96f6ac5",
+     "B"
+    ],
+    [
+     "Lungi Ngidi",
+     "f834dcfc",
+     "B"
+    ],
+    [
+     "David Bedingham",
+     "a1b69936",
+     "B"
+    ],
+    [
+     "Temba Bavuma",
+     "9ffd1ac1",
+     "B"
+    ],
+    [
+     "Matthew Breetzke",
+     "35f173a0",
+     "B"
+    ],
+    [
+     "Ottneil Baartman",
+     "6b9eb501",
+     "C"
+    ],
+    [
+     "Kwena Maphaka",
+     "107c26fb",
+     "C"
+    ],
+    [
+     "Ryan Rickelton",
+     "e66732f8",
+     "C"
+    ],
+    [
+     "Keshav Maharaj",
+     "0b60eb09",
+     "C"
+    ],
+    [
+     "Corbin Bosch",
+     "172dff15",
+     "C"
+    ],
+    [
+     "Kyle Verreynne",
+     "bf814547",
+     "C"
+    ],
+    [
+     "Senuran Muthusamy",
+     "7dfb8890",
+     "C"
+    ],
+    [
+     "Tony de Zorzi",
+     "d3a1c63d",
+     "C"
+    ],
+    [
+     "Simon Harmer",
+     "23638956",
+     "D"
+    ]
+   ]
+  },
+  "new-zealand": {
+   "period": "2026-27",
+   "pay": "estimated",
+   "grades": "list published, tiers by game rating",
+   "source": "https://www.icc-cricket.com/news/experienced-new-zealand-batter-reverts-to-casual-contract",
+   "note": "NZC does not publish individual pay. Fisher replaces Chapman, who moved to a casual deal.",
+   "retainers": {
+    "A": 300000,
+    "B": 200000,
+    "C": 120000,
+    "D": 60000
+   },
+   "players": [
+    [
+     "Glenn Phillips",
+     "9a46c4e5",
+     "A"
+    ],
+    [
+     "Daryl Mitchell",
+     "eade4650",
+     "A"
+    ],
+    [
+     "Rachin Ravindra",
+     "ba5e1069",
+     "A"
+    ],
+    [
+     "Mitchell Santner",
+     "e4a0deae",
+     "A"
+    ],
+    [
+     "Tom Latham",
+     "e824e6ee",
+     "B"
+    ],
+    [
+     "Matt Henry",
+     "e84ac20c",
+     "B"
+    ],
+    [
+     "Kyle Jamieson",
+     "68c56d09",
+     "B"
+    ],
+    [
+     "Devon Conway",
+     "df5a6881",
+     "B"
+    ],
+    [
+     "Zak Foulkes",
+     "30f92334",
+     "B"
+    ],
+    [
+     "Nathan Smith",
+     "05b1aef8",
+     "B"
+    ],
+    [
+     "Jacob Duffy",
+     "dadbdb68",
+     "C"
+    ],
+    [
+     "Will O'Rourke",
+     "cb9b8664",
+     "C"
+    ],
+    [
+     "Ben Sears",
+     "e1891e00",
+     "C"
+    ],
+    [
+     "Henry Nicholls",
+     "03521fd3",
+     "C"
+    ],
+    [
+     "Tom Blundell",
+     "21e5f325",
+     "C"
+    ],
+    [
+     "Will Young",
+     "8afe73e2",
+     "C"
+    ],
+    [
+     "Mitchell Hay",
+     "732f711b",
+     "C"
+    ],
+    [
+     "Matt Fisher",
+     "7068c81e",
+     "C"
+    ],
+    [
+     "Blair Tickner",
+     "48ad3373",
+     "D"
+    ],
+    [
+     "Michael Bracewell",
+     "e38bce7a",
+     "D"
+    ]
+   ]
+  },
+  "sri-lanka": {
+   "period": "2026-27",
+   "pay": "estimated",
+   "grades": "list published, tiers by game rating (SLC did not disclose its A1-C1 groups)",
+   "source": "https://www.crictracker.com/cricket-news/sri-lanka-cricket-offers-2026-27-national-contracts-include-nuwan-thushara-after-noc-controversy/",
+   "note": "SLC does not publish pay. Lahiru Udara and Dilum Sudeera are not in the game's player data.",
+   "retainers": {
+    "A": 150000,
+    "B": 100000,
+    "C": 60000,
+    "D": 30000
+   },
+   "players": [
+    [
+     "Jeffrey Vandersay",
+     "aceb7654",
+     "A"
+    ],
+    [
+     "Sonal Dinusha",
+     "4bbfddd5",
+     "A"
+    ],
+    [
+     "Kamindu Mendis",
+     "08548b13",
+     "A"
+    ],
+    [
+     "Pathum Nissanka",
+     "8ee36b18",
+     "B"
+    ],
+    [
+     "Wanindu Hasaranga",
+     "a97c8ec2",
+     "B"
+    ],
+    [
+     "Dasun Shanaka",
+     "3ff033bb",
+     "B"
+    ],
+    [
+     "Kusal Mendis",
+     "5d1e7582",
+     "B"
+    ],
+    [
+     "Chamika Karunaratne",
+     "fb3e0d39",
+     "B"
+    ],
+    [
+     "Dunith Wellalage",
+     "736123bb",
+     "B"
+    ],
+    [
+     "Matheesha Pathirana",
+     "64839cb3",
+     "C"
+    ],
+    [
+     "Dinesh Chandimal",
+     "8dd02a98",
+     "C"
+    ],
+    [
+     "Dhananjaya de Silva",
+     "7d608e12",
+     "C"
+    ],
+    [
+     "Kamil Mishara",
+     "65cebd5d",
+     "C"
+    ],
+    [
+     "Nishan Madushka",
+     "d2a2bb1a",
+     "C"
+    ],
+    [
+     "Eshan Malinga",
+     "5750bcb4",
+     "C"
+    ],
+    [
+     "Pasindu Sooriyabandara",
+     "cc17536f",
+     "C"
+    ],
+    [
+     "Avishka Fernando",
+     "9550470d",
+     "C"
+    ],
+    [
+     "Charith Asalanka",
+     "732c038e",
+     "C"
+    ],
+    [
+     "Maheesh Theekshana",
+     "f24c6701",
+     "C"
+    ],
+    [
+     "Vijayakanth Viyaskanth",
+     "03a83c50",
+     "C"
+    ],
+    [
+     "Pavan Rathnayake",
+     "c1fdfb46",
+     "C"
+    ],
+    [
+     "Binura Fernando",
+     "1d048deb",
+     "D"
+    ],
+    [
+     "Niroshan Dickwella",
+     "45963d9e",
+     "D"
+    ],
+    [
+     "Janith Liyanage",
+     "84212ffb",
+     "D"
+    ],
+    [
+     "Milan Rathnayake",
+     "afe830a2",
+     "D"
+    ],
+    [
+     "Asitha Fernando",
+     "de3d549a",
+     "D"
+    ],
+    [
+     "Lasith Croospulle",
+     "e30c9b2d",
+     "D"
+    ],
+    [
+     "Nuwan Thushara",
+     "ee1b6c27",
+     "D"
+    ],
+    [
+     "Wanuja Sahan",
+     "d86d276e",
+     "D"
+    ],
+    [
+     "Tharindu Rathnayake",
+     "4eb02f2e",
+     "D"
+    ],
+    [
+     "Dushmantha Chameera",
+     "327b58d3",
+     "D"
+    ],
+    [
+     "Ramesh Mendis",
+     "1be67d37",
+     "D"
+    ],
+    [
+     "Sahan Arachchige",
+     "c05f9d20",
+     "D"
+    ],
+    [
+     "Akila Dananjaya",
+     "5b16a806",
+     "D"
+    ],
+    [
+     "Vishwa Fernando",
+     "5eef2118",
+     "D"
+    ],
+    [
+     "Isitha Wijesundera",
+     "be620896",
+     "D"
+    ],
+    [
+     "Kasun Rajitha",
+     "8012d0b8",
+     "D"
+    ],
+    [
+     "Mohammed Shiraz",
+     "cdac5a3d",
+     "D"
+    ],
+    [
+     "Prabath Jayasuriya",
+     "127bc5ca",
+     "D"
+    ],
+    [
+     "Sadeera Samarawickrama",
+     "9ab2914d",
+     "D"
+    ],
+    [
+     "Pramod Madushan",
+     "dc67ba03",
+     "D"
+    ],
+    [
+     "Lahiru Kumara",
+     "24f8d27b",
+     "D"
+    ],
+    [
+     "Nuwanidu Fernando",
+     "bd386d09",
+     "D"
+    ],
+    [
+     "Dilshan Madushanka",
+     "de7d833e",
+     "D"
+    ]
+   ]
+  },
+  "bangladesh": {
+   "period": "2026",
+   "pay": "published",
+   "grades": "published",
+   "source": "https://www.wisden.com/cricket-news/bangladesh-mens-central-contracts-for-2026-seven-new-players-earn-deals-top-category-left-empty",
+   "note": "BDT 800k / 600k / 400k / 200k a month at 122.4 to the dollar.",
+   "retainers": {
+    "A": 78400,
+    "B": 58800,
+    "C": 39200,
+    "D": 19600
+   },
+   "players": [
+    [
+     "Mehidy Hasan Miraz",
+     "c58b0108",
+     "A"
+    ],
+    [
+     "Litton Das",
+     "0404d43c",
+     "A"
+    ],
+    [
+     "Najmul Hossain Shanto",
+     "1274d7ab",
+     "A"
+    ],
+    [
+     "Taskin Ahmed",
+     "ef18b66e",
+     "A"
+    ],
+    [
+     "Tawhid Hridoy",
+     "9e52a414",
+     "B"
+    ],
+    [
+     "Nahid Rana",
+     "5318ee68",
+     "B"
+    ],
+    [
+     "Mustafizur Rahman",
+     "0a8fce53",
+     "B"
+    ],
+    [
+     "Mominul Haque",
+     "de0a3209",
+     "B"
+    ],
+    [
+     "Rishad Hossain",
+     "5935d694",
+     "B"
+    ],
+    [
+     "Hasan Mahmud",
+     "80ad39ac",
+     "B"
+    ],
+    [
+     "Mushfiqur Rahim",
+     "a94e08ea",
+     "B"
+    ],
+    [
+     "Shadman Islam",
+     "246d11a2",
+     "B"
+    ],
+    [
+     "Taijul Islam",
+     "9d1d34bd",
+     "B"
+    ],
+    [
+     "Tanzid Hasan",
+     "80fe764d",
+     "B"
+    ],
+    [
+     "Mahedi Hasan",
+     "9dad0f2e",
+     "B"
+    ],
+    [
+     "Shoriful Islam",
+     "bb34fd31",
+     "C"
+    ],
+    [
+     "Jaker Ali",
+     "cd56a813",
+     "C"
+    ],
+    [
+     "Tanzim Hasan Sakib",
+     "0b0cc297",
+     "C"
+    ],
+    [
+     "Nasum Ahmed",
+     "37654b75",
+     "C"
+    ],
+    [
+     "Soumya Sarkar",
+     "4d9f9686",
+     "C"
+    ],
+    [
+     "Khaled Ahmed",
+     "5dbdecf1",
+     "C"
+    ],
+    [
+     "Nayeem Hasan",
+     "1670dcfd",
+     "D"
+    ],
+    [
+     "Shamim Hossain",
+     "711249d1",
+     "D"
+    ],
+    [
+     "Hasan Murad",
+     "da9f58aa",
+     "D"
+    ],
+    [
+     "Tanvir Islam",
+     "aa467af0",
+     "D"
+    ],
+    [
+     "Parvez Hossain Emon",
+     "489aaf0a",
+     "D"
+    ],
+    [
+     "Saif Hassan",
+     "bb95564b",
+     "D"
+    ],
+    [
+     "Nurul Hasan",
+     "d365d463",
+     "D"
+    ]
+   ]
+  },
+  "west-indies": {
+   "period": "2026-27",
+   "pay": "estimated",
+   "grades": "list published, tiers by game rating; D = development contracts",
+   "source": "https://www.icc-cricket.com/news/west-indies-announce-retainer-contracts-for-2026-27-season",
+   "note": "CWI does not publish pay.",
+   "retainers": {
+    "A": 200000,
+    "B": 120000,
+    "C": 70000,
+    "D": 35000
+   },
+   "players": [
+    [
+     "Shai Hope",
+     "1fc6ef83",
+     "A"
+    ],
+    [
+     "Sherfane Rutherford",
+     "d014d5ac",
+     "A"
+    ],
+    [
+     "Rovman Powell",
+     "650d5e49",
+     "A"
+    ],
+    [
+     "Justin Greaves",
+     "74d12124",
+     "B"
+    ],
+    [
+     "Alzarri Joseph",
+     "b0946605",
+     "B"
+    ],
+    [
+     "Matthew Forde",
+     "83d17bbc",
+     "B"
+    ],
+    [
+     "Akeal Hosein",
+     "4d7f517e",
+     "B"
+    ],
+    [
+     "Jayden Seales",
+     "ded9ff1e",
+     "B"
+    ],
+    [
+     "Amir Jangoo",
+     "88626ed2",
+     "B"
+    ],
+    [
+     "Gudakesh Motie",
+     "97bdec3d",
+     "C"
+    ],
+    [
+     "Jomel Warrican",
+     "cc23e91e",
+     "C"
+    ],
+    [
+     "Shamar Joseph",
+     "97290faf",
+     "C"
+    ],
+    [
+     "John Campbell",
+     "6fd0c8e1",
+     "C"
+    ],
+    [
+     "Keacy Carty",
+     "6020a3c6",
+     "C"
+    ],
+    [
+     "Roston Chase",
+     "3feda4fa",
+     "C"
+    ],
+    [
+     "Ackeem Auguste",
+     "4b167ede",
+     "D"
+    ],
+    [
+     "Jewel Andrew",
+     "6b0db726",
+     "D"
+    ],
+    [
+     "Vitel Lawes",
+     "a557333b",
+     "D"
+    ]
+   ]
+  },
+  "ireland": {
+   "period": "2026-27",
+   "pay": "estimated",
+   "grades": "list published, tiers by game rating; D includes the named retainer and educational deals",
+   "source": "https://www.icc-cricket.com/news/cricket-ireland-announces-central-contract-list-for-2026-27",
+   "note": "Cricket Ireland does not publish pay.",
+   "retainers": {
+    "A": 120000,
+    "B": 80000,
+    "C": 45000,
+    "D": 25000
+   },
+   "players": [
+    [
+     "Joshua Little",
+     "9061a703",
+     "A"
+    ],
+    [
+     "Harry Tector",
+     "59ea70a4",
+     "A"
+    ],
+    [
+     "Lorcan Tucker",
+     "3979b5e0",
+     "A"
+    ],
+    [
+     "Liam McCarthy",
+     "8eb2e2e6",
+     "B"
+    ],
+    [
+     "Curtis Campher",
+     "478a63e7",
+     "B"
+    ],
+    [
+     "Andy McBrine",
+     "e957b38f",
+     "B"
+    ],
+    [
+     "Mark Adair",
+     "fc55ec67",
+     "B"
+    ],
+    [
+     "George Dockrell",
+     "99cddc5e",
+     "B"
+    ],
+    [
+     "Gareth Delany",
+     "33b3d2df",
+     "C"
+    ],
+    [
+     "Cade Carmichael",
+     "f3b158d9",
+     "C"
+    ],
+    [
+     "Matthew Humphreys",
+     "2c54c49b",
+     "C"
+    ],
+    [
+     "Ross Adair",
+     "4ec96094",
+     "C"
+    ],
+    [
+     "Gavin Hoey",
+     "19d0a172",
+     "C"
+    ],
+    [
+     "Jordan Neil",
+     "8bb34d86",
+     "C"
+    ],
+    [
+     "Craig Young",
+     "bd0a4a7d",
+     "C"
+    ],
+    [
+     "Andrew Balbirnie",
+     "6ef13460",
+     "C"
+    ],
+    [
+     "Tom Mayes",
+     "9aedf23b",
+     "C"
+    ],
+    [
+     "Barry McCarthy",
+     "3766056b",
+     "C"
+    ],
+    [
+     "Stephen Doheny",
+     "4992d6f6",
+     "C"
+    ],
+    [
+     "Matthew Hollard",
+     "95b5bda3",
+     "C"
+    ],
+    [
+     "Tim Tector",
+     "0348f9a5",
+     "D"
+    ],
+    [
+     "Reuben Wilson",
+     "81b0935a",
+     "D"
+    ],
+    [
+     "Paul Stirling",
+     "cf494ffe",
+     "D"
+    ],
+    [
+     "Ben Calitz",
+     "24ad97e7",
+     "D"
+    ],
+    [
+     "Ben White",
+     "1a448be0",
+     "D"
+    ]
+   ]
+  }
+ }
+}

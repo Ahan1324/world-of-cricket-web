@@ -1,0 +1,9954 @@
+{
+ "_doc": "\nStadiums learned from the ball-by-ball data -> data/seed/venues.json\n\nEvery ground with men's matches since 2012 (allmens/ through the manifest). Venue strings are merged into one\nground through the Cricsheet venue register (venues.csv, venue_names.csv in the repo root): its name, unique\nname and variant names, then \"name, city\", then the name without its city suffix; grounds outside the register\nare keyed by name and city.\n\npitch profile per family (multiday = Tests + first-class, t20 incl. the Hundred, odi), same keys as the country\nprofiles in data/seed/conditions.json (pipeline/export_conditions.py). Each is the ground's country profile x the\nground's own ratio against the rest of its country, both measured against the same context expectation (the\nformat's average ball by over, or by innings and ball age in multi-day cricket), shrunk to 1 with the\ncountry export's pseudo-counts. A ground with little data plays like its country.\n\ncountry: the competition's home country (domestic and franchise matches), UAE for Dubai / Abu Dhabi / Sharjah,\nelse the side that plays most internationals there. intl: international matches since 2018 per format (the\ngrounds a home series is spread over).\n",
+ "venues": {
+  "011e780e": {
+   "name": "Glenelg Oval, Adelaide",
+   "city": "Adelaide",
+   "country": "Australia",
+   "last": 2020,
+   "matches": {
+    "multiday": 3
+   },
+   "balls": {
+    "multiday": 6685
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.016,
+     "pace_wkt": 0.838,
+     "pace_econ": 1.003,
+     "spin_wkt": 0.825,
+     "spin_econ": 0.993,
+     "new_ball_pace": 1.215,
+     "wear_spin": 0.752
+    }
+   }
+  },
+  "01a4fdb1": {
+   "name": "Providence Stadium, Guyana",
+   "city": "Providence",
+   "country": "West Indies",
+   "last": 2026,
+   "matches": {
+    "t20": 84,
+    "odi": 17,
+    "multiday": 1
+   },
+   "balls": {
+    "multiday": 1462,
+    "odi": 8373,
+    "t20": 18592
+   },
+   "intl": {
+    "odi": 9,
+    "t20": 10,
+    "test": 1
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.92,
+     "pace_wkt": 1.186,
+     "pace_econ": 0.932,
+     "spin_wkt": 1.1,
+     "spin_econ": 0.989,
+     "new_ball_pace": 0.947,
+     "wear_spin": 1.179
+    },
+    "odi": {
+     "runs": 0.836,
+     "pace_wkt": 0.866,
+     "pace_econ": 0.889,
+     "spin_wkt": 1.243,
+     "spin_econ": 0.822
+    },
+    "t20": {
+     "runs": 1.001,
+     "pace_wkt": 0.973,
+     "pace_econ": 1.026,
+     "spin_wkt": 1.016,
+     "spin_econ": 0.947
+    }
+   }
+  },
+  "024d9dc3": {
+   "name": "National Cricket Stadium, St George's, Grenada",
+   "city": "St George's",
+   "country": "West Indies",
+   "last": 2025,
+   "matches": {
+    "odi": 6,
+    "t20": 10,
+    "multiday": 3
+   },
+   "balls": {
+    "multiday": 5541,
+    "odi": 3265,
+    "t20": 2351
+   },
+   "intl": {
+    "odi": 2,
+    "t20": 8,
+    "test": 2
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.902,
+     "pace_wkt": 0.98,
+     "pace_econ": 0.917,
+     "spin_wkt": 0.938,
+     "spin_econ": 0.996,
+     "new_ball_pace": 1.144,
+     "wear_spin": 0.967
+    },
+    "odi": {
+     "runs": 0.973,
+     "pace_wkt": 0.951,
+     "pace_econ": 0.992,
+     "spin_wkt": 1.119,
+     "spin_econ": 0.935
+    },
+    "t20": {
+     "runs": 1.096,
+     "pace_wkt": 1.011,
+     "pace_econ": 1.058,
+     "spin_wkt": 0.953,
+     "spin_econ": 1.051
+    }
+   }
+  },
+  "0443d94f": {
+   "name": "The Rose Bowl, Southampton",
+   "city": "Southampton",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 66,
+    "t20": 122,
+    "multiday": 88
+   },
+   "balls": {
+    "multiday": 148304,
+    "odi": 34278,
+    "t20": 26501
+   },
+   "intl": {
+    "test": 5,
+    "odi": 9,
+    "t20": 10
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.939,
+     "pace_wkt": 0.955,
+     "pace_econ": 0.934,
+     "spin_wkt": 1.003,
+     "spin_econ": 0.938,
+     "new_ball_pace": 1.008,
+     "wear_spin": 1.017
+    },
+    "odi": {
+     "runs": 1.052,
+     "pace_wkt": 0.949,
+     "pace_econ": 1.023,
+     "spin_wkt": 1.012,
+     "spin_econ": 1.103
+    },
+    "t20": {
+     "runs": 1.093,
+     "pace_wkt": 1.06,
+     "pace_econ": 1.04,
+     "spin_wkt": 1.112,
+     "spin_econ": 1.111
+    }
+   }
+  },
+  "044842ae": {
+   "name": "Khulna Divisional Stadium",
+   "city": "Khulna",
+   "country": "Bangladesh",
+   "last": 2015,
+   "matches": {
+    "multiday": 3,
+    "odi": 2,
+    "t20": 11
+   },
+   "balls": {
+    "multiday": 7321,
+    "odi": 1010,
+    "t20": 2587
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.992,
+     "pace_wkt": 0.767,
+     "pace_econ": 1.016,
+     "spin_wkt": 0.845,
+     "spin_econ": 1.065,
+     "new_ball_pace": 1.083,
+     "wear_spin": 1.269
+    },
+    "odi": {
+     "runs": 0.911,
+     "pace_wkt": 0.909,
+     "pace_econ": 0.975,
+     "spin_wkt": 1.086,
+     "spin_econ": 0.875
+    },
+    "t20": {
+     "runs": 0.972,
+     "pace_wkt": 1.015,
+     "pace_econ": 0.904,
+     "spin_wkt": 1.041,
+     "spin_econ": 0.986
+    }
+   }
+  },
+  "05ceed33": {
+   "name": "Boland Park, Paarl",
+   "city": "Paarl",
+   "country": "South Africa",
+   "last": 2025,
+   "matches": {
+    "t20": 47,
+    "odi": 8
+   },
+   "balls": {
+    "odi": 4643,
+    "t20": 10853
+   },
+   "intl": {
+    "odi": 6,
+    "t20": 2
+   },
+   "profiles": {
+    "odi": {
+     "runs": 0.94,
+     "pace_wkt": 0.94,
+     "pace_econ": 0.929,
+     "spin_wkt": 0.932,
+     "spin_econ": 0.962
+    },
+    "t20": {
+     "runs": 1.057,
+     "pace_wkt": 0.936,
+     "pace_econ": 1.049,
+     "spin_wkt": 0.907,
+     "spin_econ": 1.01
+    }
+   }
+  },
+  "0cda819b": {
+   "name": "International Sports Stadium, Coffs Harbour",
+   "city": "Coffs Harbour",
+   "country": "Australia",
+   "last": 2025,
+   "matches": {
+    "t20": 5
+   },
+   "balls": {
+    "t20": 1144
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.027,
+     "pace_wkt": 0.913,
+     "pace_econ": 1.01,
+     "spin_wkt": 1.035,
+     "spin_econ": 1.007
+    }
+   }
+  },
+  "0cef2db0": {
+   "name": "Aigburth, Liverpool",
+   "city": "Liverpool",
+   "country": "England",
+   "last": 2025,
+   "matches": {
+    "t20": 2,
+    "odi": 4,
+    "multiday": 3
+   },
+   "balls": {
+    "multiday": 5324,
+    "odi": 2289,
+    "t20": 464
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.857,
+     "pace_wkt": 1.125,
+     "pace_econ": 0.891,
+     "spin_wkt": 1.028,
+     "spin_econ": 0.873,
+     "new_ball_pace": 1.05,
+     "wear_spin": 1.199
+    },
+    "odi": {
+     "runs": 1.066,
+     "pace_wkt": 0.945,
+     "pace_econ": 1.051,
+     "spin_wkt": 0.899,
+     "spin_econ": 1.059
+    },
+    "t20": {
+     "runs": 1.007,
+     "pace_wkt": 1.065,
+     "pace_econ": 1.021,
+     "spin_wkt": 1.022,
+     "spin_econ": 1.084
+    }
+   }
+  },
+  "0f7729b7": {
+   "name": "York Park, Launceston",
+   "city": "Launceston",
+   "country": "Australia",
+   "last": 2024,
+   "matches": {
+    "t20": 11,
+    "odi": 3
+   },
+   "balls": {
+    "odi": 1555,
+    "t20": 2334
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.848,
+     "pace_wkt": 1.042,
+     "pace_econ": 0.855,
+     "spin_wkt": 0.957,
+     "spin_econ": 0.96
+    },
+    "t20": {
+     "runs": 0.975,
+     "pace_wkt": 1.208,
+     "pace_econ": 0.923,
+     "spin_wkt": 0.843,
+     "spin_econ": 1.037
+    }
+   }
+  },
+  "11938200": {
+   "name": "Queen's Park, Chesterfield",
+   "city": "Chesterfield",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "t20": 12,
+    "multiday": 10,
+    "odi": 4
+   },
+   "balls": {
+    "multiday": 16378,
+    "odi": 1145,
+    "t20": 2676
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.105,
+     "pace_wkt": 1.112,
+     "pace_econ": 1.073,
+     "spin_wkt": 1.104,
+     "spin_econ": 1.177,
+     "new_ball_pace": 1.047,
+     "wear_spin": 0.852
+    },
+    "odi": {
+     "runs": 0.967,
+     "pace_wkt": 1.066,
+     "pace_econ": 0.975,
+     "spin_wkt": 1.027,
+     "spin_econ": 1.077
+    },
+    "t20": {
+     "runs": 1.136,
+     "pace_wkt": 1.089,
+     "pace_econ": 1.1,
+     "spin_wkt": 1.241,
+     "spin_econ": 1.121
+    }
+   }
+  },
+  "11b76a2f": {
+   "name": "Drummoyne Oval, Sydney",
+   "city": "Sydney",
+   "country": "Australia",
+   "last": 2022,
+   "matches": {
+    "multiday": 3
+   },
+   "balls": {
+    "multiday": 5998
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.846,
+     "pace_wkt": 0.945,
+     "pace_econ": 0.848,
+     "spin_wkt": 0.896,
+     "spin_econ": 0.9,
+     "new_ball_pace": 1.018,
+     "wear_spin": 0.986
+    }
+   }
+  },
+  "12c104c1": {
+   "name": "Sheikh Zayed Stadium, Abu Dhabi",
+   "city": "Abu Dhabi",
+   "country": "UAE",
+   "last": 2025,
+   "matches": {
+    "t20": 174,
+    "odi": 31,
+    "multiday": 10
+   },
+   "balls": {
+    "multiday": 22615,
+    "odi": 17312,
+    "t20": 39725
+   },
+   "intl": {
+    "odi": 9,
+    "test": 3,
+    "t20": 22
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.014,
+     "pace_wkt": 1.013,
+     "pace_econ": 1.038,
+     "spin_wkt": 0.95,
+     "spin_econ": 0.995,
+     "new_ball_pace": 0.879,
+     "wear_spin": 1.172
+    },
+    "odi": {
+     "runs": 0.92,
+     "pace_wkt": 0.97,
+     "pace_econ": 0.945,
+     "spin_wkt": 0.882,
+     "spin_econ": 0.912
+    },
+    "t20": {
+     "runs": 0.972,
+     "pace_wkt": 0.968,
+     "pace_econ": 0.934,
+     "spin_wkt": 0.871,
+     "spin_econ": 0.967
+    }
+   }
+  },
+  "132928e2": {
+   "name": "Buffalo Park, KuGumpo City, East London",
+   "city": "East London",
+   "country": "South Africa",
+   "last": 2026,
+   "matches": {
+    "t20": 20,
+    "odi": 5
+   },
+   "balls": {
+    "odi": 2634,
+    "t20": 3989
+   },
+   "intl": {
+    "odi": 1,
+    "t20": 2
+   },
+   "profiles": {
+    "odi": {
+     "runs": 0.956,
+     "pace_wkt": 0.943,
+     "pace_econ": 0.996,
+     "spin_wkt": 1.169,
+     "spin_econ": 0.934
+    },
+    "t20": {
+     "runs": 1.065,
+     "pace_wkt": 1.064,
+     "pace_econ": 1.036,
+     "spin_wkt": 0.927,
+     "spin_econ": 1.049
+    }
+   }
+  },
+  "146a8a08": {
+   "name": "R Premadasa Stadium, Colombo",
+   "city": "Colombo",
+   "country": "Sri Lanka",
+   "last": 2026,
+   "matches": {
+    "t20": 117,
+    "odi": 55,
+    "multiday": 5
+   },
+   "balls": {
+    "multiday": 9504,
+    "odi": 28072,
+    "t20": 25493
+   },
+   "intl": {
+    "odi": 33,
+    "t20": 21
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.003,
+     "pace_wkt": 0.706,
+     "pace_econ": 1.061,
+     "spin_wkt": 0.899,
+     "spin_econ": 0.969,
+     "new_ball_pace": 1.251,
+     "wear_spin": 0.853
+    },
+    "odi": {
+     "runs": 0.989,
+     "pace_wkt": 0.941,
+     "pace_econ": 0.992,
+     "spin_wkt": 1.059,
+     "spin_econ": 0.979
+    },
+    "t20": {
+     "runs": 0.96,
+     "pace_wkt": 1.022,
+     "pace_econ": 0.951,
+     "spin_wkt": 1.079,
+     "spin_econ": 0.934
+    }
+   }
+  },
+  "163af78d": {
+   "name": "P Saravanamuttu Stadium, Colombo",
+   "city": "Colombo",
+   "country": "Sri Lanka",
+   "last": 2026,
+   "matches": {
+    "multiday": 15,
+    "t20": 26,
+    "odi": 14
+   },
+   "balls": {
+    "multiday": 24103,
+    "odi": 7126,
+    "t20": 4878
+   },
+   "intl": {
+    "test": 1
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.948,
+     "pace_wkt": 0.903,
+     "pace_econ": 0.958,
+     "spin_wkt": 1.099,
+     "spin_econ": 0.947,
+     "new_ball_pace": 1.071,
+     "wear_spin": 0.904
+    },
+    "odi": {
+     "runs": 0.994,
+     "pace_wkt": 0.934,
+     "pace_econ": 1.111,
+     "spin_wkt": 1.075,
+     "spin_econ": 0.954
+    },
+    "t20": {
+     "runs": 0.888,
+     "pace_wkt": 1.186,
+     "pace_econ": 0.922,
+     "spin_wkt": 1.144,
+     "spin_econ": 0.867
+    }
+   }
+  },
+  "189d0732": {
+   "name": "McLean Park, Napier",
+   "city": "Napier",
+   "country": "New Zealand",
+   "last": 2025,
+   "matches": {
+    "t20": 23,
+    "odi": 10,
+    "multiday": 25
+   },
+   "balls": {
+    "multiday": 46673,
+    "odi": 5047,
+    "t20": 5165
+   },
+   "intl": {
+    "odi": 5,
+    "t20": 5
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.944,
+     "pace_wkt": 1.014,
+     "pace_econ": 0.945,
+     "spin_wkt": 1.014,
+     "spin_econ": 0.937,
+     "new_ball_pace": 0.976,
+     "wear_spin": 1.068
+    },
+    "odi": {
+     "runs": 1.006,
+     "pace_wkt": 1.142,
+     "pace_econ": 0.978,
+     "spin_wkt": 0.903,
+     "spin_econ": 1.056
+    },
+    "t20": {
+     "runs": 1.124,
+     "pace_wkt": 1.08,
+     "pace_econ": 1.054,
+     "spin_wkt": 1.062,
+     "spin_econ": 1.162
+    }
+   }
+  },
+  "1b74c7ea": {
+   "name": "Sector 16 Stadium, Chandigarh",
+   "city": null,
+   "country": "India",
+   "last": 2019,
+   "matches": {
+    "t20": 13
+   },
+   "balls": {
+    "t20": 2561
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.009,
+     "pace_wkt": 0.885,
+     "pace_econ": 0.985,
+     "spin_wkt": 0.843,
+     "spin_econ": 1.021
+    }
+   }
+  },
+  "1e715f96": {
+   "name": "Campbell Park, Milton Keynes",
+   "city": "Milton Keynes",
+   "country": "England",
+   "last": 2014,
+   "matches": {
+    "odi": 1
+   },
+   "balls": {
+    "odi": 530
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.968,
+     "pace_wkt": 1.104,
+     "pace_econ": 0.979,
+     "spin_wkt": 0.977,
+     "spin_econ": 1.062
+    }
+   }
+  },
+  "1fdf4def": {
+   "name": "WACA, Perth",
+   "city": "Perth",
+   "country": "Australia",
+   "last": 2026,
+   "matches": {
+    "multiday": 37,
+    "odi": 32,
+    "t20": 30
+   },
+   "balls": {
+    "multiday": 69243,
+    "odi": 15170,
+    "t20": 6757
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.008,
+     "pace_wkt": 1.057,
+     "pace_econ": 0.965,
+     "spin_wkt": 1.037,
+     "spin_econ": 1.076,
+     "new_ball_pace": 0.879,
+     "wear_spin": 0.753
+    },
+    "odi": {
+     "runs": 0.926,
+     "pace_wkt": 1.135,
+     "pace_econ": 0.894,
+     "spin_wkt": 1.052,
+     "spin_econ": 1.015
+    },
+    "t20": {
+     "runs": 1.012,
+     "pace_wkt": 0.961,
+     "pace_econ": 0.965,
+     "spin_wkt": 0.756,
+     "spin_econ": 1.03
+    }
+   }
+  },
+  "20c7c4e4": {
+   "name": "Recreation Ground, Rangiora",
+   "city": "Rangiora",
+   "country": "New Zealand",
+   "last": 2025,
+   "matches": {
+    "multiday": 26,
+    "t20": 1
+   },
+   "balls": {
+    "multiday": 47629,
+    "t20": 240
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.014,
+     "pace_wkt": 1.022,
+     "pace_econ": 1.004,
+     "spin_wkt": 1.022,
+     "spin_econ": 1.037,
+     "new_ball_pace": 1.082,
+     "wear_spin": 1.005
+    },
+    "t20": {
+     "runs": 1.085,
+     "pace_wkt": 1.007,
+     "pace_econ": 1.047,
+     "spin_wkt": 1.095,
+     "spin_econ": 1.125
+    }
+   }
+  },
+  "23d8819f": {
+   "name": "Wellington Regional Stadium",
+   "city": "Wellington",
+   "country": "New Zealand",
+   "last": 2025,
+   "matches": {
+    "odi": 12,
+    "t20": 14,
+    "multiday": 1
+   },
+   "balls": {
+    "multiday": 1609,
+    "odi": 6353,
+    "t20": 3137
+   },
+   "intl": {
+    "odi": 2,
+    "t20": 9
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.855,
+     "pace_wkt": 0.935,
+     "pace_econ": 0.918,
+     "spin_wkt": 1.063,
+     "spin_econ": 0.911,
+     "new_ball_pace": 0.968,
+     "wear_spin": 0.896
+    },
+    "odi": {
+     "runs": 0.991,
+     "pace_wkt": 1.052,
+     "pace_econ": 0.98,
+     "spin_wkt": 0.991,
+     "spin_econ": 1.008
+    },
+    "t20": {
+     "runs": 1.124,
+     "pace_wkt": 0.976,
+     "pace_econ": 1.061,
+     "spin_wkt": 1.232,
+     "spin_econ": 1.139
+    }
+   }
+  },
+  "2489737f": {
+   "name": "Ray Mitchell Oval, Harrup Park, Mackay",
+   "city": "Mackay",
+   "country": "Australia",
+   "last": 2026,
+   "matches": {
+    "multiday": 2,
+    "odi": 3
+   },
+   "balls": {
+    "multiday": 2530,
+    "odi": 1559
+   },
+   "intl": {
+    "odi": 2,
+    "test": 1
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.95,
+     "pace_wkt": 1.237,
+     "pace_econ": 0.95,
+     "spin_wkt": 1.014,
+     "spin_econ": 0.981,
+     "new_ball_pace": 1.008,
+     "wear_spin": 1.346
+    },
+    "odi": {
+     "runs": 1.099,
+     "pace_wkt": 1.031,
+     "pace_econ": 1.059,
+     "spin_wkt": 1.084,
+     "spin_econ": 1.055
+    }
+   }
+  },
+  "2592a1a2": {
+   "name": "Cobham Oval (New), Whangarei",
+   "city": "Whangarei",
+   "country": "New Zealand",
+   "last": 2025,
+   "matches": {
+    "multiday": 14,
+    "odi": 1,
+    "t20": 1
+   },
+   "balls": {
+    "multiday": 24314,
+    "odi": 576,
+    "t20": 225
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.937,
+     "pace_wkt": 0.879,
+     "pace_econ": 0.935,
+     "spin_wkt": 1.032,
+     "spin_econ": 0.936,
+     "new_ball_pace": 1.073,
+     "wear_spin": 0.889
+    },
+    "odi": {
+     "runs": 0.942,
+     "pace_wkt": 0.993,
+     "pace_econ": 0.956,
+     "spin_wkt": 0.999,
+     "spin_econ": 1.007
+    },
+    "t20": {
+     "runs": 0.931,
+     "pace_wkt": 1.04,
+     "pace_econ": 1.023,
+     "spin_wkt": 1.103,
+     "spin_econ": 1.032
+    }
+   }
+  },
+  "25b64fb5": {
+   "name": "Kingsmead, Durban",
+   "city": "Durban",
+   "country": "South Africa",
+   "last": 2026,
+   "matches": {
+    "t20": 85,
+    "multiday": 8,
+    "odi": 11
+   },
+   "balls": {
+    "multiday": 14198,
+    "odi": 5436,
+    "t20": 17969
+   },
+   "intl": {
+    "test": 4,
+    "t20": 6,
+    "odi": 4
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.98,
+     "pace_wkt": 1.144,
+     "pace_econ": 0.977,
+     "spin_wkt": 1.104,
+     "spin_econ": 0.989,
+     "new_ball_pace": 0.938,
+     "wear_spin": 0.998
+    },
+    "odi": {
+     "runs": 1.012,
+     "pace_wkt": 0.949,
+     "pace_econ": 1.001,
+     "spin_wkt": 1.101,
+     "spin_econ": 0.996
+    },
+    "t20": {
+     "runs": 1.063,
+     "pace_wkt": 1.141,
+     "pace_econ": 1.032,
+     "spin_wkt": 1.017,
+     "spin_econ": 1.044
+    }
+   }
+  },
+  "25fd68ff": {
+   "name": "College Ground, Cheltenham",
+   "city": "Cheltenham",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "t20": 18,
+    "multiday": 22,
+    "odi": 8
+   },
+   "balls": {
+    "multiday": 39951,
+    "odi": 4530,
+    "t20": 3772
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.007,
+     "pace_wkt": 1.014,
+     "pace_econ": 0.978,
+     "spin_wkt": 0.838,
+     "spin_econ": 1.085,
+     "new_ball_pace": 0.973,
+     "wear_spin": 0.792
+    },
+    "odi": {
+     "runs": 1.063,
+     "pace_wkt": 1.027,
+     "pace_econ": 1.02,
+     "spin_wkt": 0.943,
+     "spin_econ": 1.127
+    },
+    "t20": {
+     "runs": 1.103,
+     "pace_wkt": 1.139,
+     "pace_econ": 1.04,
+     "spin_wkt": 1.121,
+     "spin_econ": 1.148
+    }
+   }
+  },
+  "291a7a33": {
+   "name": "Melbourne Cricket Ground",
+   "city": "Melbourne",
+   "country": "Australia",
+   "last": 2025,
+   "matches": {
+    "multiday": 28,
+    "odi": 21,
+    "t20": 87
+   },
+   "balls": {
+    "multiday": 51216,
+    "odi": 11263,
+    "t20": 19661
+   },
+   "intl": {
+    "t20": 9,
+    "test": 8,
+    "odi": 4
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.956,
+     "pace_wkt": 1.065,
+     "pace_econ": 0.933,
+     "spin_wkt": 0.887,
+     "spin_econ": 0.972,
+     "new_ball_pace": 0.973,
+     "wear_spin": 1.001
+    },
+    "odi": {
+     "runs": 0.914,
+     "pace_wkt": 0.946,
+     "pace_econ": 0.902,
+     "spin_wkt": 0.841,
+     "spin_econ": 0.956
+    },
+    "t20": {
+     "runs": 1.021,
+     "pace_wkt": 0.989,
+     "pace_econ": 0.979,
+     "spin_wkt": 0.913,
+     "spin_econ": 1.023
+    }
+   }
+  },
+  "2a20f4bc": {
+   "name": "Old Trafford, Manchester",
+   "city": "Manchester",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "multiday": 81,
+    "odi": 46,
+    "t20": 114
+   },
+   "balls": {
+    "multiday": 139486,
+    "odi": 22877,
+    "t20": 24362
+   },
+   "intl": {
+    "odi": 11,
+    "t20": 9,
+    "test": 8
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.946,
+     "pace_wkt": 0.94,
+     "pace_econ": 0.943,
+     "spin_wkt": 0.933,
+     "spin_econ": 0.936,
+     "new_ball_pace": 1.082,
+     "wear_spin": 1.016
+    },
+    "odi": {
+     "runs": 1.023,
+     "pace_wkt": 1.01,
+     "pace_econ": 1.001,
+     "spin_wkt": 1.093,
+     "spin_econ": 1.06
+    },
+    "t20": {
+     "runs": 1.122,
+     "pace_wkt": 1.088,
+     "pace_econ": 1.077,
+     "spin_wkt": 1.066,
+     "spin_econ": 1.126
+    }
+   }
+  },
+  "2e3b883d": {
+   "name": "Galle International Stadium",
+   "city": "Galle",
+   "country": "Sri Lanka",
+   "last": 2026,
+   "matches": {
+    "multiday": 42,
+    "odi": 4
+   },
+   "balls": {
+    "multiday": 76022,
+    "odi": 1594
+   },
+   "intl": {
+    "test": 20
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.964,
+     "pace_wkt": 0.819,
+     "pace_econ": 0.976,
+     "spin_wkt": 0.994,
+     "spin_econ": 0.969,
+     "new_ball_pace": 1.004,
+     "wear_spin": 1.095
+    },
+    "odi": {
+     "runs": 0.998,
+     "pace_wkt": 0.957,
+     "pace_econ": 1.004,
+     "spin_wkt": 1.078,
+     "spin_econ": 1.025
+    }
+   }
+  },
+  "2fa1bb17": {
+   "name": "Sharjah Cricket Stadium",
+   "city": "Sharjah",
+   "country": "UAE",
+   "last": 2025,
+   "matches": {
+    "odi": 29,
+    "multiday": 4,
+    "t20": 127
+   },
+   "balls": {
+    "multiday": 8972,
+    "odi": 15663,
+    "t20": 28340
+   },
+   "intl": {
+    "odi": 5,
+    "t20": 19
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.034,
+     "pace_wkt": 1.061,
+     "pace_econ": 1.005,
+     "spin_wkt": 1.005,
+     "spin_econ": 1.044,
+     "new_ball_pace": 1.059,
+     "wear_spin": 1.001
+    },
+    "odi": {
+     "runs": 0.963,
+     "pace_wkt": 0.908,
+     "pace_econ": 0.991,
+     "spin_wkt": 0.968,
+     "spin_econ": 0.956
+    },
+    "t20": {
+     "runs": 0.987,
+     "pace_wkt": 0.981,
+     "pace_econ": 0.941,
+     "spin_wkt": 0.941,
+     "spin_econ": 0.998
+    }
+   }
+  },
+  "3131e8a6": {
+   "name": "Rugby School Ground, Rugby",
+   "city": "Rugby",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 10
+   },
+   "balls": {
+    "odi": 5462
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.985,
+     "pace_wkt": 1.015,
+     "pace_econ": 0.976,
+     "spin_wkt": 1.164,
+     "spin_econ": 1.028
+    }
+   }
+  },
+  "31889d8b": {
+   "name": "Merrion Cricket Club Ground, Dublin",
+   "city": "Dublin",
+   "country": "Ireland",
+   "last": 2017,
+   "matches": {
+    "t20": 2
+   },
+   "balls": {
+    "t20": 455
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.921,
+     "pace_wkt": 1.011,
+     "pace_econ": 0.915,
+     "spin_wkt": 1.0,
+     "spin_econ": 0.929
+    }
+   }
+  },
+  "3198489d": {
+   "name": "Sydney Cricket Ground",
+   "city": "Sydney",
+   "country": "Australia",
+   "last": 2025,
+   "matches": {
+    "multiday": 31,
+    "odi": 22,
+    "t20": 83
+   },
+   "balls": {
+    "multiday": 54350,
+    "odi": 11394,
+    "t20": 17925
+   },
+   "intl": {
+    "t20": 14,
+    "odi": 7,
+    "test": 8
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.031,
+     "pace_wkt": 1.04,
+     "pace_econ": 1.013,
+     "spin_wkt": 0.92,
+     "spin_econ": 1.011,
+     "new_ball_pace": 0.939,
+     "wear_spin": 1.151
+    },
+    "odi": {
+     "runs": 0.987,
+     "pace_wkt": 0.934,
+     "pace_econ": 0.981,
+     "spin_wkt": 0.98,
+     "spin_econ": 0.998
+    },
+    "t20": {
+     "runs": 1.044,
+     "pace_wkt": 1.054,
+     "pace_econ": 1.019,
+     "spin_wkt": 0.948,
+     "spin_econ": 1.011
+    }
+   }
+  },
+  "33ec7769": {
+   "name": "Fitzherbert Park, Palmerston North",
+   "city": "Palmerston North",
+   "country": "New Zealand",
+   "last": 2025,
+   "matches": {
+    "multiday": 6,
+    "t20": 5
+   },
+   "balls": {
+    "multiday": 9838,
+    "t20": 1120
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.993,
+     "pace_wkt": 1.066,
+     "pace_econ": 1.028,
+     "spin_wkt": 1.035,
+     "spin_econ": 0.941,
+     "new_ball_pace": 0.947,
+     "wear_spin": 1.196
+    },
+    "t20": {
+     "runs": 1.186,
+     "pace_wkt": 1.013,
+     "pace_econ": 1.18,
+     "spin_wkt": 1.128,
+     "spin_econ": 1.087
+    }
+   }
+  },
+  "34f4a4a5": {
+   "name": "Sano International Cricket Ground",
+   "city": "Sano",
+   "country": "Japan",
+   "last": 2026,
+   "matches": {
+    "t20": 39
+   },
+   "balls": {
+    "t20": 7935
+   },
+   "intl": {
+    "t20": 1
+   },
+   "profiles": {
+    "t20": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0
+    }
+   }
+  },
+  "351ac0b1": {
+   "name": "Karnataka State Cricket Association Stadium, Bangalore, Bengaluru",
+   "city": "Bengaluru",
+   "country": "India",
+   "last": 2026,
+   "matches": {
+    "t20": 99,
+    "multiday": 5,
+    "odi": 8
+   },
+   "balls": {
+    "multiday": 7229,
+    "odi": 4143,
+    "t20": 21950
+   },
+   "intl": {
+    "t20": 4,
+    "odi": 6,
+    "test": 2
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.104,
+     "pace_wkt": 1.066,
+     "pace_econ": 1.047,
+     "spin_wkt": 1.447,
+     "spin_econ": 1.059,
+     "new_ball_pace": 1.055,
+     "wear_spin": 0.772
+    },
+    "odi": {
+     "runs": 1.171,
+     "pace_wkt": 0.962,
+     "pace_econ": 1.142,
+     "spin_wkt": 0.927,
+     "spin_econ": 1.142
+    },
+    "t20": {
+     "runs": 1.166,
+     "pace_wkt": 0.952,
+     "pace_econ": 1.115,
+     "spin_wkt": 0.888,
+     "spin_econ": 1.162
+    }
+   }
+  },
+  "354f95b9": {
+   "name": "Holkar Cricket Stadium, Indore",
+   "city": "Indore",
+   "country": "India",
+   "last": 2026,
+   "matches": {
+    "multiday": 3,
+    "t20": 52,
+    "odi": 5
+   },
+   "balls": {
+    "multiday": 4705,
+    "odi": 2743,
+    "t20": 11550
+   },
+   "intl": {
+    "test": 2,
+    "t20": 3,
+    "odi": 3
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.064,
+     "pace_wkt": 0.894,
+     "pace_econ": 1.031,
+     "spin_wkt": 1.257,
+     "spin_econ": 1.01,
+     "new_ball_pace": 1.011,
+     "wear_spin": 1.107
+    },
+    "odi": {
+     "runs": 1.169,
+     "pace_wkt": 0.996,
+     "pace_econ": 1.133,
+     "spin_wkt": 1.039,
+     "spin_econ": 1.149
+    },
+    "t20": {
+     "runs": 1.073,
+     "pace_wkt": 0.959,
+     "pace_econ": 1.04,
+     "spin_wkt": 0.855,
+     "spin_econ": 1.057
+    }
+   }
+  },
+  "35f11f32": {
+   "name": "Molyneux Park, Alexandra",
+   "city": "Alexandra",
+   "country": "New Zealand",
+   "last": 2025,
+   "matches": {
+    "t20": 14,
+    "multiday": 8
+   },
+   "balls": {
+    "multiday": 16035,
+    "t20": 3034
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.914,
+     "pace_wkt": 0.822,
+     "pace_econ": 0.912,
+     "spin_wkt": 0.992,
+     "spin_econ": 0.931,
+     "new_ball_pace": 0.997,
+     "wear_spin": 1.36
+    },
+    "t20": {
+     "runs": 1.065,
+     "pace_wkt": 1.138,
+     "pace_econ": 0.987,
+     "spin_wkt": 1.058,
+     "spin_econ": 1.122
+    }
+   }
+  },
+  "36a49c1a": {
+   "name": "Radlett Cricket Club, Radlett",
+   "city": "Radlett",
+   "country": "England",
+   "last": 2025,
+   "matches": {
+    "odi": 17,
+    "multiday": 1,
+    "t20": 8
+   },
+   "balls": {
+    "multiday": 1420,
+    "odi": 9078,
+    "t20": 1827
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.044,
+     "pace_wkt": 1.012,
+     "pace_econ": 1.044,
+     "spin_wkt": 0.935,
+     "spin_econ": 0.98,
+     "new_ball_pace": 0.861,
+     "wear_spin": 1.026
+    },
+    "odi": {
+     "runs": 1.095,
+     "pace_wkt": 1.042,
+     "pace_econ": 1.071,
+     "spin_wkt": 1.017,
+     "spin_econ": 1.11
+    },
+    "t20": {
+     "runs": 1.219,
+     "pace_wkt": 1.025,
+     "pace_econ": 1.127,
+     "spin_wkt": 1.186,
+     "spin_econ": 1.246
+    }
+   }
+  },
+  "38a7a67b": {
+   "name": "Grace Road, Leicester",
+   "city": "Leicester",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "t20": 82,
+    "odi": 45,
+    "multiday": 83
+   },
+   "balls": {
+    "multiday": 132498,
+    "odi": 23340,
+    "t20": 18030
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.04,
+     "pace_wkt": 0.984,
+     "pace_econ": 1.044,
+     "spin_wkt": 0.941,
+     "spin_econ": 0.998,
+     "new_ball_pace": 0.98,
+     "wear_spin": 1.145
+    },
+    "odi": {
+     "runs": 1.054,
+     "pace_wkt": 1.017,
+     "pace_econ": 1.017,
+     "spin_wkt": 0.873,
+     "spin_econ": 1.141
+    },
+    "t20": {
+     "runs": 1.107,
+     "pace_wkt": 1.08,
+     "pace_econ": 1.051,
+     "spin_wkt": 1.103,
+     "spin_econ": 1.125
+    }
+   }
+  },
+  "3d631e0e": {
+   "name": "Eden Park Outer Oval, Auckland",
+   "city": "Auckland",
+   "country": "New Zealand",
+   "last": 2025,
+   "matches": {
+    "t20": 40,
+    "multiday": 29
+   },
+   "balls": {
+    "multiday": 54611,
+    "t20": 8717
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.027,
+     "pace_wkt": 0.921,
+     "pace_econ": 1.017,
+     "spin_wkt": 0.962,
+     "spin_econ": 1.043,
+     "new_ball_pace": 0.996,
+     "wear_spin": 1.039
+    },
+    "t20": {
+     "runs": 1.152,
+     "pace_wkt": 1.031,
+     "pace_econ": 1.073,
+     "spin_wkt": 1.112,
+     "spin_econ": 1.186
+    }
+   }
+  },
+  "3dc422fc": {
+   "name": "Centurion Park",
+   "city": "Centurion",
+   "country": "South Africa",
+   "last": 2026,
+   "matches": {
+    "t20": 73,
+    "odi": 18,
+    "multiday": 13
+   },
+   "balls": {
+    "multiday": 21293,
+    "odi": 8818,
+    "t20": 15298
+   },
+   "intl": {
+    "odi": 8,
+    "t20": 10,
+    "test": 7
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.054,
+     "pace_wkt": 1.307,
+     "pace_econ": 1.046,
+     "spin_wkt": 0.781,
+     "spin_econ": 1.056,
+     "new_ball_pace": 0.896,
+     "wear_spin": 0.998
+    },
+    "odi": {
+     "runs": 1.066,
+     "pace_wkt": 1.014,
+     "pace_econ": 1.044,
+     "spin_wkt": 0.981,
+     "spin_econ": 1.055
+    },
+    "t20": {
+     "runs": 1.188,
+     "pace_wkt": 1.136,
+     "pace_econ": 1.126,
+     "spin_wkt": 0.9,
+     "spin_econ": 1.193
+    }
+   }
+  },
+  "3e4de790": {
+   "name": "Woodbridge Road, Guildford",
+   "city": "Guildford",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "multiday": 6,
+    "odi": 12
+   },
+   "balls": {
+    "multiday": 10406,
+    "odi": 6025
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.072,
+     "pace_wkt": 1.026,
+     "pace_econ": 1.064,
+     "spin_wkt": 0.806,
+     "spin_econ": 1.046,
+     "new_ball_pace": 0.886,
+     "wear_spin": 1.002
+    },
+    "odi": {
+     "runs": 1.111,
+     "pace_wkt": 1.185,
+     "pace_econ": 1.066,
+     "spin_wkt": 0.851,
+     "spin_econ": 1.158
+    }
+   }
+  },
+  "3e9ce5d3": {
+   "name": "Bankstown Oval, Sydney",
+   "city": "Sydney",
+   "country": "Australia",
+   "last": 2021,
+   "matches": {
+    "multiday": 2,
+    "odi": 1
+   },
+   "balls": {
+    "multiday": 3714,
+    "odi": 543
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.918,
+     "pace_wkt": 0.988,
+     "pace_econ": 0.886,
+     "spin_wkt": 0.777,
+     "spin_econ": 1.003,
+     "new_ball_pace": 0.978,
+     "wear_spin": 1.173
+    },
+    "odi": {
+     "runs": 0.822,
+     "pace_wkt": 1.028,
+     "pace_econ": 0.853,
+     "spin_wkt": 1.019,
+     "spin_econ": 0.973
+    }
+   }
+  },
+  "405a8927": {
+   "name": "Mangaung Oval, Bloemfontein",
+   "city": "Bloemfontein",
+   "country": "South Africa",
+   "last": 2024,
+   "matches": {
+    "t20": 21,
+    "odi": 8,
+    "multiday": 1
+   },
+   "balls": {
+    "multiday": 1233,
+    "odi": 4288,
+    "t20": 4698
+   },
+   "intl": {
+    "odi": 6
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.263,
+     "pace_wkt": 1.279,
+     "pace_econ": 1.153,
+     "spin_wkt": 0.902,
+     "spin_econ": 1.137,
+     "new_ball_pace": 0.799,
+     "wear_spin": 1.129
+    },
+    "odi": {
+     "runs": 1.087,
+     "pace_wkt": 1.066,
+     "pace_econ": 1.04,
+     "spin_wkt": 1.061,
+     "spin_econ": 1.103
+    },
+    "t20": {
+     "runs": 1.004,
+     "pace_wkt": 0.901,
+     "pace_econ": 0.97,
+     "spin_wkt": 0.857,
+     "spin_econ": 1.003
+    }
+   }
+  },
+  "425055d2": {
+   "name": "Chittagong Divisional Stadium, Chattogram",
+   "city": "Chattogram",
+   "country": "Bangladesh",
+   "last": 2025,
+   "matches": {
+    "odi": 12,
+    "multiday": 15,
+    "t20": 117
+   },
+   "balls": {
+    "multiday": 31636,
+    "odi": 6532,
+    "t20": 26758
+   },
+   "intl": {
+    "test": 8,
+    "odi": 8,
+    "t20": 8
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.945,
+     "pace_wkt": 0.777,
+     "pace_econ": 0.999,
+     "spin_wkt": 0.893,
+     "spin_econ": 1.002,
+     "new_ball_pace": 1.092,
+     "wear_spin": 1.01
+    },
+    "odi": {
+     "runs": 0.999,
+     "pace_wkt": 0.881,
+     "pace_econ": 1.004,
+     "spin_wkt": 0.953,
+     "spin_econ": 0.98
+    },
+    "t20": {
+     "runs": 1.008,
+     "pace_wkt": 1.065,
+     "pace_econ": 0.964,
+     "spin_wkt": 1.061,
+     "spin_econ": 1.0
+    }
+   }
+  },
+  "4414dcff": {
+   "name": "Windsor Park, Roseau, Dominica",
+   "city": "Dominica",
+   "country": "West Indies",
+   "last": 2023,
+   "matches": {
+    "multiday": 4,
+    "t20": 4
+   },
+   "balls": {
+    "multiday": 6923,
+    "t20": 751
+   },
+   "intl": {
+    "t20": 2,
+    "test": 1
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.822,
+     "pace_wkt": 0.825,
+     "pace_econ": 0.815,
+     "spin_wkt": 1.254,
+     "spin_econ": 0.94,
+     "new_ball_pace": 1.037,
+     "wear_spin": 1.098
+    },
+    "t20": {
+     "runs": 1.046,
+     "pace_wkt": 1.089,
+     "pace_econ": 1.043,
+     "spin_wkt": 1.026,
+     "spin_econ": 0.982
+    }
+   }
+  },
+  "441641a6": {
+   "name": "Daren Sammy National Cricket Stadium, Gros Islet",
+   "city": "Gros Islet",
+   "country": "West Indies",
+   "last": 2026,
+   "matches": {
+    "t20": 66,
+    "multiday": 5,
+    "odi": 1
+   },
+   "balls": {
+    "multiday": 8248,
+    "odi": 242,
+    "t20": 13888
+   },
+   "intl": {
+    "test": 5,
+    "odi": 1,
+    "t20": 14
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.912,
+     "pace_wkt": 1.172,
+     "pace_econ": 0.956,
+     "spin_wkt": 0.862,
+     "spin_econ": 0.937,
+     "new_ball_pace": 0.929,
+     "wear_spin": 1.143
+    },
+    "odi": {
+     "runs": 1.012,
+     "pace_wkt": 1.224,
+     "pace_econ": 1.004,
+     "spin_wkt": 1.103,
+     "spin_econ": 0.921
+    },
+    "t20": {
+     "runs": 1.104,
+     "pace_wkt": 1.013,
+     "pace_econ": 1.079,
+     "spin_wkt": 0.944,
+     "spin_econ": 1.063
+    }
+   }
+  },
+  "4666efc5": {
+   "name": "Gaddafi Stadium, Lahore",
+   "city": "Lahore",
+   "country": "Pakistan",
+   "last": 2026,
+   "matches": {
+    "t20": 117,
+    "odi": 13,
+    "multiday": 2
+   },
+   "balls": {
+    "multiday": 4224,
+    "odi": 7082,
+    "t20": 26473
+   },
+   "intl": {
+    "t20": 25,
+    "test": 2,
+    "odi": 10
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.856,
+     "pace_wkt": 0.95,
+     "pace_econ": 0.855,
+     "spin_wkt": 1.039,
+     "spin_econ": 0.93,
+     "new_ball_pace": 0.82,
+     "wear_spin": 1.277
+    },
+    "odi": {
+     "runs": 1.041,
+     "pace_wkt": 0.837,
+     "pace_econ": 1.055,
+     "spin_wkt": 0.91,
+     "spin_econ": 1.012
+    },
+    "t20": {
+     "runs": 1.039,
+     "pace_wkt": 0.994,
+     "pace_econ": 1.003,
+     "spin_wkt": 0.96,
+     "spin_econ": 1.035
+    }
+   }
+  },
+  "477f1ae2": {
+   "name": "Docklands Stadium, Melbourne",
+   "city": "Melbourne",
+   "country": "Australia",
+   "last": 2025,
+   "matches": {
+    "t20": 69
+   },
+   "balls": {
+    "t20": 15825
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.042,
+     "pace_wkt": 0.956,
+     "pace_econ": 1.012,
+     "spin_wkt": 0.975,
+     "spin_econ": 1.014
+    }
+   }
+  },
+  "4bacac99": {
+   "name": "Rangiri Dambulla International Stadium",
+   "city": "Dambulla",
+   "country": "Sri Lanka",
+   "last": 2026,
+   "matches": {
+    "odi": 13,
+    "t20": 26,
+    "multiday": 2
+   },
+   "balls": {
+    "multiday": 3164,
+    "odi": 5556,
+    "t20": 5936
+   },
+   "intl": {
+    "odi": 5,
+    "t20": 8
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.004,
+     "pace_wkt": 0.863,
+     "pace_econ": 1.049,
+     "spin_wkt": 1.227,
+     "spin_econ": 0.989,
+     "new_ball_pace": 1.082,
+     "wear_spin": 1.054
+    },
+    "odi": {
+     "runs": 1.052,
+     "pace_wkt": 1.034,
+     "pace_econ": 0.98,
+     "spin_wkt": 1.058,
+     "spin_econ": 1.087
+    },
+    "t20": {
+     "runs": 1.077,
+     "pace_wkt": 1.045,
+     "pace_econ": 1.023,
+     "spin_wkt": 1.075,
+     "spin_econ": 1.082
+    }
+   }
+  },
+  "4cd78d95": {
+   "name": "The County Ground, Beckenham",
+   "city": "Beckenham",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "t20": 7,
+    "multiday": 5,
+    "odi": 18
+   },
+   "balls": {
+    "multiday": 9113,
+    "odi": 8981,
+    "t20": 1643
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.102,
+     "pace_wkt": 0.875,
+     "pace_econ": 1.085,
+     "spin_wkt": 0.806,
+     "spin_econ": 1.073,
+     "new_ball_pace": 1.067,
+     "wear_spin": 1.154
+    },
+    "odi": {
+     "runs": 1.074,
+     "pace_wkt": 0.967,
+     "pace_econ": 1.049,
+     "spin_wkt": 0.976,
+     "spin_econ": 1.106
+    },
+    "t20": {
+     "runs": 1.131,
+     "pace_wkt": 1.032,
+     "pace_econ": 1.09,
+     "spin_wkt": 0.994,
+     "spin_econ": 1.121
+    }
+   }
+  },
+  "4e9b49e9": {
+   "name": "Harry Barker Reserve, Gisborne",
+   "city": "Gisborne",
+   "country": "New Zealand",
+   "last": 2013,
+   "matches": {
+    "multiday": 2
+   },
+   "balls": {
+    "multiday": 3193
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.916,
+     "pace_wkt": 0.926,
+     "pace_econ": 0.915,
+     "spin_wkt": 1.048,
+     "spin_econ": 0.997,
+     "new_ball_pace": 1.037,
+     "wear_spin": 1.154
+    }
+   }
+  },
+  "4ea2b916": {
+   "name": "Cricket Field Road Ground, Horsham",
+   "city": "Horsham",
+   "country": "England",
+   "last": 2015,
+   "matches": {
+    "multiday": 2,
+    "odi": 1
+   },
+   "balls": {
+    "multiday": 3657,
+    "odi": 600
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.043,
+     "pace_wkt": 1.034,
+     "pace_econ": 1.021,
+     "spin_wkt": 0.934,
+     "spin_econ": 1.027,
+     "new_ball_pace": 0.983,
+     "wear_spin": 1.664
+    },
+    "odi": {
+     "runs": 1.051,
+     "pace_wkt": 0.907,
+     "pace_econ": 1.019,
+     "spin_wkt": 1.024,
+     "spin_econ": 1.099
+    }
+   }
+  },
+  "4f19260e": {
+   "name": "The County Ground, Chelmsford",
+   "city": "Chelmsford",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "t20": 81,
+    "odi": 57,
+    "multiday": 85
+   },
+   "balls": {
+    "multiday": 139551,
+    "odi": 30337,
+    "t20": 18190
+   },
+   "intl": {
+    "odi": 3
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.972,
+     "pace_wkt": 1.036,
+     "pace_econ": 0.965,
+     "spin_wkt": 1.101,
+     "spin_econ": 0.962,
+     "new_ball_pace": 1.038,
+     "wear_spin": 1.026
+    },
+    "odi": {
+     "runs": 1.045,
+     "pace_wkt": 0.992,
+     "pace_econ": 1.035,
+     "spin_wkt": 1.062,
+     "spin_econ": 1.062
+    },
+    "t20": {
+     "runs": 1.201,
+     "pace_wkt": 1.06,
+     "pace_econ": 1.124,
+     "spin_wkt": 1.213,
+     "spin_econ": 1.25
+    }
+   }
+  },
+  "50039b09": {
+   "name": "St Lawrence Ground, Canterbury",
+   "city": "Canterbury",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "t20": 80,
+    "odi": 31,
+    "multiday": 73
+   },
+   "balls": {
+    "multiday": 121184,
+    "odi": 16385,
+    "t20": 17895
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.023,
+     "pace_wkt": 1.011,
+     "pace_econ": 1.012,
+     "spin_wkt": 0.831,
+     "spin_econ": 1.026,
+     "new_ball_pace": 1.069,
+     "wear_spin": 0.956
+    },
+    "odi": {
+     "runs": 1.011,
+     "pace_wkt": 0.991,
+     "pace_econ": 1.001,
+     "spin_wkt": 1.086,
+     "spin_econ": 1.026
+    },
+    "t20": {
+     "runs": 1.143,
+     "pace_wkt": 1.008,
+     "pace_econ": 1.078,
+     "spin_wkt": 1.056,
+     "spin_econ": 1.162
+    }
+   }
+  },
+  "5094a793": {
+   "name": "Rajiv Gandhi International Stadium, Uppal, Hyderabad",
+   "city": "Hyderabad",
+   "country": "India",
+   "last": 2026,
+   "matches": {
+    "multiday": 5,
+    "t20": 79,
+    "odi": 6
+   },
+   "balls": {
+    "multiday": 9798,
+    "odi": 3449,
+    "t20": 18069
+   },
+   "intl": {
+    "test": 2,
+    "odi": 5,
+    "t20": 3
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.023,
+     "pace_wkt": 0.893,
+     "pace_econ": 1.024,
+     "spin_wkt": 1.127,
+     "spin_econ": 0.97,
+     "new_ball_pace": 0.998,
+     "wear_spin": 1.069
+    },
+    "odi": {
+     "runs": 1.04,
+     "pace_wkt": 0.978,
+     "pace_econ": 1.038,
+     "spin_wkt": 0.939,
+     "spin_econ": 1.052
+    },
+    "t20": {
+     "runs": 1.118,
+     "pace_wkt": 0.913,
+     "pace_econ": 1.058,
+     "spin_wkt": 0.8,
+     "spin_econ": 1.14
+    }
+   }
+  },
+  "57d6be70": {
+   "name": "Colin Maiden Park, Auckland",
+   "city": "Auckland",
+   "country": "New Zealand",
+   "last": 2022,
+   "matches": {
+    "multiday": 8
+   },
+   "balls": {
+    "multiday": 15984
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.989,
+     "pace_wkt": 0.888,
+     "pace_econ": 1.003,
+     "spin_wkt": 0.924,
+     "spin_econ": 0.964,
+     "new_ball_pace": 1.117,
+     "wear_spin": 1.143
+    }
+   }
+  },
+  "586b8dfc": {
+   "name": "Harare Sports Club",
+   "city": "Harare",
+   "country": "Zimbabwe",
+   "last": 2026,
+   "matches": {
+    "odi": 82,
+    "t20": 63,
+    "multiday": 13
+   },
+   "balls": {
+    "multiday": 27232,
+    "odi": 43168,
+    "t20": 14156
+   },
+   "intl": {
+    "t20": 48,
+    "odi": 41,
+    "test": 6
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.867,
+     "pace_wkt": 0.809,
+     "pace_econ": 0.936,
+     "spin_wkt": 1.013,
+     "spin_econ": 1.066,
+     "new_ball_pace": 1.01,
+     "wear_spin": 0.822
+    },
+    "odi": {
+     "runs": 0.928,
+     "pace_wkt": 0.975,
+     "pace_econ": 0.922,
+     "spin_wkt": 1.042,
+     "spin_econ": 0.95
+    },
+    "t20": {
+     "runs": 0.963,
+     "pace_wkt": 0.995,
+     "pace_econ": 0.914,
+     "spin_wkt": 1.008,
+     "spin_econ": 0.989
+    }
+   }
+  },
+  "59af6dc1": {
+   "name": "Udayana Cricket Ground, Bali",
+   "city": "Bali",
+   "country": "Indonesia",
+   "last": 2026,
+   "matches": {
+    "t20": 80
+   },
+   "balls": {
+    "t20": 15921
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0
+    }
+   }
+  },
+  "59c5568b": {
+   "name": "Arnos Vale Ground, Kingstown",
+   "city": "Kingstown",
+   "country": "West Indies",
+   "last": 2026,
+   "matches": {
+    "t20": 11,
+    "multiday": 1
+   },
+   "balls": {
+    "multiday": 2087,
+    "t20": 2573
+   },
+   "intl": {
+    "t20": 6
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.874,
+     "pace_wkt": 0.883,
+     "pace_econ": 0.95,
+     "spin_wkt": 0.945,
+     "spin_econ": 0.908,
+     "new_ball_pace": 1.091,
+     "wear_spin": 0.865
+    },
+    "t20": {
+     "runs": 0.911,
+     "pace_wkt": 0.994,
+     "pace_econ": 0.94,
+     "spin_wkt": 1.212,
+     "spin_econ": 0.892
+    }
+   }
+  },
+  "5a232ad1": {
+   "name": "Allan Border Field, Brisbane",
+   "city": "Brisbane",
+   "country": "Australia",
+   "last": 2026,
+   "matches": {
+    "multiday": 11,
+    "odi": 14
+   },
+   "balls": {
+    "multiday": 17015,
+    "odi": 7490
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.05,
+     "pace_wkt": 1.129,
+     "pace_econ": 1.014,
+     "spin_wkt": 0.885,
+     "spin_econ": 1.061,
+     "new_ball_pace": 0.954,
+     "wear_spin": 0.934
+    },
+    "odi": {
+     "runs": 1.024,
+     "pace_wkt": 1.042,
+     "pace_econ": 1.004,
+     "spin_wkt": 0.969,
+     "spin_econ": 1.05
+    }
+   }
+  },
+  "5a985b66": {
+   "name": "Sawai Mansingh Stadium, Jaipur",
+   "city": "Jaipur",
+   "country": "India",
+   "last": 2026,
+   "matches": {
+    "t20": 74,
+    "odi": 1
+   },
+   "balls": {
+    "odi": 561,
+    "t20": 16677
+   },
+   "intl": {
+    "t20": 1
+   },
+   "profiles": {
+    "odi": {
+     "runs": 1.264,
+     "pace_wkt": 0.826,
+     "pace_econ": 1.163,
+     "spin_wkt": 0.846,
+     "spin_econ": 1.149
+    },
+    "t20": {
+     "runs": 1.081,
+     "pace_wkt": 0.853,
+     "pace_econ": 1.047,
+     "spin_wkt": 0.856,
+     "spin_econ": 1.062
+    }
+   }
+  },
+  "5e0fd54a": {
+   "name": "North Marine Road Ground, Scarborough",
+   "city": "Scarborough",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "multiday": 23,
+    "odi": 19
+   },
+   "balls": {
+    "multiday": 39055,
+    "odi": 9583
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.025,
+     "pace_wkt": 0.974,
+     "pace_econ": 1.002,
+     "spin_wkt": 1.13,
+     "spin_econ": 1.06,
+     "new_ball_pace": 0.951,
+     "wear_spin": 0.81
+    },
+    "odi": {
+     "runs": 0.984,
+     "pace_wkt": 1.005,
+     "pace_econ": 0.946,
+     "spin_wkt": 0.839,
+     "spin_econ": 1.077
+    }
+   }
+  },
+  "5e7136c5": {
+   "name": "Cazalys Stadium, Cairns",
+   "city": "Cairns",
+   "country": "Australia",
+   "last": 2025,
+   "matches": {
+    "multiday": 1,
+    "odi": 4,
+    "t20": 2
+   },
+   "balls": {
+    "multiday": 2188,
+    "odi": 2212,
+    "t20": 479
+   },
+   "intl": {
+    "odi": 4,
+    "t20": 1
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.083,
+     "pace_wkt": 0.871,
+     "pace_econ": 0.953,
+     "spin_wkt": 0.876,
+     "spin_econ": 1.146,
+     "new_ball_pace": 1.094,
+     "wear_spin": 1.025
+    },
+    "odi": {
+     "runs": 0.826,
+     "pace_wkt": 1.002,
+     "pace_econ": 0.833,
+     "spin_wkt": 1.106,
+     "spin_econ": 0.925
+    },
+    "t20": {
+     "runs": 1.059,
+     "pace_wkt": 1.015,
+     "pace_econ": 1.031,
+     "spin_wkt": 0.991,
+     "spin_econ": 1.027
+    }
+   }
+  },
+  "60146a0a": {
+   "name": "Castle Park Cricket Ground, Colchester",
+   "city": "Colchester",
+   "country": "England",
+   "last": 2015,
+   "matches": {
+    "multiday": 1,
+    "t20": 1,
+    "odi": 2
+   },
+   "balls": {
+    "multiday": 1517,
+    "odi": 1117,
+    "t20": 215
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.991,
+     "pace_wkt": 1.114,
+     "pace_econ": 0.982,
+     "spin_wkt": 1.088,
+     "spin_econ": 0.979,
+     "new_ball_pace": 0.946,
+     "wear_spin": 1.326
+    },
+    "odi": {
+     "runs": 0.821,
+     "pace_wkt": 0.98,
+     "pace_econ": 1.026,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.051
+    },
+    "t20": {
+     "runs": 1.232,
+     "pace_wkt": 1.246,
+     "pace_econ": 1.115,
+     "spin_wkt": 1.033,
+     "spin_econ": 1.19
+    }
+   }
+  },
+  "61e72dcd": {
+   "name": "Barsapara Cricket Stadium, Guwahati",
+   "city": "Guwahati",
+   "country": "India",
+   "last": 2026,
+   "matches": {
+    "t20": 22,
+    "odi": 3,
+    "multiday": 1
+   },
+   "balls": {
+    "multiday": 2264,
+    "odi": 1714,
+    "t20": 4920
+   },
+   "intl": {
+    "odi": 3,
+    "t20": 3,
+    "test": 1
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.919,
+     "pace_wkt": 0.909,
+     "pace_econ": 0.936,
+     "spin_wkt": 1.164,
+     "spin_econ": 0.92,
+     "new_ball_pace": 0.983,
+     "wear_spin": 1.125
+    },
+    "odi": {
+     "runs": 1.284,
+     "pace_wkt": 0.885,
+     "pace_econ": 1.241,
+     "spin_wkt": 0.85,
+     "spin_econ": 1.172
+    },
+    "t20": {
+     "runs": 1.08,
+     "pace_wkt": 0.865,
+     "pace_econ": 1.102,
+     "spin_wkt": 0.931,
+     "spin_econ": 0.995
+    }
+   }
+  },
+  "63714fc3": {
+   "name": "Eden Park, Auckland",
+   "city": "Auckland",
+   "country": "New Zealand",
+   "last": 2025,
+   "matches": {
+    "odi": 16,
+    "t20": 30,
+    "multiday": 4
+   },
+   "balls": {
+    "multiday": 7467,
+    "odi": 7671,
+    "t20": 6118
+   },
+   "intl": {
+    "t20": 17,
+    "odi": 4
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.944,
+     "pace_wkt": 1.0,
+     "pace_econ": 0.954,
+     "spin_wkt": 0.875,
+     "spin_econ": 0.953,
+     "new_ball_pace": 1.19,
+     "wear_spin": 1.234
+    },
+    "odi": {
+     "runs": 1.006,
+     "pace_wkt": 1.271,
+     "pace_econ": 0.981,
+     "spin_wkt": 0.984,
+     "spin_econ": 1.044
+    },
+    "t20": {
+     "runs": 1.198,
+     "pace_wkt": 1.147,
+     "pace_econ": 1.105,
+     "spin_wkt": 1.221,
+     "spin_econ": 1.249
+    }
+   }
+  },
+  "64e8f8d7": {
+   "name": "Rawalpindi Cricket Stadium",
+   "city": "Rawalpindi",
+   "country": "Pakistan",
+   "last": 2026,
+   "matches": {
+    "multiday": 9,
+    "t20": 55,
+    "odi": 10
+   },
+   "balls": {
+    "multiday": 16121,
+    "odi": 5689,
+    "t20": 11874
+   },
+   "intl": {
+    "test": 9,
+    "t20": 19,
+    "odi": 10
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.967,
+     "pace_wkt": 0.878,
+     "pace_econ": 0.967,
+     "spin_wkt": 0.97,
+     "spin_econ": 1.003,
+     "new_ball_pace": 1.095,
+     "wear_spin": 1.316
+    },
+    "odi": {
+     "runs": 0.955,
+     "pace_wkt": 0.879,
+     "pace_econ": 0.932,
+     "spin_wkt": 0.838,
+     "spin_econ": 0.998
+    },
+    "t20": {
+     "runs": 1.098,
+     "pace_wkt": 0.946,
+     "pace_econ": 1.06,
+     "spin_wkt": 1.062,
+     "spin_econ": 1.085
+    }
+   }
+  },
+  "656a8f4f": {
+   "name": "Arundel Castle Cricket Club Ground",
+   "city": "Arundel",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "t20": 4,
+    "multiday": 7,
+    "odi": 2
+   },
+   "balls": {
+    "multiday": 10373,
+    "odi": 1186,
+    "t20": 825
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.994,
+     "pace_wkt": 0.842,
+     "pace_econ": 1.0,
+     "spin_wkt": 0.989,
+     "spin_econ": 0.97,
+     "new_ball_pace": 1.064,
+     "wear_spin": 0.964
+    },
+    "odi": {
+     "runs": 1.078,
+     "pace_wkt": 0.954,
+     "pace_econ": 1.004,
+     "spin_wkt": 0.92,
+     "spin_econ": 1.123
+    },
+    "t20": {
+     "runs": 1.119,
+     "pace_wkt": 1.095,
+     "pace_econ": 1.034,
+     "spin_wkt": 1.077,
+     "spin_econ": 1.197
+    }
+   }
+  },
+  "672f066b": {
+   "name": "Eden Gardens, Kolkata",
+   "city": "Kolkata",
+   "country": "India",
+   "last": 2026,
+   "matches": {
+    "multiday": 6,
+    "odi": 10,
+    "t20": 127
+   },
+   "balls": {
+    "multiday": 9438,
+    "odi": 5421,
+    "t20": 28764
+   },
+   "intl": {
+    "t20": 12,
+    "test": 2,
+    "odi": 6
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.014,
+     "pace_wkt": 1.337,
+     "pace_econ": 1.01,
+     "spin_wkt": 1.155,
+     "spin_econ": 0.951,
+     "new_ball_pace": 0.929,
+     "wear_spin": 1.043
+    },
+    "odi": {
+     "runs": 0.951,
+     "pace_wkt": 1.144,
+     "pace_econ": 0.957,
+     "spin_wkt": 1.037,
+     "spin_econ": 0.976
+    },
+    "t20": {
+     "runs": 1.131,
+     "pace_wkt": 0.929,
+     "pace_econ": 1.109,
+     "spin_wkt": 0.926,
+     "spin_econ": 1.094
+    }
+   }
+  },
+  "69d54ff1": {
+   "name": "Karori Park, Wellington",
+   "city": "Wellington",
+   "country": "New Zealand",
+   "last": 2014,
+   "matches": {
+    "multiday": 3
+   },
+   "balls": {
+    "multiday": 4578
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.049,
+     "pace_wkt": 0.937,
+     "pace_econ": 1.08,
+     "spin_wkt": 0.97,
+     "spin_econ": 0.97,
+     "new_ball_pace": 1.105,
+     "wear_spin": 0.802
+    }
+   }
+  },
+  "6a114331": {
+   "name": "Junction Oval, Melbourne",
+   "city": "Melbourne",
+   "country": "Australia",
+   "last": 2026,
+   "matches": {
+    "multiday": 19,
+    "odi": 21,
+    "t20": 2
+   },
+   "balls": {
+    "multiday": 36506,
+    "odi": 10279,
+    "t20": 473
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.013,
+     "pace_wkt": 0.994,
+     "pace_econ": 0.984,
+     "spin_wkt": 0.908,
+     "spin_econ": 1.015,
+     "new_ball_pace": 1.041,
+     "wear_spin": 1.134
+    },
+    "odi": {
+     "runs": 0.93,
+     "pace_wkt": 1.091,
+     "pace_econ": 0.91,
+     "spin_wkt": 1.02,
+     "spin_econ": 0.975
+    },
+    "t20": {
+     "runs": 1.108,
+     "pace_wkt": 1.137,
+     "pace_econ": 1.055,
+     "spin_wkt": 0.945,
+     "spin_econ": 1.054
+    }
+   }
+  },
+  "6ab3b11e": {
+   "name": "Clontarf Cricket Club Ground, Dublin",
+   "city": "Dublin",
+   "country": "Ireland",
+   "last": 2017,
+   "matches": {
+    "odi": 5,
+    "t20": 3
+   },
+   "balls": {
+    "odi": 2870,
+    "t20": 659
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.978,
+     "pace_wkt": 0.815,
+     "pace_econ": 1.025,
+     "spin_wkt": 0.764,
+     "spin_econ": 0.94
+    },
+    "t20": {
+     "runs": 1.007,
+     "pace_wkt": 0.908,
+     "pace_econ": 0.951,
+     "spin_wkt": 1.113,
+     "spin_econ": 0.959
+    }
+   }
+  },
+  "6b0a6071": {
+   "name": "MA Chidambaram Stadium, Chennai",
+   "city": "Chennai",
+   "country": "India",
+   "last": 2026,
+   "matches": {
+    "multiday": 5,
+    "odi": 8,
+    "t20": 83
+   },
+   "balls": {
+    "multiday": 10675,
+    "odi": 4457,
+    "t20": 19327
+   },
+   "intl": {
+    "t20": 5,
+    "odi": 5,
+    "test": 3
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.045,
+     "pace_wkt": 0.956,
+     "pace_econ": 0.972,
+     "spin_wkt": 1.108,
+     "spin_econ": 1.028,
+     "new_ball_pace": 1.138,
+     "wear_spin": 1.45
+    },
+    "odi": {
+     "runs": 0.943,
+     "pace_wkt": 0.988,
+     "pace_econ": 0.932,
+     "spin_wkt": 0.887,
+     "spin_econ": 1.0
+    },
+    "t20": {
+     "runs": 1.072,
+     "pace_wkt": 0.898,
+     "pace_econ": 1.048,
+     "spin_wkt": 0.875,
+     "spin_econ": 1.04
+    }
+   }
+  },
+  "6b2f7c19": {
+   "name": "Edgbaston, Birmingham",
+   "city": "Birmingham",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 58,
+    "multiday": 101,
+    "t20": 157
+   },
+   "balls": {
+    "multiday": 167067,
+    "odi": 28860,
+    "t20": 34127
+   },
+   "intl": {
+    "t20": 4,
+    "test": 8,
+    "odi": 8
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.99,
+     "pace_wkt": 1.0,
+     "pace_econ": 0.997,
+     "spin_wkt": 0.915,
+     "spin_econ": 0.95,
+     "new_ball_pace": 1.02,
+     "wear_spin": 1.025
+    },
+    "odi": {
+     "runs": 1.037,
+     "pace_wkt": 0.939,
+     "pace_econ": 1.023,
+     "spin_wkt": 0.951,
+     "spin_econ": 1.065
+    },
+    "t20": {
+     "runs": 1.131,
+     "pace_wkt": 1.167,
+     "pace_econ": 1.082,
+     "spin_wkt": 1.164,
+     "spin_econ": 1.133
+    }
+   }
+  },
+  "6cbe6b49": {
+   "name": "Barabati Stadium, Cuttack",
+   "city": "Cuttack",
+   "country": "India",
+   "last": 2025,
+   "matches": {
+    "odi": 4,
+    "t20": 33
+   },
+   "balls": {
+    "odi": 2294,
+    "t20": 7387
+   },
+   "intl": {
+    "odi": 2,
+    "t20": 2
+   },
+   "profiles": {
+    "odi": {
+     "runs": 1.17,
+     "pace_wkt": 0.859,
+     "pace_econ": 1.167,
+     "spin_wkt": 0.928,
+     "spin_econ": 1.098
+    },
+    "t20": {
+     "runs": 0.984,
+     "pace_wkt": 0.996,
+     "pace_econ": 0.948,
+     "spin_wkt": 0.916,
+     "spin_econ": 0.994
+    }
+   }
+  },
+  "6dd8c4ab": {
+   "name": "Trafalgar Road Ground, Southport",
+   "city": "Southport",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "multiday": 7
+   },
+   "balls": {
+    "multiday": 12263
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.964,
+     "pace_wkt": 0.915,
+     "pace_econ": 0.96,
+     "spin_wkt": 0.981,
+     "spin_econ": 0.977,
+     "new_ball_pace": 0.959,
+     "wear_spin": 0.831
+    }
+   }
+  },
+  "70795294": {
+   "name": "National Stadium, Karachi",
+   "city": "Karachi",
+   "country": "Pakistan",
+   "last": 2026,
+   "matches": {
+    "t20": 114,
+    "odi": 13,
+    "multiday": 6
+   },
+   "balls": {
+    "multiday": 13345,
+    "odi": 7325,
+    "t20": 25929
+   },
+   "intl": {
+    "t20": 10,
+    "odi": 12,
+    "test": 6
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.932,
+     "pace_wkt": 0.749,
+     "pace_econ": 0.922,
+     "spin_wkt": 0.919,
+     "spin_econ": 0.975,
+     "new_ball_pace": 0.937,
+     "wear_spin": 0.883
+    },
+    "odi": {
+     "runs": 0.967,
+     "pace_wkt": 1.019,
+     "pace_econ": 0.995,
+     "spin_wkt": 0.796,
+     "spin_econ": 0.969
+    },
+    "t20": {
+     "runs": 1.022,
+     "pace_wkt": 0.946,
+     "pace_econ": 0.998,
+     "spin_wkt": 0.952,
+     "spin_econ": 1.014
+    }
+   }
+  },
+  "7152cefb": {
+   "name": "Hagley Oval, Christchurch",
+   "city": "Christchurch",
+   "country": "New Zealand",
+   "last": 2025,
+   "matches": {
+    "odi": 17,
+    "multiday": 45,
+    "t20": 59
+   },
+   "balls": {
+    "multiday": 81902,
+    "odi": 8486,
+    "t20": 12485
+   },
+   "intl": {
+    "test": 10,
+    "odi": 4,
+    "t20": 15
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.995,
+     "pace_wkt": 1.024,
+     "pace_econ": 0.989,
+     "spin_wkt": 0.859,
+     "spin_econ": 1.003,
+     "new_ball_pace": 0.989,
+     "wear_spin": 0.907
+    },
+    "odi": {
+     "runs": 0.975,
+     "pace_wkt": 1.062,
+     "pace_econ": 0.949,
+     "spin_wkt": 1.009,
+     "spin_econ": 1.034
+    },
+    "t20": {
+     "runs": 1.073,
+     "pace_wkt": 1.048,
+     "pace_econ": 0.999,
+     "spin_wkt": 0.972,
+     "spin_econ": 1.114
+    }
+   }
+  },
+  "72923025": {
+   "name": "Diamond Oval, Kimberley",
+   "city": "Kimberley",
+   "country": "South Africa",
+   "last": 2022,
+   "matches": {
+    "t20": 13,
+    "odi": 4
+   },
+   "balls": {
+    "odi": 2073,
+    "t20": 2929
+   },
+   "intl": {
+    "odi": 2
+   },
+   "profiles": {
+    "odi": {
+     "runs": 1.036,
+     "pace_wkt": 1.025,
+     "pace_econ": 0.972,
+     "spin_wkt": 0.945,
+     "spin_econ": 1.086
+    },
+    "t20": {
+     "runs": 1.097,
+     "pace_wkt": 0.957,
+     "pace_econ": 1.04,
+     "spin_wkt": 0.853,
+     "spin_econ": 1.098
+    }
+   }
+  },
+  "72c91202": {
+   "name": "City Oval, Pietermaritzburg",
+   "city": "Pietermaritzburg",
+   "country": "South Africa",
+   "last": 2018,
+   "matches": {
+    "t20": 1
+   },
+   "balls": {
+    "t20": 233
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.188,
+     "pace_wkt": 0.908,
+     "pace_econ": 1.099,
+     "spin_wkt": 0.946,
+     "spin_econ": 1.086
+    }
+   }
+  },
+  "783a2b83": {
+   "name": "Bellerive Oval, Hobart",
+   "city": "Hobart",
+   "country": "Australia",
+   "last": 2025,
+   "matches": {
+    "multiday": 35,
+    "t20": 80,
+    "odi": 19
+   },
+   "balls": {
+    "multiday": 61015,
+    "odi": 9820,
+    "t20": 17839
+   },
+   "intl": {
+    "odi": 1,
+    "test": 1,
+    "t20": 12
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.06,
+     "pace_wkt": 1.098,
+     "pace_econ": 1.052,
+     "spin_wkt": 0.928,
+     "spin_econ": 0.984,
+     "new_ball_pace": 0.895,
+     "wear_spin": 1.134
+    },
+    "odi": {
+     "runs": 1.029,
+     "pace_wkt": 0.968,
+     "pace_econ": 1.013,
+     "spin_wkt": 1.043,
+     "spin_econ": 1.041
+    },
+    "t20": {
+     "runs": 1.087,
+     "pace_wkt": 1.063,
+     "pace_econ": 1.031,
+     "spin_wkt": 0.902,
+     "spin_econ": 1.105
+    }
+   }
+  },
+  "7b17a134": {
+   "name": "Colombo Cricket Club Ground",
+   "city": "Colombo",
+   "country": "Sri Lanka",
+   "last": 2026,
+   "matches": {
+    "multiday": 13,
+    "t20": 15,
+    "odi": 8
+   },
+   "balls": {
+    "multiday": 18052,
+    "odi": 4202,
+    "t20": 2940
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.096,
+     "pace_wkt": 0.983,
+     "pace_econ": 1.114,
+     "spin_wkt": 1.272,
+     "spin_econ": 1.095,
+     "new_ball_pace": 1.021,
+     "wear_spin": 0.891
+    },
+    "odi": {
+     "runs": 1.109,
+     "pace_wkt": 1.045,
+     "pace_econ": 1.127,
+     "spin_wkt": 0.936,
+     "spin_econ": 1.056
+    },
+    "t20": {
+     "runs": 0.928,
+     "pace_wkt": 0.979,
+     "pace_econ": 0.962,
+     "spin_wkt": 1.305,
+     "spin_econ": 0.928
+    }
+   }
+  },
+  "7bd43e58": {
+   "name": "Nelson Park, Napier",
+   "city": "Napier",
+   "country": "New Zealand",
+   "last": 2017,
+   "matches": {
+    "multiday": 6
+   },
+   "balls": {
+    "multiday": 12076
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.972,
+     "pace_wkt": 0.901,
+     "pace_econ": 0.976,
+     "spin_wkt": 1.0,
+     "spin_econ": 0.964,
+     "new_ball_pace": 1.076,
+     "wear_spin": 0.804
+    }
+   }
+  },
+  "7e0fa9a4": {
+   "name": "Headingley, Leeds",
+   "city": "Leeds",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 32,
+    "multiday": 77,
+    "t20": 109
+   },
+   "balls": {
+    "multiday": 127829,
+    "odi": 16730,
+    "t20": 23795
+   },
+   "intl": {
+    "test": 7,
+    "odi": 8,
+    "t20": 1
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.018,
+     "pace_wkt": 0.992,
+     "pace_econ": 1.008,
+     "spin_wkt": 0.996,
+     "spin_econ": 1.022,
+     "new_ball_pace": 0.966,
+     "wear_spin": 0.999
+    },
+    "odi": {
+     "runs": 1.046,
+     "pace_wkt": 0.893,
+     "pace_econ": 1.039,
+     "spin_wkt": 1.019,
+     "spin_econ": 1.066
+    },
+    "t20": {
+     "runs": 1.2,
+     "pace_wkt": 1.091,
+     "pace_econ": 1.141,
+     "spin_wkt": 1.14,
+     "spin_econ": 1.21
+    }
+   }
+  },
+  "7e666178": {
+   "name": "Namibia Cricket Ground, Windhoek",
+   "city": "Windhoek",
+   "country": "Namibia",
+   "last": 2026,
+   "matches": {
+    "t20": 20,
+    "odi": 8
+   },
+   "balls": {
+    "odi": 3618,
+    "t20": 4358
+   },
+   "intl": {
+    "t20": 8,
+    "odi": 3
+   },
+   "profiles": {
+    "odi": {
+     "runs": 1.177,
+     "pace_wkt": 1.063,
+     "pace_econ": 1.137,
+     "spin_wkt": 0.98,
+     "spin_econ": 1.154
+    },
+    "t20": {
+     "runs": 1.055,
+     "pace_wkt": 1.075,
+     "pace_econ": 1.04,
+     "spin_wkt": 1.004,
+     "spin_econ": 1.055
+    }
+   }
+  },
+  "80fc5774": {
+   "name": "Senwes Park, Potchefstroom",
+   "city": "Potchefstroom",
+   "country": "South Africa",
+   "last": 2026,
+   "matches": {
+    "t20": 43,
+    "odi": 5,
+    "multiday": 1
+   },
+   "balls": {
+    "multiday": 1943,
+    "odi": 2671,
+    "t20": 9236
+   },
+   "intl": {
+    "odi": 3,
+    "t20": 1
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.109,
+     "pace_wkt": 1.018,
+     "pace_econ": 1.048,
+     "spin_wkt": 0.969,
+     "spin_econ": 1.104,
+     "new_ball_pace": 1.131,
+     "wear_spin": 1.483
+    },
+    "odi": {
+     "runs": 0.977,
+     "pace_wkt": 0.945,
+     "pace_econ": 0.957,
+     "spin_wkt": 0.926,
+     "spin_econ": 1.006
+    },
+    "t20": {
+     "runs": 1.041,
+     "pace_wkt": 1.027,
+     "pace_econ": 1.005,
+     "spin_wkt": 1.036,
+     "spin_econ": 1.032
+    }
+   }
+  },
+  "81137e75": {
+   "name": "Queens Sports Club, Bulawayo",
+   "city": "Bulawayo",
+   "country": "Zimbabwe",
+   "last": 2026,
+   "matches": {
+    "multiday": 11,
+    "odi": 36,
+    "t20": 26
+   },
+   "balls": {
+    "multiday": 20249,
+    "odi": 17790,
+    "t20": 5960
+   },
+   "intl": {
+    "odi": 17,
+    "t20": 19,
+    "test": 7
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.947,
+     "pace_wkt": 0.919,
+     "pace_econ": 1.042,
+     "spin_wkt": 0.918,
+     "spin_econ": 1.103,
+     "new_ball_pace": 0.979,
+     "wear_spin": 1.027
+    },
+    "odi": {
+     "runs": 0.949,
+     "pace_wkt": 1.036,
+     "pace_econ": 0.951,
+     "spin_wkt": 1.203,
+     "spin_econ": 0.965
+    },
+    "t20": {
+     "runs": 0.916,
+     "pace_wkt": 0.979,
+     "pace_econ": 0.901,
+     "spin_wkt": 1.121,
+     "spin_econ": 0.912
+    }
+   }
+  },
+  "83286303": {
+   "name": "Roseworth Terrace, Gosforth",
+   "city": "Gosforth",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 11
+   },
+   "balls": {
+    "odi": 5715
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.993,
+     "pace_wkt": 1.013,
+     "pace_econ": 0.967,
+     "spin_wkt": 0.971,
+     "spin_econ": 1.071
+    }
+   }
+  },
+  "89068030": {
+   "name": "Brisbane Cricket Ground",
+   "city": "Brisbane",
+   "country": "Australia",
+   "last": 2025,
+   "matches": {
+    "multiday": 37,
+    "odi": 13,
+    "t20": 74
+   },
+   "balls": {
+    "multiday": 64790,
+    "odi": 6433,
+    "t20": 16472
+   },
+   "intl": {
+    "t20": 8,
+    "test": 8
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.015,
+     "pace_wkt": 1.083,
+     "pace_econ": 0.981,
+     "spin_wkt": 0.896,
+     "spin_econ": 1.065,
+     "new_ball_pace": 1.014,
+     "wear_spin": 1.153
+    },
+    "odi": {
+     "runs": 0.905,
+     "pace_wkt": 1.061,
+     "pace_econ": 0.896,
+     "spin_wkt": 1.099,
+     "spin_econ": 0.952
+    },
+    "t20": {
+     "runs": 1.098,
+     "pace_wkt": 1.093,
+     "pace_econ": 1.078,
+     "spin_wkt": 0.875,
+     "spin_econ": 1.038
+    }
+   }
+  },
+  "8917f85b": {
+   "name": "Traeger Park, Alice Springs",
+   "city": "Alice Springs",
+   "country": "Australia",
+   "last": 2019,
+   "matches": {
+    "multiday": 1,
+    "t20": 2
+   },
+   "balls": {
+    "multiday": 2632,
+    "t20": 459
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.98,
+     "pace_wkt": 0.918,
+     "pace_econ": 0.899,
+     "spin_wkt": 0.928,
+     "spin_econ": 1.069,
+     "new_ball_pace": 1.22,
+     "wear_spin": 1.059
+    },
+    "t20": {
+     "runs": 0.864,
+     "pace_wkt": 1.084,
+     "pace_econ": 0.889,
+     "spin_wkt": 1.067,
+     "spin_econ": 0.997
+    }
+   }
+  },
+  "8d1d7db9": {
+   "name": "Brabourne Stadium, Mumbai",
+   "city": "Mumbai",
+   "country": "India",
+   "last": 2022,
+   "matches": {
+    "odi": 1,
+    "t20": 20
+   },
+   "balls": {
+    "odi": 518,
+    "t20": 4593
+   },
+   "intl": {
+    "odi": 1
+   },
+   "profiles": {
+    "odi": {
+     "runs": 1.1,
+     "pace_wkt": 0.953,
+     "pace_econ": 1.081,
+     "spin_wkt": 0.962,
+     "spin_econ": 1.074
+    },
+    "t20": {
+     "runs": 1.172,
+     "pace_wkt": 0.873,
+     "pace_econ": 1.127,
+     "spin_wkt": 1.078,
+     "spin_econ": 1.124
+    }
+   }
+  },
+  "8e7cb417": {
+   "name": "Wanderers Cricket Ground, Windhoek",
+   "city": "Windhoek",
+   "country": "Namibia",
+   "last": 2024,
+   "matches": {
+    "multiday": 2,
+    "odi": 46,
+    "t20": 25
+   },
+   "balls": {
+    "multiday": 3435,
+    "odi": 24263,
+    "t20": 5313
+   },
+   "intl": {
+    "t20": 4
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0,
+     "new_ball_pace": 1.0,
+     "wear_spin": 1.0
+    },
+    "odi": {
+     "runs": 0.971,
+     "pace_wkt": 0.987,
+     "pace_econ": 0.971,
+     "spin_wkt": 1.005,
+     "spin_econ": 0.966
+    },
+    "t20": {
+     "runs": 0.954,
+     "pace_wkt": 0.936,
+     "pace_econ": 0.966,
+     "spin_wkt": 0.997,
+     "spin_econ": 0.96
+    }
+   }
+  },
+  "93304ba7": {
+   "name": "Trent Bridge, Nottingham",
+   "city": "Nottingham",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "multiday": 99,
+    "odi": 48,
+    "t20": 122
+   },
+   "balls": {
+    "multiday": 175635,
+    "odi": 24334,
+    "t20": 26219
+   },
+   "intl": {
+    "odi": 9,
+    "test": 6,
+    "t20": 4
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.039,
+     "pace_wkt": 1.008,
+     "pace_econ": 1.038,
+     "spin_wkt": 0.907,
+     "spin_econ": 1.012,
+     "new_ball_pace": 1.012,
+     "wear_spin": 0.989
+    },
+    "odi": {
+     "runs": 1.134,
+     "pace_wkt": 0.977,
+     "pace_econ": 1.109,
+     "spin_wkt": 0.957,
+     "spin_econ": 1.174
+    },
+    "t20": {
+     "runs": 1.146,
+     "pace_wkt": 1.083,
+     "pace_econ": 1.087,
+     "spin_wkt": 1.184,
+     "spin_econ": 1.164
+    }
+   }
+  },
+  "98010cd2": {
+   "name": "Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh",
+   "city": "New Chandigarh",
+   "country": "India",
+   "last": 2026,
+   "matches": {
+    "t20": 18,
+    "odi": 1
+   },
+   "balls": {
+    "odi": 590,
+    "t20": 4114
+   },
+   "intl": {
+    "t20": 1,
+    "odi": 1
+   },
+   "profiles": {
+    "odi": {
+     "runs": 1.188,
+     "pace_wkt": 0.872,
+     "pace_econ": 1.116,
+     "spin_wkt": 0.923,
+     "spin_econ": 1.125
+    },
+    "t20": {
+     "runs": 1.238,
+     "pace_wkt": 0.986,
+     "pace_econ": 1.2,
+     "spin_wkt": 1.029,
+     "spin_econ": 1.14
+    }
+   }
+  },
+  "993ce27b": {
+   "name": "Basin Reserve, Wellington",
+   "city": "Wellington",
+   "country": "New Zealand",
+   "last": 2025,
+   "matches": {
+    "multiday": 62,
+    "odi": 5,
+    "t20": 45
+   },
+   "balls": {
+    "multiday": 104461,
+    "odi": 2627,
+    "t20": 10307
+   },
+   "intl": {
+    "test": 9,
+    "odi": 2
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.038,
+     "pace_wkt": 1.039,
+     "pace_econ": 1.03,
+     "spin_wkt": 1.084,
+     "spin_econ": 1.044,
+     "new_ball_pace": 0.99,
+     "wear_spin": 0.982
+    },
+    "odi": {
+     "runs": 0.95,
+     "pace_wkt": 1.174,
+     "pace_econ": 0.946,
+     "spin_wkt": 0.836,
+     "spin_econ": 0.993
+    },
+    "t20": {
+     "runs": 1.083,
+     "pace_wkt": 1.089,
+     "pace_econ": 1.035,
+     "spin_wkt": 0.923,
+     "spin_econ": 1.081
+    }
+   }
+  },
+  "9a7cfff8": {
+   "name": "Sabina Park, Jamaica",
+   "city": "Jamaica",
+   "country": "West Indies",
+   "last": 2026,
+   "matches": {
+    "t20": 44,
+    "multiday": 11,
+    "odi": 11
+   },
+   "balls": {
+    "multiday": 18597,
+    "odi": 5942,
+    "t20": 10066
+   },
+   "intl": {
+    "test": 6,
+    "odi": 4,
+    "t20": 11
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.92,
+     "pace_wkt": 1.171,
+     "pace_econ": 0.919,
+     "spin_wkt": 1.038,
+     "spin_econ": 1.021,
+     "new_ball_pace": 1.009,
+     "wear_spin": 1.44
+    },
+    "odi": {
+     "runs": 0.912,
+     "pace_wkt": 0.961,
+     "pace_econ": 0.947,
+     "spin_wkt": 1.114,
+     "spin_econ": 0.882
+    },
+    "t20": {
+     "runs": 1.051,
+     "pace_wkt": 1.019,
+     "pace_econ": 1.018,
+     "spin_wkt": 0.95,
+     "spin_econ": 1.03
+    }
+   }
+  },
+  "9b888386": {
+   "name": "Spytty Park, Newport",
+   "city": "Newport",
+   "country": "England",
+   "last": 2019,
+   "matches": {
+    "multiday": 1
+   },
+   "balls": {
+    "multiday": 2252
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.057,
+     "pace_wkt": 0.924,
+     "pace_econ": 1.029,
+     "spin_wkt": 0.892,
+     "spin_econ": 1.033,
+     "new_ball_pace": 1.108,
+     "wear_spin": 0.849
+    }
+   }
+  },
+  "9dd68e5f": {
+   "name": "Green Park, Kanpur",
+   "city": "Kanpur",
+   "country": "India",
+   "last": 2024,
+   "matches": {
+    "multiday": 3,
+    "t20": 5,
+    "odi": 3
+   },
+   "balls": {
+    "multiday": 5962,
+    "odi": 1777,
+    "t20": 1120
+   },
+   "intl": {
+    "test": 2
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.968,
+     "pace_wkt": 1.022,
+     "pace_econ": 0.999,
+     "spin_wkt": 1.126,
+     "spin_econ": 0.916,
+     "new_ball_pace": 0.948,
+     "wear_spin": 0.752
+    },
+    "odi": {
+     "runs": 1.068,
+     "pace_wkt": 0.783,
+     "pace_econ": 1.084,
+     "spin_wkt": 0.927,
+     "spin_econ": 1.032
+    },
+    "t20": {
+     "runs": 1.112,
+     "pace_wkt": 0.934,
+     "pace_econ": 1.05,
+     "spin_wkt": 0.846,
+     "spin_econ": 1.101
+    }
+   }
+  },
+  "9e236baa": {
+   "name": "Wankhede Stadium, Mumbai",
+   "city": "Mumbai",
+   "country": "India",
+   "last": 2026,
+   "matches": {
+    "multiday": 5,
+    "t20": 164,
+    "odi": 8
+   },
+   "balls": {
+    "multiday": 8003,
+    "odi": 4107,
+    "t20": 37954
+   },
+   "intl": {
+    "t20": 9,
+    "odi": 6,
+    "test": 2
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.1,
+     "pace_wkt": 0.702,
+     "pace_econ": 1.041,
+     "spin_wkt": 1.557,
+     "spin_econ": 1.056,
+     "new_ball_pace": 1.295,
+     "wear_spin": 1.206
+    },
+    "odi": {
+     "runs": 1.151,
+     "pace_wkt": 1.141,
+     "pace_econ": 1.122,
+     "spin_wkt": 0.758,
+     "spin_econ": 1.139
+    },
+    "t20": {
+     "runs": 1.136,
+     "pace_wkt": 0.915,
+     "pace_econ": 1.093,
+     "spin_wkt": 0.877,
+     "spin_econ": 1.123
+    }
+   }
+  },
+  "9eecb9ce": {
+   "name": "Sophia Gardens, Cardiff",
+   "city": "Cardiff",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 54,
+    "t20": 117,
+    "multiday": 75
+   },
+   "balls": {
+    "multiday": 126315,
+    "odi": 27473,
+    "t20": 23992
+   },
+   "intl": {
+    "odi": 7,
+    "t20": 8
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.007,
+     "pace_wkt": 0.99,
+     "pace_econ": 1.001,
+     "spin_wkt": 0.932,
+     "spin_econ": 1.01,
+     "new_ball_pace": 0.984,
+     "wear_spin": 1.079
+    },
+    "odi": {
+     "runs": 0.992,
+     "pace_wkt": 0.993,
+     "pace_econ": 0.967,
+     "spin_wkt": 0.994,
+     "spin_econ": 1.038
+    },
+    "t20": {
+     "runs": 1.102,
+     "pace_wkt": 1.162,
+     "pace_econ": 1.034,
+     "spin_wkt": 1.122,
+     "spin_econ": 1.143
+    }
+   }
+  },
+  "9f610f1e": {
+   "name": "Stadium Australia, Sydney",
+   "city": "Sydney",
+   "country": "Australia",
+   "last": 2014,
+   "matches": {
+    "t20": 13
+   },
+   "balls": {
+    "t20": 3014
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.981,
+     "pace_wkt": 0.975,
+     "pace_econ": 0.93,
+     "spin_wkt": 0.907,
+     "spin_econ": 1.029
+    }
+   }
+  },
+  "a0891586": {
+   "name": "Bay Oval, Mount Maunganui",
+   "city": "Mount Maunganui",
+   "country": "New Zealand",
+   "last": 2025,
+   "matches": {
+    "t20": 36,
+    "odi": 13,
+    "multiday": 22
+   },
+   "balls": {
+    "multiday": 42115,
+    "odi": 7070,
+    "t20": 7455
+   },
+   "intl": {
+    "odi": 8,
+    "test": 6,
+    "t20": 13
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.961,
+     "pace_wkt": 0.965,
+     "pace_econ": 0.974,
+     "spin_wkt": 0.994,
+     "spin_econ": 0.936,
+     "new_ball_pace": 0.915,
+     "wear_spin": 0.862
+    },
+    "odi": {
+     "runs": 1.015,
+     "pace_wkt": 1.075,
+     "pace_econ": 1.024,
+     "spin_wkt": 0.882,
+     "spin_econ": 0.993
+    },
+    "t20": {
+     "runs": 1.091,
+     "pace_wkt": 1.095,
+     "pace_econ": 1.037,
+     "spin_wkt": 1.019,
+     "spin_econ": 1.1
+    }
+   }
+  },
+  "a0fc5764": {
+   "name": "Vidarbha Cricket Association Stadium, Jamtha, Nagpur",
+   "city": "Nagpur",
+   "country": "India",
+   "last": 2025,
+   "matches": {
+    "t20": 18,
+    "odi": 4,
+    "multiday": 4
+   },
+   "balls": {
+    "multiday": 7388,
+    "odi": 2259,
+    "t20": 4002
+   },
+   "intl": {
+    "odi": 2,
+    "t20": 3,
+    "test": 1
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.86,
+     "pace_wkt": 0.854,
+     "pace_econ": 0.917,
+     "spin_wkt": 1.182,
+     "spin_econ": 0.829,
+     "new_ball_pace": 1.024,
+     "wear_spin": 0.921
+    },
+    "odi": {
+     "runs": 1.047,
+     "pace_wkt": 0.909,
+     "pace_econ": 1.056,
+     "spin_wkt": 0.975,
+     "spin_econ": 1.048
+    },
+    "t20": {
+     "runs": 0.966,
+     "pace_wkt": 1.01,
+     "pace_econ": 0.943,
+     "spin_wkt": 0.949,
+     "spin_econ": 0.98
+    }
+   }
+  },
+  "a167b335": {
+   "name": "Shere Bangla National Stadium, Mirpur, Dhaka",
+   "city": "Dhaka",
+   "country": "Bangladesh",
+   "last": 2026,
+   "matches": {
+    "odi": 63,
+    "multiday": 21,
+    "t20": 319
+   },
+   "balls": {
+    "multiday": 36382,
+    "odi": 32108,
+    "t20": 72585
+   },
+   "intl": {
+    "test": 12,
+    "odi": 25,
+    "t20": 26
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.978,
+     "pace_wkt": 0.909,
+     "pace_econ": 1.029,
+     "spin_wkt": 1.13,
+     "spin_econ": 1.039,
+     "new_ball_pace": 1.083,
+     "wear_spin": 1.1
+    },
+    "odi": {
+     "runs": 0.906,
+     "pace_wkt": 1.052,
+     "pace_econ": 0.922,
+     "spin_wkt": 0.998,
+     "spin_econ": 0.9
+    },
+    "t20": {
+     "runs": 0.923,
+     "pace_wkt": 1.085,
+     "pace_econ": 0.894,
+     "spin_wkt": 1.08,
+     "spin_econ": 0.904
+    }
+   }
+  },
+  "a1af6c3f": {
+   "name": "Sir Vivian Richards Stadium, North Sound, Antigua",
+   "city": "North Sound",
+   "country": "West Indies",
+   "last": 2026,
+   "matches": {
+    "multiday": 13,
+    "odi": 14,
+    "t20": 35
+   },
+   "balls": {
+    "multiday": 26293,
+    "odi": 7813,
+    "t20": 7378
+   },
+   "intl": {
+    "test": 10,
+    "odi": 7,
+    "t20": 7
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.925,
+     "pace_wkt": 0.93,
+     "pace_econ": 0.96,
+     "spin_wkt": 0.742,
+     "spin_econ": 0.967,
+     "new_ball_pace": 1.081,
+     "wear_spin": 0.854
+    },
+    "odi": {
+     "runs": 0.959,
+     "pace_wkt": 0.871,
+     "pace_econ": 0.998,
+     "spin_wkt": 1.02,
+     "spin_econ": 0.92
+    },
+    "t20": {
+     "runs": 1.018,
+     "pace_wkt": 0.981,
+     "pace_econ": 1.014,
+     "spin_wkt": 1.03,
+     "spin_econ": 0.998
+    }
+   }
+  },
+  "a1d67071": {
+   "name": "Seddon Park, Hamilton",
+   "city": "Hamilton",
+   "country": "New Zealand",
+   "last": 2025,
+   "matches": {
+    "multiday": 37,
+    "odi": 25,
+    "t20": 37
+   },
+   "balls": {
+    "multiday": 65629,
+    "odi": 12105,
+    "t20": 8068
+   },
+   "intl": {
+    "odi": 10,
+    "t20": 6,
+    "test": 5
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.039,
+     "pace_wkt": 1.075,
+     "pace_econ": 1.023,
+     "spin_wkt": 0.998,
+     "spin_econ": 1.061,
+     "new_ball_pace": 1.0,
+     "wear_spin": 1.137
+    },
+    "odi": {
+     "runs": 1.019,
+     "pace_wkt": 1.092,
+     "pace_econ": 1.003,
+     "spin_wkt": 1.005,
+     "spin_econ": 1.042
+    },
+    "t20": {
+     "runs": 1.135,
+     "pace_wkt": 1.064,
+     "pace_econ": 1.052,
+     "spin_wkt": 1.084,
+     "spin_econ": 1.189
+    }
+   }
+  },
+  "a36ef8c9": {
+   "name": "Uxbridge Cricket Club Ground",
+   "city": "Uxbridge",
+   "country": "England",
+   "last": 2019,
+   "matches": {
+    "t20": 6,
+    "multiday": 2
+   },
+   "balls": {
+    "multiday": 2797,
+    "t20": 1342
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.934,
+     "pace_wkt": 1.062,
+     "pace_econ": 0.938,
+     "spin_wkt": 0.792,
+     "spin_econ": 0.994,
+     "new_ball_pace": 0.931,
+     "wear_spin": 0.968
+    },
+    "t20": {
+     "runs": 1.181,
+     "pace_wkt": 1.156,
+     "pace_econ": 1.103,
+     "spin_wkt": 1.003,
+     "spin_econ": 1.204
+    }
+   }
+  },
+  "a48e1e3a": {
+   "name": "Dubai International Cricket Stadium",
+   "city": "Dubai",
+   "country": "UAE",
+   "last": 2025,
+   "matches": {
+    "t20": 245,
+    "multiday": 10,
+    "odi": 52
+   },
+   "balls": {
+    "multiday": 22813,
+    "odi": 27510,
+    "t20": 55979
+   },
+   "intl": {
+    "odi": 15,
+    "test": 2,
+    "t20": 43
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.976,
+     "pace_wkt": 0.937,
+     "pace_econ": 0.967,
+     "spin_wkt": 1.012,
+     "spin_econ": 0.991,
+     "new_ball_pace": 1.04,
+     "wear_spin": 0.812
+    },
+    "odi": {
+     "runs": 0.9,
+     "pace_wkt": 0.992,
+     "pace_econ": 0.92,
+     "spin_wkt": 0.896,
+     "spin_econ": 0.902
+    },
+    "t20": {
+     "runs": 0.976,
+     "pace_wkt": 0.979,
+     "pace_econ": 0.947,
+     "spin_wkt": 0.971,
+     "spin_econ": 0.954
+    }
+   }
+  },
+  "a5199fe6": {
+   "name": "Greenfield International Stadium, Thiruvananthapuram",
+   "city": "Thiruvananthapuram",
+   "country": "India",
+   "last": 2026,
+   "matches": {
+    "t20": 18,
+    "odi": 3
+   },
+   "balls": {
+    "odi": 1262,
+    "t20": 3604
+   },
+   "intl": {
+    "odi": 3,
+    "t20": 4
+   },
+   "profiles": {
+    "odi": {
+     "runs": 1.101,
+     "pace_wkt": 1.002,
+     "pace_econ": 1.083,
+     "spin_wkt": 0.988,
+     "spin_econ": 1.086
+    },
+    "t20": {
+     "runs": 0.993,
+     "pace_wkt": 1.101,
+     "pace_econ": 0.979,
+     "spin_wkt": 0.97,
+     "spin_econ": 0.987
+    }
+   }
+  },
+  "a656b2cd": {
+   "name": "Malahide Cricket Ground, Dublin",
+   "city": "Dublin",
+   "country": "Ireland",
+   "last": 2026,
+   "matches": {
+    "odi": 23,
+    "multiday": 2,
+    "t20": 38
+   },
+   "balls": {
+    "multiday": 4145,
+    "odi": 11005,
+    "t20": 8415
+   },
+   "intl": {
+    "test": 1,
+    "t20": 11,
+    "odi": 10
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.884,
+     "pace_wkt": 0.861,
+     "pace_econ": 1.001,
+     "spin_wkt": 0.904,
+     "spin_econ": 0.973,
+     "new_ball_pace": 1.023,
+     "wear_spin": 0.947
+    },
+    "odi": {
+     "runs": 1.103,
+     "pace_wkt": 0.869,
+     "pace_econ": 1.114,
+     "spin_wkt": 0.79,
+     "spin_econ": 1.045
+    },
+    "t20": {
+     "runs": 0.994,
+     "pace_wkt": 0.935,
+     "pace_econ": 0.942,
+     "spin_wkt": 1.022,
+     "spin_econ": 0.991
+    }
+   }
+  },
+  "a899c2b7": {
+   "name": "Newlands, Cape Town",
+   "city": "Cape Town",
+   "country": "South Africa",
+   "last": 2026,
+   "matches": {
+    "t20": 65,
+    "multiday": 13,
+    "odi": 10
+   },
+   "balls": {
+    "multiday": 23550,
+    "odi": 5585,
+    "t20": 14586
+   },
+   "intl": {
+    "test": 5,
+    "odi": 5,
+    "t20": 5
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.02,
+     "pace_wkt": 1.13,
+     "pace_econ": 1.027,
+     "spin_wkt": 0.873,
+     "spin_econ": 0.991,
+     "new_ball_pace": 0.952,
+     "wear_spin": 0.903
+    },
+    "odi": {
+     "runs": 0.997,
+     "pace_wkt": 1.071,
+     "pace_econ": 0.973,
+     "spin_wkt": 0.898,
+     "spin_econ": 1.01
+    },
+    "t20": {
+     "runs": 1.087,
+     "pace_wkt": 1.017,
+     "pace_econ": 1.045,
+     "spin_wkt": 0.989,
+     "spin_econ": 1.072
+    }
+   }
+  },
+  "abca06f8": {
+   "name": "ICC Academy, Dubai",
+   "city": "Dubai",
+   "country": "UAE",
+   "last": 2025,
+   "matches": {
+    "odi": 24,
+    "t20": 46,
+    "multiday": 1
+   },
+   "balls": {
+    "multiday": 1793,
+    "odi": 13368,
+    "t20": 10275
+   },
+   "intl": {
+    "t20": 3
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.959,
+     "pace_wkt": 1.107,
+     "pace_econ": 0.96,
+     "spin_wkt": 1.165,
+     "spin_econ": 0.96,
+     "new_ball_pace": 1.052,
+     "wear_spin": 1.276
+    },
+    "odi": {
+     "runs": 0.926,
+     "pace_wkt": 1.003,
+     "pace_econ": 0.924,
+     "spin_wkt": 0.87,
+     "spin_econ": 0.936
+    },
+    "t20": {
+     "runs": 0.906,
+     "pace_wkt": 1.081,
+     "pace_econ": 0.865,
+     "spin_wkt": 1.036,
+     "spin_econ": 0.902
+    }
+   }
+  },
+  "ada144d6": {
+   "name": "Warner Park, St Kitts, Basseterre",
+   "city": "Basseterre",
+   "country": "West Indies",
+   "last": 2026,
+   "matches": {
+    "t20": 107,
+    "odi": 11
+   },
+   "balls": {
+    "odi": 6248,
+    "t20": 23405
+   },
+   "intl": {
+    "odi": 4,
+    "t20": 10
+   },
+   "profiles": {
+    "odi": {
+     "runs": 1.01,
+     "pace_wkt": 0.905,
+     "pace_econ": 1.015,
+     "spin_wkt": 1.017,
+     "spin_econ": 0.991
+    },
+    "t20": {
+     "runs": 1.096,
+     "pace_wkt": 1.038,
+     "pace_econ": 1.079,
+     "spin_wkt": 0.996,
+     "spin_econ": 1.045
+    }
+   }
+  },
+  "aeb7f2e0": {
+   "name": "Grand Prairie Stadium, Dallas",
+   "city": "Dallas",
+   "country": "USA",
+   "last": 2026,
+   "matches": {
+    "t20": 65,
+    "odi": 12
+   },
+   "balls": {
+    "odi": 5288,
+    "t20": 14871
+   },
+   "intl": {
+    "t20": 2
+   },
+   "profiles": {
+    "odi": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0
+    },
+    "t20": {
+     "runs": 1.03,
+     "pace_wkt": 0.968,
+     "pace_econ": 1.027,
+     "spin_wkt": 0.905,
+     "spin_econ": 1.028
+    }
+   }
+  },
+  "af2acf74": {
+   "name": "Stanley Park, Blackpool",
+   "city": "Blackpool",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 8,
+    "t20": 4,
+    "multiday": 4
+   },
+   "balls": {
+    "multiday": 7510,
+    "odi": 3360,
+    "t20": 813
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.103,
+     "pace_wkt": 1.089,
+     "pace_econ": 1.062,
+     "spin_wkt": 0.927,
+     "spin_econ": 1.103,
+     "new_ball_pace": 0.974,
+     "wear_spin": 0.809
+    },
+    "odi": {
+     "runs": 1.04,
+     "pace_wkt": 0.93,
+     "pace_econ": 0.999,
+     "spin_wkt": 0.949,
+     "spin_econ": 1.124
+    },
+    "t20": {
+     "runs": 1.186,
+     "pace_wkt": 1.169,
+     "pace_econ": 1.16,
+     "spin_wkt": 0.992,
+     "spin_econ": 1.126
+    }
+   }
+  },
+  "afed0e37": {
+   "name": "County Ground, Bristol",
+   "city": "Bristol",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 44,
+    "t20": 74,
+    "multiday": 64
+   },
+   "balls": {
+    "multiday": 111155,
+    "odi": 21960,
+    "t20": 16506
+   },
+   "intl": {
+    "t20": 6,
+    "odi": 4
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.996,
+     "pace_wkt": 0.912,
+     "pace_econ": 0.976,
+     "spin_wkt": 0.835,
+     "spin_econ": 1.04,
+     "new_ball_pace": 1.05,
+     "wear_spin": 0.838
+    },
+    "odi": {
+     "runs": 1.051,
+     "pace_wkt": 0.943,
+     "pace_econ": 1.039,
+     "spin_wkt": 0.992,
+     "spin_econ": 1.07
+    },
+    "t20": {
+     "runs": 1.122,
+     "pace_wkt": 1.066,
+     "pace_econ": 1.057,
+     "spin_wkt": 1.121,
+     "spin_econ": 1.157
+    }
+   }
+  },
+  "aff4b060": {
+   "name": "Kingston Twin Ovals, Hobart",
+   "city": "Hobart",
+   "country": "Australia",
+   "last": 2025,
+   "matches": {
+    "odi": 1
+   },
+   "balls": {
+    "odi": 516
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.855,
+     "pace_wkt": 1.04,
+     "pace_econ": 0.885,
+     "spin_wkt": 1.003,
+     "spin_econ": 0.967
+    }
+   }
+  },
+  "b1edd145": {
+   "name": "Welbeck Colliery Cricket Club Ground, Market Warsop",
+   "city": "Market Warsop",
+   "country": "England",
+   "last": 2018,
+   "matches": {
+    "odi": 5
+   },
+   "balls": {
+    "odi": 2244
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.089,
+     "pace_wkt": 1.048,
+     "pace_econ": 1.028,
+     "spin_wkt": 0.983,
+     "spin_econ": 1.175
+    }
+   }
+  },
+  "b1f9d65d": {
+   "name": "Chittagong Stadium, Chattogram",
+   "city": "Chattogram",
+   "country": "Bangladesh",
+   "last": 2012,
+   "matches": {
+    "t20": 7
+   },
+   "balls": {
+    "t20": 1664
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.892,
+     "pace_wkt": 1.08,
+     "pace_econ": 0.865,
+     "spin_wkt": 1.126,
+     "spin_econ": 0.921
+    }
+   }
+  },
+  "b5a89e18": {
+   "name": "Queen's Park, Invercargill",
+   "city": "Invercargill",
+   "country": "New Zealand",
+   "last": 2020,
+   "matches": {
+    "t20": 1,
+    "multiday": 3
+   },
+   "balls": {
+    "multiday": 3539,
+    "t20": 202
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.056,
+     "pace_wkt": 0.824,
+     "pace_econ": 1.034,
+     "spin_wkt": 1.036,
+     "spin_econ": 1.026,
+     "new_ball_pace": 1.01,
+     "wear_spin": 0.794
+    },
+    "t20": {
+     "runs": 1.181,
+     "pace_wkt": 1.286,
+     "pace_econ": 1.105,
+     "spin_wkt": 1.062,
+     "spin_econ": 1.135
+    }
+   }
+  },
+  "b5eabfb5": {
+   "name": "Sheikh Zayed Stadium Nursery 1, Abu Dhabi",
+   "city": "Abu Dhabi",
+   "country": "UAE",
+   "last": 2015,
+   "matches": {
+    "t20": 6,
+    "odi": 1
+   },
+   "balls": {
+    "odi": 586,
+    "t20": 1387
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.8,
+     "pace_wkt": 0.983,
+     "pace_econ": 0.901,
+     "spin_wkt": 0.883,
+     "spin_econ": 0.841
+    },
+    "t20": {
+     "runs": 0.807,
+     "pace_wkt": 0.922,
+     "pace_econ": 0.839,
+     "spin_wkt": 0.927,
+     "spin_econ": 0.873
+    }
+   }
+  },
+  "b7eee9e3": {
+   "name": "Pallekele International Cricket Stadium, Kandy",
+   "city": "Kandy",
+   "country": "Sri Lanka",
+   "last": 2026,
+   "matches": {
+    "multiday": 10,
+    "odi": 35,
+    "t20": 62
+   },
+   "balls": {
+    "multiday": 18219,
+    "odi": 16780,
+    "t20": 13877
+   },
+   "intl": {
+    "odi": 19,
+    "test": 3,
+    "t20": 19
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.984,
+     "pace_wkt": 0.747,
+     "pace_econ": 1.019,
+     "spin_wkt": 0.996,
+     "spin_econ": 0.973,
+     "new_ball_pace": 1.249,
+     "wear_spin": 0.875
+    },
+    "odi": {
+     "runs": 1.021,
+     "pace_wkt": 1.017,
+     "pace_econ": 1.021,
+     "spin_wkt": 0.994,
+     "spin_econ": 0.994
+    },
+    "t20": {
+     "runs": 1.046,
+     "pace_wkt": 0.92,
+     "pace_econ": 1.017,
+     "spin_wkt": 1.017,
+     "spin_econ": 1.025
+    }
+   }
+  },
+  "b97da5c8": {
+   "name": "The Oval, London",
+   "city": "London",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 68,
+    "multiday": 90,
+    "t20": 126
+   },
+   "balls": {
+    "multiday": 159279,
+    "odi": 33635,
+    "t20": 26100
+   },
+   "intl": {
+    "odi": 12,
+    "test": 9,
+    "t20": 1
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.021,
+     "pace_wkt": 0.957,
+     "pace_econ": 1.025,
+     "spin_wkt": 0.926,
+     "spin_econ": 0.991,
+     "new_ball_pace": 0.935,
+     "wear_spin": 1.132
+    },
+    "odi": {
+     "runs": 1.057,
+     "pace_wkt": 0.962,
+     "pace_econ": 1.036,
+     "spin_wkt": 0.98,
+     "spin_econ": 1.094
+    },
+    "t20": {
+     "runs": 1.152,
+     "pace_wkt": 1.061,
+     "pace_econ": 1.097,
+     "spin_wkt": 1.155,
+     "spin_econ": 1.166
+    }
+   }
+  },
+  "be2a1b44": {
+   "name": "Bert Sutcliffe Oval, Lincoln",
+   "city": "Lincoln",
+   "country": "New Zealand",
+   "last": 2023,
+   "matches": {
+    "multiday": 23,
+    "odi": 1
+   },
+   "balls": {
+    "multiday": 39093,
+    "odi": 514
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.017,
+     "pace_wkt": 1.123,
+     "pace_econ": 1.004,
+     "spin_wkt": 1.183,
+     "spin_econ": 1.044,
+     "new_ball_pace": 0.997,
+     "wear_spin": 1.032
+    },
+    "odi": {
+     "runs": 1.087,
+     "pace_wkt": 1.081,
+     "pace_econ": 1.055,
+     "spin_wkt": 0.863,
+     "spin_econ": 1.036
+    }
+   }
+  },
+  "c15bc827": {
+   "name": "North Sydney Oval",
+   "city": "Sydney",
+   "country": "Australia",
+   "last": 2023,
+   "matches": {
+    "odi": 7,
+    "t20": 1
+   },
+   "balls": {
+    "odi": 3597,
+    "t20": 78
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.043,
+     "pace_wkt": 1.127,
+     "pace_econ": 1.021,
+     "spin_wkt": 0.944,
+     "spin_econ": 1.045
+    },
+    "t20": {
+     "runs": 1.17,
+     "pace_wkt": 1.053,
+     "pace_econ": 1.071,
+     "spin_wkt": 0.994,
+     "spin_econ": 1.053
+    }
+   }
+  },
+  "c28dafd8": {
+   "name": "New Road, Worcester",
+   "city": "Worcester",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "t20": 79,
+    "odi": 51,
+    "multiday": 82
+   },
+   "balls": {
+    "multiday": 132147,
+    "odi": 26712,
+    "t20": 17945
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.003,
+     "pace_wkt": 1.086,
+     "pace_econ": 1.004,
+     "spin_wkt": 0.933,
+     "spin_econ": 0.981,
+     "new_ball_pace": 0.985,
+     "wear_spin": 1.197
+    },
+    "odi": {
+     "runs": 1.067,
+     "pace_wkt": 0.966,
+     "pace_econ": 1.053,
+     "spin_wkt": 0.94,
+     "spin_econ": 1.095
+    },
+    "t20": {
+     "runs": 1.136,
+     "pace_wkt": 1.072,
+     "pace_econ": 1.082,
+     "spin_wkt": 1.026,
+     "spin_econ": 1.135
+    }
+   }
+  },
+  "c3607be2": {
+   "name": "Multan Cricket Stadium",
+   "city": "Multan",
+   "country": "Pakistan",
+   "last": 2025,
+   "matches": {
+    "t20": 16,
+    "odi": 4,
+    "multiday": 5
+   },
+   "balls": {
+    "multiday": 7768,
+    "odi": 2044,
+    "t20": 3645
+   },
+   "intl": {
+    "odi": 4,
+    "test": 5
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.09,
+     "pace_wkt": 0.912,
+     "pace_econ": 1.02,
+     "spin_wkt": 1.481,
+     "spin_econ": 1.122,
+     "new_ball_pace": 0.983,
+     "wear_spin": 1.101
+    },
+    "odi": {
+     "runs": 1.015,
+     "pace_wkt": 0.977,
+     "pace_econ": 1.01,
+     "spin_wkt": 1.082,
+     "spin_econ": 1.007
+    },
+    "t20": {
+     "runs": 1.023,
+     "pace_wkt": 0.999,
+     "pace_econ": 0.979,
+     "spin_wkt": 0.949,
+     "spin_econ": 1.052
+    }
+   }
+  },
+  "c3e37c1f": {
+   "name": "Willowmoore Park, Benoni",
+   "city": "Benoni",
+   "country": "South Africa",
+   "last": 2022,
+   "matches": {
+    "t20": 20,
+    "odi": 14
+   },
+   "balls": {
+    "odi": 7156,
+    "t20": 4346
+   },
+   "intl": {
+    "odi": 1
+   },
+   "profiles": {
+    "odi": {
+     "runs": 0.84,
+     "pace_wkt": 1.027,
+     "pace_econ": 0.904,
+     "spin_wkt": 1.123,
+     "spin_econ": 0.886
+    },
+    "t20": {
+     "runs": 1.006,
+     "pace_wkt": 1.11,
+     "pace_econ": 0.971,
+     "spin_wkt": 1.04,
+     "spin_econ": 1.032
+    }
+   }
+  },
+  "c533c6ab": {
+   "name": "Karen Rolton Oval, Adelaide",
+   "city": "Adelaide",
+   "country": "Australia",
+   "last": 2026,
+   "matches": {
+    "multiday": 15,
+    "odi": 9
+   },
+   "balls": {
+    "multiday": 29082,
+    "odi": 4718
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.053,
+     "pace_wkt": 0.897,
+     "pace_econ": 0.998,
+     "spin_wkt": 0.856,
+     "spin_econ": 1.11,
+     "new_ball_pace": 1.131,
+     "wear_spin": 0.991
+    },
+    "odi": {
+     "runs": 1.126,
+     "pace_wkt": 1.046,
+     "pace_econ": 1.089,
+     "spin_wkt": 0.896,
+     "spin_econ": 1.082
+    }
+   }
+  },
+  "c6e9ea3f": {
+   "name": "Lord's, London",
+   "city": "London",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 49,
+    "multiday": 98,
+    "t20": 82
+   },
+   "balls": {
+    "multiday": 169581,
+    "odi": 26011,
+    "t20": 17074
+   },
+   "intl": {
+    "test": 16,
+    "odi": 12,
+    "t20": 1
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.988,
+     "pace_wkt": 1.034,
+     "pace_econ": 0.983,
+     "spin_wkt": 0.922,
+     "spin_econ": 0.993,
+     "new_ball_pace": 1.047,
+     "wear_spin": 1.021
+    },
+    "odi": {
+     "runs": 0.978,
+     "pace_wkt": 0.961,
+     "pace_econ": 0.965,
+     "spin_wkt": 0.97,
+     "spin_econ": 1.017
+    },
+    "t20": {
+     "runs": 1.114,
+     "pace_wkt": 1.105,
+     "pace_econ": 1.064,
+     "spin_wkt": 1.248,
+     "spin_econ": 1.118
+    }
+   }
+  },
+  "c8d6aa78": {
+   "name": "ICC Academy Ground No 2, Dubai",
+   "city": "Dubai",
+   "country": "UAE",
+   "last": 2019,
+   "matches": {
+    "t20": 11,
+    "odi": 1
+   },
+   "balls": {
+    "odi": 431,
+    "t20": 2448
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.19,
+     "pace_wkt": 1.109,
+     "pace_econ": 1.033,
+     "spin_wkt": 0.938,
+     "spin_econ": 1.043
+    },
+    "t20": {
+     "runs": 0.949,
+     "pace_wkt": 1.089,
+     "pace_econ": 0.878,
+     "spin_wkt": 0.856,
+     "spin_econ": 0.928
+    }
+   }
+  },
+  "ca92c7ab": {
+   "name": "Adelaide Oval",
+   "city": "Adelaide",
+   "country": "Australia",
+   "last": 2025,
+   "matches": {
+    "multiday": 39,
+    "odi": 23,
+    "t20": 91
+   },
+   "balls": {
+    "multiday": 75189,
+    "odi": 12489,
+    "t20": 20638
+   },
+   "intl": {
+    "odi": 5,
+    "test": 8,
+    "t20": 8
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.02,
+     "pace_wkt": 1.065,
+     "pace_econ": 0.978,
+     "spin_wkt": 0.86,
+     "spin_econ": 1.065,
+     "new_ball_pace": 1.048,
+     "wear_spin": 0.946
+    },
+    "odi": {
+     "runs": 0.909,
+     "pace_wkt": 1.05,
+     "pace_econ": 0.889,
+     "spin_wkt": 0.733,
+     "spin_econ": 0.971
+    },
+    "t20": {
+     "runs": 1.089,
+     "pace_wkt": 1.01,
+     "pace_econ": 1.05,
+     "spin_wkt": 0.898,
+     "spin_econ": 1.075
+    }
+   }
+  },
+  "cc221190": {
+   "name": "The County Ground, Taunton",
+   "city": "Taunton",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "t20": 87,
+    "odi": 53,
+    "multiday": 84
+   },
+   "balls": {
+    "multiday": 141214,
+    "odi": 27831,
+    "t20": 19397
+   },
+   "intl": {
+    "odi": 2
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.005,
+     "pace_wkt": 0.986,
+     "pace_econ": 1.03,
+     "spin_wkt": 1.107,
+     "spin_econ": 0.932,
+     "new_ball_pace": 1.029,
+     "wear_spin": 0.865
+    },
+    "odi": {
+     "runs": 1.135,
+     "pace_wkt": 1.012,
+     "pace_econ": 1.119,
+     "spin_wkt": 0.906,
+     "spin_econ": 1.155
+    },
+    "t20": {
+     "runs": 1.215,
+     "pace_wkt": 1.144,
+     "pace_econ": 1.137,
+     "spin_wkt": 0.885,
+     "spin_econ": 1.27
+    }
+   }
+  },
+  "cc5717a5": {
+   "name": "JSCA International Stadium Complex, Ranchi",
+   "city": "Ranchi",
+   "country": "India",
+   "last": 2026,
+   "matches": {
+    "odi": 7,
+    "multiday": 3,
+    "t20": 33
+   },
+   "balls": {
+    "multiday": 5948,
+    "odi": 3693,
+    "t20": 7204
+   },
+   "intl": {
+    "odi": 3,
+    "test": 2,
+    "t20": 3
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.971,
+     "pace_wkt": 0.916,
+     "pace_econ": 1.009,
+     "spin_wkt": 1.044,
+     "spin_econ": 0.912,
+     "new_ball_pace": 1.165,
+     "wear_spin": 1.122
+    },
+    "odi": {
+     "runs": 1.026,
+     "pace_wkt": 0.97,
+     "pace_econ": 0.998,
+     "spin_wkt": 0.928,
+     "spin_econ": 1.064
+    },
+    "t20": {
+     "runs": 1.075,
+     "pace_wkt": 0.901,
+     "pace_econ": 1.062,
+     "spin_wkt": 0.94,
+     "spin_econ": 1.036
+    }
+   }
+  },
+  "cc767911": {
+   "name": "Riverside Ground, Chester-le-Street",
+   "city": "Chester-le-Street",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "t20": 94,
+    "odi": 47,
+    "multiday": 87
+   },
+   "balls": {
+    "multiday": 144861,
+    "odi": 24711,
+    "t20": 20769
+   },
+   "intl": {
+    "odi": 8,
+    "t20": 3
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.017,
+     "pace_wkt": 1.036,
+     "pace_econ": 1.003,
+     "spin_wkt": 0.839,
+     "spin_econ": 1.042,
+     "new_ball_pace": 1.003,
+     "wear_spin": 1.089
+    },
+    "odi": {
+     "runs": 1.032,
+     "pace_wkt": 0.902,
+     "pace_econ": 1.003,
+     "spin_wkt": 1.014,
+     "spin_econ": 1.088
+    },
+    "t20": {
+     "runs": 1.072,
+     "pace_wkt": 1.036,
+     "pace_econ": 1.02,
+     "spin_wkt": 1.098,
+     "spin_econ": 1.094
+    }
+   }
+  },
+  "d13044cf": {
+   "name": "The County Ground, Derby",
+   "city": "Derby",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "t20": 61,
+    "odi": 42,
+    "multiday": 70
+   },
+   "balls": {
+    "multiday": 116186,
+    "odi": 21481,
+    "t20": 13884
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.999,
+     "pace_wkt": 0.956,
+     "pace_econ": 1.003,
+     "spin_wkt": 0.88,
+     "spin_econ": 1.01,
+     "new_ball_pace": 0.969,
+     "wear_spin": 1.011
+    },
+    "odi": {
+     "runs": 1.077,
+     "pace_wkt": 0.962,
+     "pace_econ": 1.048,
+     "spin_wkt": 0.961,
+     "spin_econ": 1.114
+    },
+    "t20": {
+     "runs": 1.125,
+     "pace_wkt": 1.087,
+     "pace_econ": 1.065,
+     "spin_wkt": 1.028,
+     "spin_econ": 1.154
+    }
+   }
+  },
+  "d2a4ff70": {
+   "name": "Kensington Oval, Bridgetown",
+   "city": "Bridgetown",
+   "country": "West Indies",
+   "last": 2026,
+   "matches": {
+    "t20": 72,
+    "odi": 21,
+    "multiday": 8
+   },
+   "balls": {
+    "multiday": 14263,
+    "odi": 10391,
+    "t20": 15575
+   },
+   "intl": {
+    "test": 4,
+    "odi": 16,
+    "t20": 15
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.928,
+     "pace_wkt": 1.115,
+     "pace_econ": 0.922,
+     "spin_wkt": 1.013,
+     "spin_econ": 1.037,
+     "new_ball_pace": 1.052,
+     "wear_spin": 1.278
+    },
+    "odi": {
+     "runs": 0.953,
+     "pace_wkt": 1.17,
+     "pace_econ": 0.957,
+     "spin_wkt": 1.075,
+     "spin_econ": 0.959
+    },
+    "t20": {
+     "runs": 1.04,
+     "pace_wkt": 0.974,
+     "pace_econ": 1.009,
+     "spin_wkt": 1.099,
+     "spin_econ": 1.023
+    }
+   }
+  },
+  "d2fdb0fb": {
+   "name": "Queen's Park Oval, Port of Spain, Trinidad",
+   "city": "Trinidad",
+   "country": "West Indies",
+   "last": 2026,
+   "matches": {
+    "multiday": 6,
+    "t20": 62,
+    "odi": 11
+   },
+   "balls": {
+    "multiday": 9896,
+    "odi": 5189,
+    "t20": 13991
+   },
+   "intl": {
+    "test": 4,
+    "odi": 5
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.92,
+     "pace_wkt": 0.831,
+     "pace_econ": 1.004,
+     "spin_wkt": 0.962,
+     "spin_econ": 0.905,
+     "new_ball_pace": 1.032,
+     "wear_spin": 1.196
+    },
+    "odi": {
+     "runs": 1.018,
+     "pace_wkt": 1.04,
+     "pace_econ": 1.013,
+     "spin_wkt": 1.179,
+     "spin_econ": 1.004
+    },
+    "t20": {
+     "runs": 1.012,
+     "pace_wkt": 0.907,
+     "pace_econ": 1.026,
+     "spin_wkt": 1.026,
+     "spin_econ": 0.948
+    }
+   }
+  },
+  "d74c0a77": {
+   "name": "Nevill Ground, Tunbridge Wells",
+   "city": "Tunbridge Wells",
+   "country": "England",
+   "last": 2019,
+   "matches": {
+    "multiday": 5,
+    "t20": 2
+   },
+   "balls": {
+    "multiday": 8600,
+    "t20": 478
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.002,
+     "pace_wkt": 0.947,
+     "pace_econ": 1.011,
+     "spin_wkt": 0.84,
+     "spin_econ": 1.017,
+     "new_ball_pace": 1.112,
+     "wear_spin": 1.157
+    },
+    "t20": {
+     "runs": 1.183,
+     "pace_wkt": 1.016,
+     "pace_econ": 1.124,
+     "spin_wkt": 1.158,
+     "spin_econ": 1.142
+    }
+   }
+  },
+  "d7c03b20": {
+   "name": "Penrhyn Avenue, Rhos-on-Sea, Colwyn Bay",
+   "city": "Colwyn Bay",
+   "country": "England",
+   "last": 2019,
+   "matches": {
+    "multiday": 5
+   },
+   "balls": {
+    "multiday": 8771
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.128,
+     "pace_wkt": 0.997,
+     "pace_econ": 1.107,
+     "spin_wkt": 1.06,
+     "spin_econ": 1.057,
+     "new_ball_pace": 0.875,
+     "wear_spin": 1.247
+    }
+   }
+  },
+  "d9103e0a": {
+   "name": "Merchant Taylors' School Ground, Northwood",
+   "city": "Northwood",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 2,
+    "multiday": 10,
+    "t20": 10
+   },
+   "balls": {
+    "multiday": 16478,
+    "odi": 1091,
+    "t20": 2321
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.977,
+     "pace_wkt": 1.168,
+     "pace_econ": 0.971,
+     "spin_wkt": 0.843,
+     "spin_econ": 1.011,
+     "new_ball_pace": 0.94,
+     "wear_spin": 1.277
+    },
+    "odi": {
+     "runs": 0.977,
+     "pace_wkt": 0.957,
+     "pace_econ": 0.977,
+     "spin_wkt": 1.03,
+     "spin_econ": 1.054
+    },
+    "t20": {
+     "runs": 1.158,
+     "pace_wkt": 1.005,
+     "pace_econ": 1.076,
+     "spin_wkt": 1.144,
+     "spin_econ": 1.198
+    }
+   }
+  },
+  "d9627581": {
+   "name": "University Oval, Dunedin",
+   "city": "Dunedin",
+   "country": "New Zealand",
+   "last": 2025,
+   "matches": {
+    "multiday": 49,
+    "odi": 8,
+    "t20": 31
+   },
+   "balls": {
+    "multiday": 90557,
+    "odi": 3856,
+    "t20": 6474
+   },
+   "intl": {
+    "odi": 3,
+    "t20": 5
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.033,
+     "pace_wkt": 0.959,
+     "pace_econ": 1.036,
+     "spin_wkt": 1.025,
+     "spin_econ": 1.011,
+     "new_ball_pace": 0.989,
+     "wear_spin": 0.818
+    },
+    "odi": {
+     "runs": 1.048,
+     "pace_wkt": 1.237,
+     "pace_econ": 1.014,
+     "spin_wkt": 0.913,
+     "spin_econ": 1.084
+    },
+    "t20": {
+     "runs": 1.201,
+     "pace_wkt": 0.935,
+     "pace_econ": 1.143,
+     "spin_wkt": 0.979,
+     "spin_econ": 1.166
+    }
+   }
+  },
+  "dac1057e": {
+   "name": "Cricket Central, Sydney",
+   "city": "Sydney",
+   "country": "Australia",
+   "last": 2026,
+   "matches": {
+    "multiday": 7,
+    "odi": 10
+   },
+   "balls": {
+    "multiday": 14337,
+    "odi": 5090
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.031,
+     "pace_wkt": 0.817,
+     "pace_econ": 1.024,
+     "spin_wkt": 0.917,
+     "spin_econ": 0.983,
+     "new_ball_pace": 1.131,
+     "wear_spin": 0.556
+    },
+    "odi": {
+     "runs": 0.925,
+     "pace_wkt": 1.09,
+     "pace_econ": 0.914,
+     "spin_wkt": 1.229,
+     "spin_econ": 0.973
+    }
+   }
+  },
+  "daeae01d": {
+   "name": "St Helen's, Swansea",
+   "city": "Swansea",
+   "country": "England",
+   "last": 2019,
+   "matches": {
+    "odi": 5,
+    "multiday": 3
+   },
+   "balls": {
+    "multiday": 5390,
+    "odi": 1949
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.135,
+     "pace_wkt": 0.94,
+     "pace_econ": 1.045,
+     "spin_wkt": 0.863,
+     "spin_econ": 1.102,
+     "new_ball_pace": 1.172,
+     "wear_spin": 1.113
+    },
+    "odi": {
+     "runs": 1.095,
+     "pace_wkt": 1.002,
+     "pace_econ": 1.059,
+     "spin_wkt": 1.019,
+     "spin_econ": 1.129
+    }
+   }
+  },
+  "daf72acd": {
+   "name": "Pukekura Park, New Plymouth",
+   "city": "New Plymouth",
+   "country": "New Zealand",
+   "last": 2023,
+   "matches": {
+    "t20": 17,
+    "multiday": 2
+   },
+   "balls": {
+    "multiday": 4147,
+    "t20": 3880
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.988,
+     "pace_wkt": 0.917,
+     "pace_econ": 0.981,
+     "spin_wkt": 0.894,
+     "spin_econ": 1.003,
+     "new_ball_pace": 0.957,
+     "wear_spin": 1.029
+    },
+    "t20": {
+     "runs": 1.222,
+     "pace_wkt": 1.109,
+     "pace_econ": 1.133,
+     "spin_wkt": 1.011,
+     "spin_econ": 1.229
+    }
+   }
+  },
+  "dea6641b": {
+   "name": "Motera Stadium, Ahmedabad",
+   "city": "Ahmedabad",
+   "country": "India",
+   "last": 2026,
+   "matches": {
+    "multiday": 5,
+    "t20": 69,
+    "odi": 9
+   },
+   "balls": {
+    "multiday": 8590,
+    "odi": 4705,
+    "t20": 15833
+   },
+   "intl": {
+    "test": 4,
+    "t20": 13,
+    "odi": 8
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.942,
+     "pace_wkt": 0.806,
+     "pace_econ": 1.018,
+     "spin_wkt": 1.184,
+     "spin_econ": 0.87,
+     "new_ball_pace": 1.041,
+     "wear_spin": 0.927
+    },
+    "odi": {
+     "runs": 1.001,
+     "pace_wkt": 1.104,
+     "pace_econ": 0.981,
+     "spin_wkt": 1.052,
+     "spin_econ": 1.047
+    },
+    "t20": {
+     "runs": 1.167,
+     "pace_wkt": 0.972,
+     "pace_econ": 1.106,
+     "spin_wkt": 0.881,
+     "spin_econ": 1.177
+    }
+   }
+  },
+  "df3f7f6e": {
+   "name": "Sydney Showground Stadium",
+   "city": "Sydney",
+   "country": "Australia",
+   "last": 2025,
+   "matches": {
+    "t20": 41
+   },
+   "balls": {
+    "t20": 8713
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.035,
+     "pace_wkt": 1.091,
+     "pace_econ": 0.989,
+     "spin_wkt": 0.936,
+     "spin_econ": 1.046
+    }
+   }
+  },
+  "e0c64b54": {
+   "name": "Jawaharlal Nehru Stadium, Chennai",
+   "city": null,
+   "country": "India",
+   "last": 2015,
+   "matches": {
+    "t20": 13
+   },
+   "balls": {
+    "t20": 2965
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.879,
+     "pace_wkt": 0.911,
+     "pace_econ": 0.847,
+     "spin_wkt": 1.006,
+     "spin_econ": 0.95
+    }
+   }
+  },
+  "e70b9a7c": {
+   "name": "County Ground, Northampton",
+   "city": "Northampton",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "t20": 84,
+    "odi": 48,
+    "multiday": 85
+   },
+   "balls": {
+    "multiday": 142599,
+    "odi": 24555,
+    "t20": 19051
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.033,
+     "pace_wkt": 1.028,
+     "pace_econ": 1.028,
+     "spin_wkt": 0.949,
+     "spin_econ": 1.023,
+     "new_ball_pace": 1.04,
+     "wear_spin": 0.873
+    },
+    "odi": {
+     "runs": 1.048,
+     "pace_wkt": 0.95,
+     "pace_econ": 1.038,
+     "spin_wkt": 1.037,
+     "spin_econ": 1.047
+    },
+    "t20": {
+     "runs": 1.146,
+     "pace_wkt": 1.068,
+     "pace_econ": 1.085,
+     "spin_wkt": 1.065,
+     "spin_econ": 1.165
+    }
+   }
+  },
+  "e8345861": {
+   "name": "St George's Park, Gqeberha, Port Elizabeth",
+   "city": "Port Elizabeth",
+   "country": "South Africa",
+   "last": 2026,
+   "matches": {
+    "t20": 86,
+    "multiday": 10,
+    "odi": 9
+   },
+   "balls": {
+    "multiday": 16648,
+    "odi": 4754,
+    "t20": 19704
+   },
+   "intl": {
+    "odi": 3,
+    "test": 4,
+    "t20": 3
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.024,
+     "pace_wkt": 1.07,
+     "pace_econ": 1.03,
+     "spin_wkt": 1.229,
+     "spin_econ": 1.003,
+     "new_ball_pace": 0.922,
+     "wear_spin": 1.146
+    },
+    "odi": {
+     "runs": 0.946,
+     "pace_wkt": 0.939,
+     "pace_econ": 0.919,
+     "spin_wkt": 0.977,
+     "spin_econ": 0.98
+    },
+    "t20": {
+     "runs": 1.015,
+     "pace_wkt": 1.015,
+     "pace_econ": 1.002,
+     "spin_wkt": 0.966,
+     "spin_econ": 0.971
+    }
+   }
+  },
+  "eadbad25": {
+   "name": "Sinhalese Sports Club Ground, Colombo",
+   "city": "Colombo",
+   "country": "Sri Lanka",
+   "last": 2026,
+   "matches": {
+    "odi": 11,
+    "multiday": 16,
+    "t20": 27
+   },
+   "balls": {
+    "multiday": 28418,
+    "odi": 5093,
+    "t20": 5606
+   },
+   "intl": {
+    "test": 5,
+    "odi": 1,
+    "t20": 5
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.988,
+     "pace_wkt": 0.908,
+     "pace_econ": 1.007,
+     "spin_wkt": 1.01,
+     "spin_econ": 0.985,
+     "new_ball_pace": 0.936,
+     "wear_spin": 0.846
+    },
+    "odi": {
+     "runs": 1.004,
+     "pace_wkt": 1.041,
+     "pace_econ": 1.038,
+     "spin_wkt": 1.055,
+     "spin_econ": 0.934
+    },
+    "t20": {
+     "runs": 0.992,
+     "pace_wkt": 1.103,
+     "pace_econ": 0.998,
+     "spin_wkt": 1.208,
+     "spin_econ": 0.938
+    }
+   }
+  },
+  "eb5ec975": {
+   "name": "Old Deer Park, Richmond",
+   "city": "Richmond",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "t20": 8
+   },
+   "balls": {
+    "t20": 1773
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.161,
+     "pace_wkt": 1.242,
+     "pace_econ": 1.081,
+     "spin_wkt": 0.918,
+     "spin_econ": 1.192
+    }
+   }
+  },
+  "ed4e4230": {
+   "name": "Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow",
+   "city": "Lucknow",
+   "country": "India",
+   "last": 2026,
+   "matches": {
+    "t20": 40,
+    "odi": 5
+   },
+   "balls": {
+    "odi": 2595,
+    "t20": 9141
+   },
+   "intl": {
+    "t20": 4,
+    "odi": 5
+   },
+   "profiles": {
+    "odi": {
+     "runs": 0.955,
+     "pace_wkt": 1.065,
+     "pace_econ": 0.986,
+     "spin_wkt": 0.997,
+     "spin_econ": 0.986
+    },
+    "t20": {
+     "runs": 1.106,
+     "pace_wkt": 0.933,
+     "pace_econ": 1.078,
+     "spin_wkt": 0.834,
+     "spin_econ": 1.074
+    }
+   }
+  },
+  "ee776f99": {
+   "name": "Uplands College, White River",
+   "city": "White River",
+   "country": "South Africa",
+   "last": 2026,
+   "matches": {
+    "t20": 1
+   },
+   "balls": {
+    "t20": 66
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.273,
+     "pace_wkt": 1.086,
+     "pace_econ": 1.112,
+     "spin_wkt": 0.964,
+     "spin_econ": 1.054
+    }
+   }
+  },
+  "eef26f35": {
+   "name": "Arun Jaitley Stadium, Delhi",
+   "city": "Delhi",
+   "country": "India",
+   "last": 2026,
+   "matches": {
+    "odi": 8,
+    "t20": 125,
+    "multiday": 5
+   },
+   "balls": {
+    "multiday": 10080,
+    "odi": 4148,
+    "t20": 28586
+   },
+   "intl": {
+    "odi": 5,
+    "t20": 6,
+    "test": 2
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.985,
+     "pace_wkt": 0.828,
+     "pace_econ": 0.962,
+     "spin_wkt": 1.138,
+     "spin_econ": 0.955,
+     "new_ball_pace": 0.895,
+     "wear_spin": 0.753
+    },
+    "odi": {
+     "runs": 0.983,
+     "pace_wkt": 1.016,
+     "pace_econ": 0.976,
+     "spin_wkt": 1.242,
+     "spin_econ": 1.004
+    },
+    "t20": {
+     "runs": 1.107,
+     "pace_wkt": 0.879,
+     "pace_econ": 1.078,
+     "spin_wkt": 0.875,
+     "spin_econ": 1.075
+    }
+   }
+  },
+  "f2b98fd6": {
+   "name": "Queenstown Events Centre",
+   "city": "Queenstown",
+   "country": "New Zealand",
+   "last": 2015,
+   "matches": {
+    "multiday": 3,
+    "odi": 1
+   },
+   "balls": {
+    "multiday": 5192,
+    "odi": 252
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.988,
+     "pace_wkt": 1.016,
+     "pace_econ": 1.002,
+     "spin_wkt": 0.974,
+     "spin_econ": 0.976,
+     "new_ball_pace": 0.895,
+     "wear_spin": 1.08
+    },
+    "odi": {
+     "runs": 1.412,
+     "pace_wkt": 1.213,
+     "pace_econ": 1.182,
+     "spin_wkt": 0.946,
+     "spin_econ": 1.126
+    }
+   }
+  },
+  "f380dc0d": {
+   "name": "Saxton Oval, Nelson",
+   "city": "Nelson",
+   "country": "New Zealand",
+   "last": 2025,
+   "matches": {
+    "odi": 12,
+    "t20": 10,
+    "multiday": 19
+   },
+   "balls": {
+    "multiday": 35298,
+    "odi": 6146,
+    "t20": 2137
+   },
+   "intl": {
+    "odi": 2,
+    "t20": 4
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.009,
+     "pace_wkt": 0.94,
+     "pace_econ": 0.999,
+     "spin_wkt": 0.954,
+     "spin_econ": 1.014,
+     "new_ball_pace": 1.021,
+     "wear_spin": 1.062
+    },
+    "odi": {
+     "runs": 1.032,
+     "pace_wkt": 0.941,
+     "pace_econ": 1.047,
+     "spin_wkt": 0.815,
+     "spin_econ": 1.009
+    },
+    "t20": {
+     "runs": 1.185,
+     "pace_wkt": 1.078,
+     "pace_econ": 1.101,
+     "spin_wkt": 1.02,
+     "spin_econ": 1.191
+    }
+   }
+  },
+  "f4fe4119": {
+   "name": "Punjab Cricket Association Stadium, Mohali, Chandigarh",
+   "city": "Chandigarh",
+   "country": "India",
+   "last": 2023,
+   "matches": {
+    "odi": 6,
+    "t20": 57,
+    "multiday": 4
+   },
+   "balls": {
+    "multiday": 7472,
+    "odi": 3549,
+    "t20": 13093
+   },
+   "intl": {
+    "odi": 2,
+    "t20": 2,
+    "test": 1
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.988,
+     "pace_wkt": 0.939,
+     "pace_econ": 0.991,
+     "spin_wkt": 1.252,
+     "spin_econ": 0.941,
+     "new_ball_pace": 1.065,
+     "wear_spin": 1.11
+    },
+    "odi": {
+     "runs": 1.077,
+     "pace_wkt": 0.859,
+     "pace_econ": 1.08,
+     "spin_wkt": 0.86,
+     "spin_econ": 1.058
+    },
+    "t20": {
+     "runs": 1.115,
+     "pace_wkt": 0.882,
+     "pace_econ": 1.075,
+     "spin_wkt": 0.744,
+     "spin_econ": 1.104
+    }
+   }
+  },
+  "f5901fcb": {
+   "name": "Brunton Memorial Ground, Radlett",
+   "city": "Radlett",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "multiday": 2,
+    "odi": 6
+   },
+   "balls": {
+    "multiday": 3270,
+    "odi": 3033
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.921,
+     "pace_wkt": 1.12,
+     "pace_econ": 0.93,
+     "spin_wkt": 1.03,
+     "spin_econ": 0.961,
+     "new_ball_pace": 0.927,
+     "wear_spin": 1.032
+    },
+    "odi": {
+     "runs": 0.954,
+     "pace_wkt": 1.04,
+     "pace_econ": 0.963,
+     "spin_wkt": 1.1,
+     "spin_econ": 0.958
+    }
+   }
+  },
+  "f7d98265": {
+   "name": "Sheikh Zayed Stadium Nursery 2, Abu Dhabi",
+   "city": "Abu Dhabi",
+   "country": "UAE",
+   "last": 2013,
+   "matches": {
+    "t20": 5
+   },
+   "balls": {
+    "t20": 1137
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.882,
+     "pace_wkt": 1.008,
+     "pace_econ": 0.919,
+     "spin_wkt": 0.915,
+     "spin_econ": 0.907
+    }
+   }
+  },
+  "f84ac755": {
+   "name": "The County Ground, Hove, Brighton",
+   "city": "Brighton",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "t20": 83,
+    "odi": 41,
+    "multiday": 79
+   },
+   "balls": {
+    "multiday": 134178,
+    "odi": 21037,
+    "t20": 18322
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.056,
+     "pace_wkt": 1.003,
+     "pace_econ": 1.053,
+     "spin_wkt": 0.952,
+     "spin_econ": 1.034,
+     "new_ball_pace": 0.999,
+     "wear_spin": 0.888
+    },
+    "odi": {
+     "runs": 1.096,
+     "pace_wkt": 1.008,
+     "pace_econ": 1.057,
+     "spin_wkt": 1.013,
+     "spin_econ": 1.141
+    },
+    "t20": {
+     "runs": 1.138,
+     "pace_wkt": 1.12,
+     "pace_econ": 1.083,
+     "spin_wkt": 1.161,
+     "spin_econ": 1.148
+    }
+   }
+  },
+  "fcc90eb2": {
+   "name": "Wanderers Stadium, Johannesburg",
+   "city": "Johannesburg",
+   "country": "South Africa",
+   "last": 2026,
+   "matches": {
+    "t20": 77,
+    "multiday": 11,
+    "odi": 17
+   },
+   "balls": {
+    "multiday": 18927,
+    "odi": 8785,
+    "t20": 16679
+   },
+   "intl": {
+    "test": 5,
+    "odi": 10,
+    "t20": 9
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.026,
+     "pace_wkt": 1.233,
+     "pace_econ": 0.997,
+     "spin_wkt": 0.933,
+     "spin_econ": 1.124,
+     "new_ball_pace": 0.698,
+     "wear_spin": 0.847
+    },
+    "odi": {
+     "runs": 1.096,
+     "pace_wkt": 1.081,
+     "pace_econ": 1.064,
+     "spin_wkt": 0.966,
+     "spin_econ": 1.09
+    },
+    "t20": {
+     "runs": 1.143,
+     "pace_wkt": 1.102,
+     "pace_econ": 1.107,
+     "spin_wkt": 0.991,
+     "spin_econ": 1.11
+    }
+   }
+  },
+  "v-7he-sevens-stadium": {
+   "name": "7he Sevens Stadium, Dubai",
+   "city": "Dubai",
+   "country": "UAE",
+   "last": 2025,
+   "matches": {
+    "t20": 3
+   },
+   "balls": {
+    "t20": 701
+   },
+   "intl": {
+    "t20": 3
+   },
+   "profiles": {
+    "t20": {
+     "runs": 0.967,
+     "pace_wkt": 0.982,
+     "pace_econ": 0.963,
+     "spin_wkt": 1.017,
+     "spin_econ": 0.921
+    }
+   }
+  },
+  "v-abhimanyu-cricket-academy": {
+   "name": "Abhimanyu Cricket Academy, Dehradun, Dehra Dun",
+   "city": "Dehra Dun",
+   "country": "India",
+   "last": 2023,
+   "matches": {
+    "t20": 10
+   },
+   "balls": {
+    "t20": 2255
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.952,
+     "pace_wkt": 0.817,
+     "pace_econ": 0.972,
+     "spin_wkt": 0.981,
+     "spin_econ": 0.942
+    }
+   }
+  },
+  "v-abu-dhabi-oval-1": {
+   "name": "Abu Dhabi Oval 1",
+   "city": "Abu Dhabi",
+   "country": "UAE",
+   "last": 2013,
+   "matches": {
+    "t20": 4
+   },
+   "balls": {
+    "t20": 940
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.829,
+     "pace_wkt": 0.988,
+     "pace_econ": 0.862,
+     "spin_wkt": 1.019,
+     "spin_econ": 0.87
+    }
+   }
+  },
+  "v-abu-dhabi-oval-2": {
+   "name": "Abu Dhabi Oval 2",
+   "city": "Abu Dhabi",
+   "country": "UAE",
+   "last": 2013,
+   "matches": {
+    "t20": 2
+   },
+   "balls": {
+    "t20": 474
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.902,
+     "pace_wkt": 1.025,
+     "pace_econ": 0.895,
+     "spin_wkt": 0.983,
+     "spin_econ": 0.918
+    }
+   }
+  },
+  "v-aca-stadium": {
+   "name": "ACA Stadium,Mangalagiri",
+   "city": null,
+   "country": "India",
+   "last": 2021,
+   "matches": {
+    "t20": 7
+   },
+   "balls": {
+    "t20": 1598
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.941,
+     "pace_wkt": 0.751,
+     "pace_econ": 0.995,
+     "spin_wkt": 0.931,
+     "spin_econ": 0.916
+    }
+   }
+  },
+  "v-airforce-complex-ground": {
+   "name": "Airforce Complex ground, Palam",
+   "city": null,
+   "country": "India",
+   "last": 2021,
+   "matches": {
+    "t20": 35
+   },
+   "balls": {
+    "t20": 7156
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.92,
+     "pace_wkt": 0.956,
+     "pace_econ": 0.921,
+     "spin_wkt": 0.787,
+     "spin_econ": 0.907
+    }
+   }
+  },
+  "v-alembic-1-cricket-ground": {
+   "name": "Alembic 1 Cricket Ground",
+   "city": null,
+   "country": "India",
+   "last": 2015,
+   "matches": {
+    "t20": 3
+   },
+   "balls": {
+    "t20": 681
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.118,
+     "pace_wkt": 0.969,
+     "pace_econ": 1.013,
+     "spin_wkt": 0.821,
+     "spin_econ": 1.145
+    }
+   }
+  },
+  "v-alembic-2-cricket-ground": {
+   "name": "Alembic 2  Cricket Ground",
+   "city": null,
+   "country": "India",
+   "last": 2021,
+   "matches": {
+    "t20": 6
+   },
+   "balls": {
+    "t20": 1398
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.985,
+     "pace_wkt": 1.004,
+     "pace_econ": 0.981,
+     "spin_wkt": 0.892,
+     "spin_econ": 1.021
+    }
+   }
+  },
+  "v-alur-cricket-stadium": {
+   "name": "Alur Cricket Stadium",
+   "city": null,
+   "country": "India",
+   "last": 2020,
+   "matches": {
+    "t20": 4
+   },
+   "balls": {
+    "t20": 854
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.985,
+     "pace_wkt": 0.966,
+     "pace_econ": 1.005,
+     "spin_wkt": 0.856,
+     "spin_econ": 0.971
+    }
+   }
+  },
+  "v-alur-cricket-stadium-ii": {
+   "name": "Alur Cricket Stadium II",
+   "city": null,
+   "country": "India",
+   "last": 2020,
+   "matches": {
+    "t20": 4
+   },
+   "balls": {
+    "t20": 899
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.942,
+     "pace_wkt": 1.029,
+     "pace_econ": 0.94,
+     "spin_wkt": 0.894,
+     "spin_econ": 1.002
+    }
+   }
+  },
+  "v-alur-cricket-stadium-iii": {
+   "name": "Alur Cricket Stadium III",
+   "city": null,
+   "country": "India",
+   "last": 2020,
+   "matches": {
+    "t20": 5
+   },
+   "balls": {
+    "t20": 1150
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.076,
+     "pace_wkt": 0.735,
+     "pace_econ": 1.05,
+     "spin_wkt": 0.803,
+     "spin_econ": 1.052
+    }
+   }
+  },
+  "v-army-ground": {
+   "name": "Army Ground, Panagoda",
+   "city": "Panagoda",
+   "country": "Sri Lanka",
+   "last": 2024,
+   "matches": {
+    "t20": 4,
+    "multiday": 1
+   },
+   "balls": {
+    "multiday": 891,
+    "t20": 727
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.18,
+     "pace_wkt": 0.909,
+     "pace_econ": 1.024,
+     "spin_wkt": 1.351,
+     "spin_econ": 1.107,
+     "new_ball_pace": 1.009,
+     "wear_spin": 0.942
+    },
+    "t20": {
+     "runs": 0.762,
+     "pace_wkt": 0.941,
+     "pace_econ": 0.924,
+     "spin_wkt": 1.19,
+     "spin_econ": 0.821
+    }
+   }
+  },
+  "v-bharat-ratna-shri-atal-bihari-vajpayee-ekana-cricket-stadium-b": {
+   "name": "Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium B",
+   "city": null,
+   "country": "India",
+   "last": 2021,
+   "matches": {
+    "t20": 5
+   },
+   "balls": {
+    "t20": 1138
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.01,
+     "pace_wkt": 0.982,
+     "pace_econ": 1.045,
+     "spin_wkt": 0.896,
+     "spin_econ": 0.976
+    }
+   }
+  },
+  "v-bir-sreshtho-flight-lieutenant-matiur-rahman-stadium": {
+   "name": "Bir Sreshtho Flight Lieutenant Matiur Rahman Stadium, Chattogram",
+   "city": "Chattogram",
+   "country": "Bangladesh",
+   "last": 2026,
+   "matches": {
+    "t20": 10,
+    "odi": 1
+   },
+   "balls": {
+    "odi": 569,
+    "t20": 2256
+   },
+   "intl": {
+    "t20": 10,
+    "odi": 1
+   },
+   "profiles": {
+    "odi": {
+     "runs": 0.933,
+     "pace_wkt": 1.072,
+     "pace_econ": 0.924,
+     "spin_wkt": 0.96,
+     "spin_econ": 0.951
+    },
+    "t20": {
+     "runs": 0.998,
+     "pace_wkt": 1.009,
+     "pace_econ": 0.956,
+     "spin_wkt": 1.245,
+     "spin_econ": 0.974
+    }
+   }
+  },
+  "v-bkc-ground": {
+   "name": "BKC Ground",
+   "city": null,
+   "country": "India",
+   "last": 2019,
+   "matches": {
+    "t20": 12
+   },
+   "balls": {
+    "t20": 2604
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.936,
+     "pace_wkt": 0.968,
+     "pace_econ": 0.951,
+     "spin_wkt": 0.914,
+     "spin_econ": 0.915
+    }
+   }
+  },
+  "v-bloomfield-cricket-and-athletic-club-ground": {
+   "name": "Bloomfield Cricket and Athletic Club Ground, Colombo",
+   "city": "Colombo",
+   "country": "Sri Lanka",
+   "last": 2026,
+   "matches": {
+    "t20": 5,
+    "odi": 13,
+    "multiday": 4
+   },
+   "balls": {
+    "multiday": 4252,
+    "odi": 4830,
+    "t20": 696
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.1,
+     "pace_wkt": 0.974,
+     "pace_econ": 1.014,
+     "spin_wkt": 1.631,
+     "spin_econ": 1.104,
+     "new_ball_pace": 1.01,
+     "wear_spin": 0.916
+    },
+    "odi": {
+     "runs": 1.131,
+     "pace_wkt": 1.235,
+     "pace_econ": 1.117,
+     "spin_wkt": 1.305,
+     "spin_econ": 1.076
+    },
+    "t20": {
+     "runs": 1.067,
+     "pace_wkt": 1.115,
+     "pace_econ": 0.957,
+     "spin_wkt": 1.384,
+     "spin_econ": 1.035
+    }
+   }
+  },
+  "v-bready-cricket-club": {
+   "name": "Bready Cricket Club, Magheramason, Bready",
+   "city": "Bready",
+   "country": "Ireland",
+   "last": 2026,
+   "matches": {
+    "t20": 28,
+    "odi": 13
+   },
+   "balls": {
+    "odi": 6340,
+    "t20": 5757
+   },
+   "intl": {
+    "t20": 5,
+    "odi": 1
+   },
+   "profiles": {
+    "odi": {
+     "runs": 0.97,
+     "pace_wkt": 0.836,
+     "pace_econ": 0.988,
+     "spin_wkt": 0.917,
+     "spin_econ": 0.938
+    },
+    "t20": {
+     "runs": 0.961,
+     "pace_wkt": 0.972,
+     "pace_econ": 0.93,
+     "spin_wkt": 1.023,
+     "spin_econ": 0.927
+    }
+   }
+  },
+  "v-brian-lara-stadium": {
+   "name": "Brian Lara Stadium, Tarouba, Trinidad",
+   "city": "Tarouba",
+   "country": "West Indies",
+   "last": 2026,
+   "matches": {
+    "t20": 57,
+    "odi": 4,
+    "multiday": 1
+   },
+   "balls": {
+    "multiday": 1645,
+    "odi": 1998,
+    "t20": 12399
+   },
+   "intl": {
+    "t20": 10,
+    "odi": 4,
+    "test": 1
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.915,
+     "pace_wkt": 1.232,
+     "pace_econ": 0.945,
+     "spin_wkt": 0.879,
+     "spin_econ": 0.97,
+     "new_ball_pace": 0.885,
+     "wear_spin": 1.259
+    },
+    "odi": {
+     "runs": 0.978,
+     "pace_wkt": 1.091,
+     "pace_econ": 1.012,
+     "spin_wkt": 1.096,
+     "spin_econ": 0.923
+    },
+    "t20": {
+     "runs": 1.002,
+     "pace_wkt": 1.031,
+     "pace_econ": 0.991,
+     "spin_wkt": 1.008,
+     "spin_econ": 0.975
+    }
+   }
+  },
+  "v-burgher-recreation-club-ground": {
+   "name": "Burgher Recreation Club Ground, Colombo",
+   "city": "Colombo",
+   "country": "Sri Lanka",
+   "last": 2025,
+   "matches": {
+    "multiday": 4,
+    "odi": 4
+   },
+   "balls": {
+    "multiday": 4470,
+    "odi": 1757
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.062,
+     "pace_wkt": 1.072,
+     "pace_econ": 1.019,
+     "spin_wkt": 1.595,
+     "spin_econ": 1.069,
+     "new_ball_pace": 0.933,
+     "wear_spin": 0.894
+    },
+    "odi": {
+     "runs": 0.895,
+     "pace_wkt": 1.025,
+     "pace_econ": 0.973,
+     "spin_wkt": 1.486,
+     "spin_econ": 0.905
+    }
+   }
+  },
+  "v-c-b-patel-ground": {
+   "name": "C B Patel Ground",
+   "city": null,
+   "country": "India",
+   "last": 2019,
+   "matches": {
+    "t20": 24
+   },
+   "balls": {
+    "t20": 5277
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.945,
+     "pace_wkt": 0.937,
+     "pace_econ": 0.983,
+     "spin_wkt": 0.899,
+     "spin_econ": 0.903
+    }
+   }
+  },
+  "v-carrara-oval": {
+   "name": "Carrara Oval",
+   "city": "Carrara",
+   "country": "Australia",
+   "last": 2025,
+   "matches": {
+    "t20": 21
+   },
+   "balls": {
+    "t20": 4605
+   },
+   "intl": {
+    "t20": 3
+   },
+   "profiles": {
+    "t20": {
+     "runs": 1.054,
+     "pace_wkt": 1.207,
+     "pace_econ": 1.01,
+     "spin_wkt": 0.99,
+     "spin_econ": 1.053
+    }
+   }
+  },
+  "v-castle-avenue": {
+   "name": "Castle Avenue, Dublin",
+   "city": "Dublin",
+   "country": "Ireland",
+   "last": 2025,
+   "matches": {
+    "odi": 6,
+    "multiday": 1,
+    "t20": 5
+   },
+   "balls": {
+    "multiday": 1175,
+    "odi": 2920,
+    "t20": 1153
+   },
+   "intl": {
+    "odi": 6,
+    "t20": 5
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.907,
+     "pace_wkt": 1.095,
+     "pace_econ": 0.997,
+     "spin_wkt": 1.169,
+     "spin_econ": 1.023,
+     "new_ball_pace": 1.029,
+     "wear_spin": 0.694
+    },
+    "odi": {
+     "runs": 1.203,
+     "pace_wkt": 0.861,
+     "pace_econ": 1.198,
+     "spin_wkt": 0.769,
+     "spin_econ": 1.087
+    },
+    "t20": {
+     "runs": 1.038,
+     "pace_wkt": 0.865,
+     "pace_econ": 0.979,
+     "spin_wkt": 0.952,
+     "spin_econ": 0.99
+    }
+   }
+  },
+  "v-central-broward-regional-park-stadium-turf-ground": {
+   "name": "Central Broward Regional Park Stadium Turf Ground, Lauderhill",
+   "city": "Lauderhill",
+   "country": "West Indies",
+   "last": 2025,
+   "matches": {
+    "t20": 40,
+    "odi": 11
+   },
+   "balls": {
+    "odi": 5973,
+    "t20": 8930
+   },
+   "intl": {
+    "t20": 14
+   },
+   "profiles": {
+    "odi": {
+     "runs": 0.866,
+     "pace_wkt": 0.974,
+     "pace_econ": 0.914,
+     "spin_wkt": 1.211,
+     "spin_econ": 0.84
+    },
+    "t20": {
+     "runs": 1.06,
+     "pace_wkt": 0.946,
+     "pace_econ": 1.059,
+     "spin_wkt": 0.972,
+     "spin_econ": 0.994
+    }
+   }
+  },
+  "v-chaudhry-bansi-lal-cricket-stadium": {
+   "name": "Chaudhry Bansi Lal Cricket Stadium",
+   "city": null,
+   "country": "India",
+   "last": 2021,
+   "matches": {
+    "t20": 4
+   },
+   "balls": {
+    "t20": 932
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.025,
+     "pace_wkt": 0.903,
+     "pace_econ": 0.996,
+     "spin_wkt": 0.977,
+     "spin_econ": 1.04
+    }
+   }
+  },
+  "v-chester-road-north-ground": {
+   "name": "Chester Road North Ground, Kidderminster",
+   "city": "Kidderminster",
+   "country": "England",
+   "last": 2024,
+   "matches": {
+    "multiday": 4
+   },
+   "balls": {
+    "multiday": 7304
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.989,
+     "pace_wkt": 1.012,
+     "pace_econ": 0.994,
+     "spin_wkt": 0.788,
+     "spin_econ": 1.002,
+     "new_ball_pace": 1.08,
+     "wear_spin": 0.804
+    }
+   }
+  },
+  "v-church-of-ireland-young-mens-society-cricket-club-ground": {
+   "name": "Church of Ireland Young Men's Society Cricket Club Ground, Belfast",
+   "city": "Belfast",
+   "country": "Ireland",
+   "last": 2017,
+   "matches": {
+    "odi": 1,
+    "t20": 1
+   },
+   "balls": {
+    "odi": 299,
+    "t20": 235
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.098,
+     "pace_wkt": 0.893,
+     "pace_econ": 1.053,
+     "spin_wkt": 0.85,
+     "spin_econ": 1.04
+    },
+    "t20": {
+     "runs": 0.881,
+     "pace_wkt": 0.912,
+     "pace_econ": 0.91,
+     "spin_wkt": 1.031,
+     "spin_econ": 0.923
+    }
+   }
+  },
+  "v-church-street-park": {
+   "name": "Church Street Park, Morrisville",
+   "city": "Morrisville",
+   "country": "USA",
+   "last": 2024,
+   "matches": {
+    "t20": 24
+   },
+   "balls": {
+    "t20": 4559
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.885,
+     "pace_wkt": 1.041,
+     "pace_econ": 0.915,
+     "spin_wkt": 1.104,
+     "spin_econ": 0.868
+    }
+   }
+  },
+  "v-civil-service-cricket-club": {
+   "name": "Civil Service Cricket Club, Stormont, Belfast",
+   "city": "Belfast",
+   "country": "Ireland",
+   "last": 2026,
+   "matches": {
+    "odi": 28,
+    "t20": 24,
+    "multiday": 2
+   },
+   "balls": {
+    "multiday": 2787,
+    "odi": 13238,
+    "t20": 5064
+   },
+   "intl": {
+    "t20": 7,
+    "odi": 5,
+    "test": 2
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.934,
+     "pace_wkt": 1.087,
+     "pace_econ": 1.052,
+     "spin_wkt": 1.143,
+     "spin_econ": 0.99,
+     "new_ball_pace": 0.936,
+     "wear_spin": 0.903
+    },
+    "odi": {
+     "runs": 1.012,
+     "pace_wkt": 0.905,
+     "pace_econ": 1.028,
+     "spin_wkt": 0.885,
+     "spin_econ": 0.962
+    },
+    "t20": {
+     "runs": 0.89,
+     "pace_wkt": 1.025,
+     "pace_econ": 0.872,
+     "spin_wkt": 1.145,
+     "spin_econ": 0.863
+    }
+   }
+  },
+  "v-clifton-park-ground": {
+   "name": "Clifton Park Ground, York",
+   "city": "York",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 5
+   },
+   "balls": {
+    "odi": 2736
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.923,
+     "pace_wkt": 1.055,
+     "pace_econ": 0.915,
+     "spin_wkt": 0.929,
+     "spin_econ": 1.023
+    }
+   }
+  },
+  "v-colts-cricket-club-ground": {
+   "name": "Colts Cricket Club Ground, Colombo",
+   "city": "Colombo",
+   "country": "Sri Lanka",
+   "last": 2026,
+   "matches": {
+    "odi": 12,
+    "multiday": 15,
+    "t20": 22
+   },
+   "balls": {
+    "multiday": 20417,
+    "odi": 5423,
+    "t20": 4502
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.049,
+     "pace_wkt": 0.976,
+     "pace_econ": 1.095,
+     "spin_wkt": 1.162,
+     "spin_econ": 1.034,
+     "new_ball_pace": 1.04,
+     "wear_spin": 1.193
+    },
+    "odi": {
+     "runs": 0.94,
+     "pace_wkt": 1.142,
+     "pace_econ": 1.003,
+     "spin_wkt": 1.164,
+     "spin_econ": 0.884
+    },
+    "t20": {
+     "runs": 0.909,
+     "pace_wkt": 1.172,
+     "pace_econ": 0.861,
+     "spin_wkt": 1.154,
+     "spin_econ": 0.921
+    }
+   }
+  },
+  "v-cricket-field": {
+   "name": "The Cricket Field, Sedbergh School",
+   "city": "Sedbergh",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 3
+   },
+   "balls": {
+    "odi": 1751
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.058,
+     "pace_wkt": 0.822,
+     "pace_econ": 1.022,
+     "spin_wkt": 0.959,
+     "spin_econ": 1.098
+    }
+   }
+  },
+  "v-de-zoysa-stadium": {
+   "name": "De Zoysa Stadium, Moratuwa",
+   "city": "Moratuwa",
+   "country": "Sri Lanka",
+   "last": 2026,
+   "matches": {
+    "odi": 9,
+    "multiday": 5
+   },
+   "balls": {
+    "multiday": 7080,
+    "odi": 4109
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.895,
+     "pace_wkt": 0.957,
+     "pace_econ": 1.012,
+     "spin_wkt": 1.118,
+     "spin_econ": 0.882,
+     "new_ball_pace": 1.007,
+     "wear_spin": 1.001
+    },
+    "odi": {
+     "runs": 0.824,
+     "pace_wkt": 1.054,
+     "pace_econ": 0.922,
+     "spin_wkt": 1.143,
+     "spin_econ": 0.826
+    }
+   }
+  },
+  "v-dr-dy-patil-sports-academy": {
+   "name": "Dr DY Patil Sports Academy, Mumbai",
+   "city": "Mumbai",
+   "country": "India",
+   "last": 2022,
+   "matches": {
+    "t20": 20
+   },
+   "balls": {
+    "t20": 4687
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.085,
+     "pace_wkt": 0.998,
+     "pace_econ": 1.051,
+     "spin_wkt": 0.859,
+     "spin_econ": 1.063
+    }
+   }
+  },
+  "v-dr-gokaraju-laila-ganga-raju-aca-cricket-complex-cp-ground": {
+   "name": "Dr. Gokaraju Laila Ganga Raju ACA Cricket Complex -CP Ground,Mulapadu",
+   "city": null,
+   "country": "India",
+   "last": 2018,
+   "matches": {
+    "t20": 7
+   },
+   "balls": {
+    "t20": 1549
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.131,
+     "pace_wkt": 0.847,
+     "pace_econ": 1.04,
+     "spin_wkt": 0.698,
+     "spin_econ": 1.138
+    }
+   }
+  },
+  "v-dr-gokaraju-laila-ganga-raju-aca-cricket-complex-dvr-ground": {
+   "name": "Dr. Gokaraju Laila Ganga Raju ACA Cricket Complex -DVR Ground,Mulapadu",
+   "city": null,
+   "country": "India",
+   "last": 2018,
+   "matches": {
+    "t20": 14
+   },
+   "balls": {
+    "t20": 3159
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.059,
+     "pace_wkt": 0.901,
+     "pace_econ": 1.014,
+     "spin_wkt": 0.922,
+     "spin_econ": 1.053
+    }
+   }
+  },
+  "v-dr-pvg-raju-aca-sports-complex": {
+   "name": "Dr P.V.G. Raju ACA Sports Complex",
+   "city": null,
+   "country": "India",
+   "last": 2019,
+   "matches": {
+    "t20": 12
+   },
+   "balls": {
+    "t20": 2782
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.093,
+     "pace_wkt": 0.981,
+     "pace_econ": 1.042,
+     "spin_wkt": 0.911,
+     "spin_econ": 1.094
+    }
+   }
+  },
+  "v-dr-ys-rajasekhara-reddy-aca-vdca-cricket-stadium": {
+   "name": "Dr. Y.S. Rajasekhara Reddy ACA VDCA Cricket Stadium, Visakhapatnam",
+   "city": "Visakhapatnam",
+   "country": "India",
+   "last": 2025,
+   "matches": {
+    "odi": 7,
+    "multiday": 3,
+    "t20": 45
+   },
+   "balls": {
+    "multiday": 6641,
+    "odi": 3407,
+    "t20": 10138
+   },
+   "intl": {
+    "odi": 4,
+    "t20": 4,
+    "test": 2
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.073,
+     "pace_wkt": 1.015,
+     "pace_econ": 0.937,
+     "spin_wkt": 1.088,
+     "spin_econ": 1.08,
+     "new_ball_pace": 0.916,
+     "wear_spin": 0.96
+    },
+    "odi": {
+     "runs": 1.098,
+     "pace_wkt": 0.94,
+     "pace_econ": 1.119,
+     "spin_wkt": 1.084,
+     "spin_econ": 1.05
+    },
+    "t20": {
+     "runs": 1.07,
+     "pace_wkt": 0.986,
+     "pace_econ": 1.018,
+     "spin_wkt": 0.911,
+     "spin_econ": 1.085
+    }
+   }
+  },
+  "v-driems-ground": {
+   "name": "DRIEMS Ground",
+   "city": null,
+   "country": "India",
+   "last": 2018,
+   "matches": {
+    "t20": 17
+   },
+   "balls": {
+    "t20": 3678
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.097,
+     "pace_wkt": 0.884,
+     "pace_econ": 1.069,
+     "spin_wkt": 0.843,
+     "spin_econ": 1.066
+    }
+   }
+  },
+  "v-emerald-heights-international-school-ground": {
+   "name": "Emerald Heights International School Ground",
+   "city": null,
+   "country": "India",
+   "last": 2020,
+   "matches": {
+    "t20": 22
+   },
+   "balls": {
+    "t20": 4977
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.989,
+     "pace_wkt": 0.983,
+     "pace_econ": 0.962,
+     "spin_wkt": 0.923,
+     "spin_econ": 0.997
+    }
+   }
+  },
+  "v-europa-sports-complex": {
+   "name": "Europa Sports Complex, Gibraltar",
+   "city": "Gibraltar",
+   "country": "Gibraltar",
+   "last": 2024,
+   "matches": {
+    "t20": 17
+   },
+   "balls": {
+    "t20": 3683
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0
+    }
+   }
+  },
+  "v-f-b-colony-ground": {
+   "name": "F B Colony Ground",
+   "city": null,
+   "country": "India",
+   "last": 2020,
+   "matches": {
+    "t20": 5
+   },
+   "balls": {
+    "t20": 952
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.114,
+     "pace_wkt": 0.899,
+     "pace_econ": 1.103,
+     "spin_wkt": 0.893,
+     "spin_econ": 1.04
+    }
+   }
+  },
+  "v-farington-cricket-ground": {
+   "name": "Farington Cricket Ground, Farington",
+   "city": "Farington",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 2
+   },
+   "balls": {
+    "odi": 1146
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.864,
+     "pace_wkt": 0.982,
+     "pace_econ": 0.907,
+     "spin_wkt": 1.073,
+     "spin_econ": 0.989
+    }
+   }
+  },
+  "v-feethams-cricket-ground": {
+   "name": "Feethams Cricket Ground, Darlington",
+   "city": "Darlington",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 1
+   },
+   "balls": {
+    "odi": 451
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.101,
+     "pace_wkt": 1.083,
+     "pace_econ": 1.076,
+     "spin_wkt": 0.983,
+     "spin_econ": 1.07
+    }
+   }
+  },
+  "v-forthill": {
+   "name": "Forthill, Dundee",
+   "city": "Dundee",
+   "country": "Scotland",
+   "last": 2026,
+   "matches": {
+    "odi": 16
+   },
+   "balls": {
+    "odi": 8450
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.012,
+     "pace_wkt": 1.095,
+     "pace_econ": 0.993,
+     "spin_wkt": 0.801,
+     "spin_econ": 1.012
+    }
+   }
+  },
+  "v-ftz-sports-complex-board-of-investment": {
+   "name": "FTZ Sports Complex (Board of Investment), Katunayake",
+   "city": "Katunayake",
+   "country": "Sri Lanka",
+   "last": 2024,
+   "matches": {
+    "odi": 6,
+    "multiday": 3
+   },
+   "balls": {
+    "multiday": 3961,
+    "odi": 2524
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.011,
+     "pace_wkt": 1.071,
+     "pace_econ": 0.997,
+     "spin_wkt": 1.366,
+     "spin_econ": 1.016,
+     "new_ball_pace": 0.854,
+     "wear_spin": 0.802
+    },
+    "odi": {
+     "runs": 0.771,
+     "pace_wkt": 1.018,
+     "pace_econ": 0.872,
+     "spin_wkt": 1.468,
+     "spin_econ": 0.85
+    }
+   }
+  },
+  "v-geelong-cricket-ground": {
+   "name": "Geelong Cricket Ground",
+   "city": "Geelong",
+   "country": "Australia",
+   "last": 2018,
+   "matches": {
+    "t20": 1
+   },
+   "balls": {
+    "t20": 227
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.027,
+     "pace_wkt": 1.121,
+     "pace_econ": 1.005,
+     "spin_wkt": 0.916,
+     "spin_econ": 1.034
+    }
+   }
+  },
+  "v-gelephu-international-cricket-ground": {
+   "name": "Gelephu International Cricket Ground",
+   "city": "Gelephu",
+   "country": "Bhutan",
+   "last": 2025,
+   "matches": {
+    "t20": 18
+   },
+   "balls": {
+    "t20": 4022
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0
+    }
+   }
+  },
+  "v-gmhba-stadium": {
+   "name": "GMHBA Stadium, South Geelong, Victoria",
+   "city": "Geelong",
+   "country": "Australia",
+   "last": 2025,
+   "matches": {
+    "t20": 19
+   },
+   "balls": {
+    "t20": 4087
+   },
+   "intl": {
+    "t20": 3
+   },
+   "profiles": {
+    "t20": {
+     "runs": 0.962,
+     "pace_wkt": 1.109,
+     "pace_econ": 0.938,
+     "spin_wkt": 0.901,
+     "spin_econ": 0.968
+    }
+   }
+  },
+  "v-gnoll": {
+   "name": "The Gnoll, Neath",
+   "city": "Neath",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 8
+   },
+   "balls": {
+    "odi": 4421
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.981,
+     "pace_wkt": 1.019,
+     "pace_econ": 0.963,
+     "spin_wkt": 0.908,
+     "spin_econ": 1.046
+    }
+   }
+  },
+  "v-gokaraju-liala-gangaaraju-aca-cricket-ground": {
+   "name": "Gokaraju Liala Gangaaraju ACA Cricket Ground",
+   "city": null,
+   "country": "India",
+   "last": 2021,
+   "matches": {
+    "t20": 10
+   },
+   "balls": {
+    "t20": 2161
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.835,
+     "pace_wkt": 0.894,
+     "pace_econ": 0.868,
+     "spin_wkt": 0.922,
+     "spin_econ": 0.861
+    }
+   }
+  },
+  "v-gorse-lane": {
+   "name": "Gorse Lane, Grantham",
+   "city": "Grantham",
+   "country": "England",
+   "last": 2022,
+   "matches": {
+    "odi": 3
+   },
+   "balls": {
+    "odi": 1738
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.972,
+     "pace_wkt": 1.12,
+     "pace_econ": 1.037,
+     "spin_wkt": 1.001,
+     "spin_econ": 0.967
+    }
+   }
+  },
+  "v-grange-cricket-club-ground": {
+   "name": "Grange Cricket Club Ground, Raeburn Place, Edinburgh",
+   "city": "Edinburgh",
+   "country": "Scotland",
+   "last": 2024,
+   "matches": {
+    "odi": 11,
+    "t20": 25
+   },
+   "balls": {
+    "odi": 5657,
+    "t20": 5534
+   },
+   "intl": {
+    "t20": 13,
+    "odi": 2
+   },
+   "profiles": {
+    "odi": {
+     "runs": 1.085,
+     "pace_wkt": 0.993,
+     "pace_econ": 1.058,
+     "spin_wkt": 1.069,
+     "spin_econ": 1.09
+    },
+    "t20": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0
+    }
+   }
+  },
+  "v-green": {
+   "name": "The Green, Comber",
+   "city": "Comber",
+   "country": "Ireland",
+   "last": 2022,
+   "matches": {
+    "t20": 11,
+    "odi": 2
+   },
+   "balls": {
+    "odi": 1120,
+    "t20": 2291
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.065,
+     "pace_wkt": 0.871,
+     "pace_econ": 1.073,
+     "spin_wkt": 0.866,
+     "spin_econ": 1.018
+    },
+    "t20": {
+     "runs": 0.961,
+     "pace_wkt": 1.064,
+     "pace_econ": 0.882,
+     "spin_wkt": 1.069,
+     "spin_econ": 1.015
+    }
+   }
+  },
+  "v-gsss": {
+   "name": "GSSS, Sector 26",
+   "city": null,
+   "country": "India",
+   "last": 2019,
+   "matches": {
+    "t20": 12
+   },
+   "balls": {
+    "t20": 2728
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.067,
+     "pace_wkt": 1.035,
+     "pace_econ": 1.024,
+     "spin_wkt": 0.848,
+     "spin_econ": 1.058
+    }
+   }
+  },
+  "v-gurugram-cricket-ground-srncc": {
+   "name": "Gurugram Cricket Ground (SRNCC)",
+   "city": null,
+   "country": "India",
+   "last": 2021,
+   "matches": {
+    "t20": 8
+   },
+   "balls": {
+    "t20": 1893
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.017,
+     "pace_wkt": 0.919,
+     "pace_econ": 1.003,
+     "spin_wkt": 0.857,
+     "spin_econ": 1.027
+    }
+   }
+  },
+  "v-hazelaarweg": {
+   "name": "Hazelaarweg, Rotterdam",
+   "city": "Rotterdam",
+   "country": "Netherlands",
+   "last": 2024,
+   "matches": {
+    "t20": 8,
+    "odi": 8
+   },
+   "balls": {
+    "odi": 4252,
+    "t20": 1850
+   },
+   "intl": {
+    "t20": 4,
+    "odi": 3
+   },
+   "profiles": {
+    "odi": {
+     "runs": 0.916,
+     "pace_wkt": 1.228,
+     "pace_econ": 0.913,
+     "spin_wkt": 0.871,
+     "spin_econ": 0.95
+    },
+    "t20": {
+     "runs": 1.018,
+     "pace_wkt": 1.037,
+     "pace_econ": 1.003,
+     "spin_wkt": 1.043,
+     "spin_econ": 1.037
+    }
+   }
+  },
+  "v-hills": {
+   "name": "The Hills, Milverton",
+   "city": "Milverton",
+   "country": "Ireland",
+   "last": 2023,
+   "matches": {
+    "odi": 1
+   },
+   "balls": {
+    "odi": 468
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.322,
+     "pace_wkt": 0.921,
+     "pace_econ": 1.21,
+     "spin_wkt": 0.993,
+     "spin_econ": 1.06
+    }
+   }
+  },
+  "v-himachal-pradesh-cricket-association-stadium": {
+   "name": "Himachal Pradesh Cricket Association Stadium, Dharamsala",
+   "city": "Dharamsala",
+   "country": "India",
+   "last": 2026,
+   "matches": {
+    "odi": 8,
+    "t20": 24,
+    "multiday": 2
+   },
+   "balls": {
+    "multiday": 3086,
+    "odi": 4276,
+    "t20": 5042
+   },
+   "intl": {
+    "t20": 3,
+    "odi": 4,
+    "test": 1
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.083,
+     "pace_wkt": 0.939,
+     "pace_econ": 1.069,
+     "spin_wkt": 1.353,
+     "spin_econ": 1.0,
+     "new_ball_pace": 0.966,
+     "wear_spin": 1.007
+    },
+    "odi": {
+     "runs": 1.012,
+     "pace_wkt": 1.082,
+     "pace_econ": 1.01,
+     "spin_wkt": 1.016,
+     "spin_econ": 1.03
+    },
+    "t20": {
+     "runs": 1.162,
+     "pace_wkt": 0.98,
+     "pace_econ": 1.109,
+     "spin_wkt": 0.941,
+     "spin_econ": 1.138
+    }
+   }
+  },
+  "v-ic-gurunanak-college-ground": {
+   "name": "IC-Gurunanak College Ground",
+   "city": null,
+   "country": "India",
+   "last": 2020,
+   "matches": {
+    "t20": 3
+   },
+   "balls": {
+    "t20": 686
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.006,
+     "pace_wkt": 0.92,
+     "pace_econ": 0.997,
+     "spin_wkt": 0.921,
+     "spin_econ": 1.03
+    }
+   }
+  },
+  "v-icc-academy-oval-1": {
+   "name": "ICC Academy Oval 1, Dubai",
+   "city": "Dubai",
+   "country": "UAE",
+   "last": 2013,
+   "matches": {
+    "t20": 1
+   },
+   "balls": {
+    "t20": 218
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.861,
+     "pace_wkt": 0.891,
+     "pace_econ": 0.935,
+     "spin_wkt": 0.941,
+     "spin_econ": 0.955
+    }
+   }
+  },
+  "v-icc-academy-oval-2": {
+   "name": "ICC Academy Oval 2, Dubai",
+   "city": "Dubai",
+   "country": "UAE",
+   "last": 2013,
+   "matches": {
+    "t20": 2
+   },
+   "balls": {
+    "t20": 435
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.935,
+     "pace_wkt": 0.986,
+     "pace_econ": 0.93,
+     "spin_wkt": 0.932,
+     "spin_econ": 0.954
+    }
+   }
+  },
+  "v-instonians-cricket-club": {
+   "name": "Instonians Cricket Club, Shaw's Bridge Lower Ground, Belfast",
+   "city": "Belfast",
+   "country": "Ireland",
+   "last": 2017,
+   "matches": {
+    "t20": 1
+   },
+   "balls": {
+    "t20": 240
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.889,
+     "pace_wkt": 1.147,
+     "pace_econ": 0.901,
+     "spin_wkt": 1.013,
+     "spin_econ": 0.936
+    }
+   }
+  },
+  "v-jadavpur-university-campus": {
+   "name": "Jadavpur University Campus",
+   "city": null,
+   "country": "India",
+   "last": 2020,
+   "matches": {
+    "t20": 4
+   },
+   "balls": {
+    "t20": 905
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.088,
+     "pace_wkt": 0.889,
+     "pace_econ": 1.069,
+     "spin_wkt": 0.807,
+     "spin_econ": 1.041
+    }
+   }
+  },
+  "v-jadavpur-university-campus-2nd-ground": {
+   "name": "Jadavpur University Campus 2nd Ground, Kolkata",
+   "city": "Kolkata",
+   "country": "India",
+   "last": 2022,
+   "matches": {
+    "t20": 2
+   },
+   "balls": {
+    "t20": 472
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.936,
+     "pace_wkt": 0.903,
+     "pace_econ": 1.014,
+     "spin_wkt": 0.837,
+     "spin_econ": 0.943
+    }
+   }
+  },
+  "v-john-davies-oval": {
+   "name": "John Davies Oval, Queenstown",
+   "city": "Queenstown",
+   "country": "New Zealand",
+   "last": 2022,
+   "matches": {
+    "t20": 5
+   },
+   "balls": {
+    "t20": 1148
+   },
+   "intl": {
+    "t20": 1
+   },
+   "profiles": {
+    "t20": {
+     "runs": 1.049,
+     "pace_wkt": 1.004,
+     "pace_econ": 1.005,
+     "spin_wkt": 1.024,
+     "spin_econ": 1.103
+    }
+   }
+  },
+  "v-john-fretwell-sporting-complex": {
+   "name": "The John Fretwell Sporting Complex, Sookholme",
+   "city": "Sookholme",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "multiday": 1,
+    "odi": 9
+   },
+   "balls": {
+    "multiday": 560,
+    "odi": 4828
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.878,
+     "pace_wkt": 1.049,
+     "pace_econ": 0.923,
+     "spin_wkt": 0.94,
+     "spin_econ": 0.986,
+     "new_ball_pace": 0.969,
+     "wear_spin": 1.017
+    },
+    "odi": {
+     "runs": 0.985,
+     "pace_wkt": 1.103,
+     "pace_econ": 0.952,
+     "spin_wkt": 1.09,
+     "spin_econ": 1.059
+    }
+   }
+  },
+  "v-ju-second-campus": {
+   "name": "JU Second Campus, Salt Lake",
+   "city": null,
+   "country": "India",
+   "last": 2017,
+   "matches": {
+    "t20": 9
+   },
+   "balls": {
+    "t20": 2104
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.052,
+     "pace_wkt": 0.975,
+     "pace_econ": 1.037,
+     "spin_wkt": 0.784,
+     "spin_econ": 1.016
+    }
+   }
+  },
+  "v-kibworth-cricket-club-ground": {
+   "name": "Kibworth Cricket Club Ground",
+   "city": "Kibworth",
+   "country": "England",
+   "last": 2025,
+   "matches": {
+    "odi": 1
+   },
+   "balls": {
+    "odi": 528
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.108,
+     "pace_wkt": 0.976,
+     "pace_econ": 1.055,
+     "spin_wkt": 1.11,
+     "spin_econ": 1.112
+    }
+   }
+  },
+  "v-kibworth-cricket-club-new-ground": {
+   "name": "Kibworth Cricket Club New Ground",
+   "city": "Kibworth",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 3
+   },
+   "balls": {
+    "odi": 1771
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.945,
+     "pace_wkt": 0.951,
+     "pace_econ": 0.959,
+     "spin_wkt": 0.971,
+     "spin_econ": 0.978
+    }
+   }
+  },
+  "v-knight-riders-cricket-ground": {
+   "name": "Knight Riders Cricket Ground, Pomona",
+   "city": "Pomona",
+   "country": "USA",
+   "last": 2026,
+   "matches": {
+    "t20": 7
+   },
+   "balls": {
+    "t20": 1608
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.829,
+     "pace_wkt": 1.103,
+     "pace_econ": 0.85,
+     "spin_wkt": 0.937,
+     "spin_econ": 0.914
+    }
+   }
+  },
+  "v-ksca-cricket-ground": {
+   "name": "KSCA Cricket Ground, Alur, Bengaluru",
+   "city": "Bengaluru",
+   "country": "India",
+   "last": 2024,
+   "matches": {
+    "t20": 2
+   },
+   "balls": {
+    "t20": 472
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.247,
+     "pace_wkt": 0.899,
+     "pace_econ": 1.136,
+     "spin_wkt": 0.841,
+     "spin_econ": 1.126
+    }
+   }
+  },
+  "v-la-manga-club-top-ground": {
+   "name": "La Manga Club Top Ground, Murcia",
+   "city": "Murcia",
+   "country": "Ireland",
+   "last": 2025,
+   "matches": {
+    "odi": 2,
+    "t20": 7
+   },
+   "balls": {
+    "odi": 972,
+    "t20": 1416
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.174,
+     "pace_wkt": 0.886,
+     "pace_econ": 1.162,
+     "spin_wkt": 0.93,
+     "spin_econ": 1.037
+    },
+    "t20": {
+     "runs": 0.902,
+     "pace_wkt": 0.99,
+     "pace_econ": 0.911,
+     "spin_wkt": 1.099,
+     "spin_econ": 0.99
+    }
+   }
+  },
+  "v-lalbhai-contractor-stadium": {
+   "name": "Lalbhai Contractor Stadium",
+   "city": null,
+   "country": "India",
+   "last": 2019,
+   "matches": {
+    "t20": 33
+   },
+   "balls": {
+    "t20": 7325
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.984,
+     "pace_wkt": 0.854,
+     "pace_econ": 0.995,
+     "spin_wkt": 0.899,
+     "spin_econ": 0.949
+    }
+   }
+  },
+  "v-lavington-sports-oval": {
+   "name": "Lavington Sports Oval, Albury",
+   "city": "Albury",
+   "country": "Australia",
+   "last": 2023,
+   "matches": {
+    "multiday": 1,
+    "t20": 2
+   },
+   "balls": {
+    "multiday": 1566,
+    "t20": 452
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.865,
+     "pace_wkt": 1.051,
+     "pace_econ": 0.934,
+     "spin_wkt": 0.942,
+     "spin_econ": 0.906,
+     "new_ball_pace": 1.059,
+     "wear_spin": 1.04
+    },
+    "t20": {
+     "runs": 1.177,
+     "pace_wkt": 1.261,
+     "pace_econ": 1.063,
+     "spin_wkt": 0.837,
+     "spin_econ": 1.118
+    }
+   }
+  },
+  "v-lawn": {
+   "name": "The Lawn, Waringstown",
+   "city": "Waringstown",
+   "country": "Ireland",
+   "last": 2017,
+   "matches": {
+    "odi": 2
+   },
+   "balls": {
+    "odi": 905
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.093,
+     "pace_wkt": 1.002,
+     "pace_econ": 1.057,
+     "spin_wkt": 1.058,
+     "spin_econ": 1.052
+    }
+   }
+  },
+  "v-lisburn-cricket-club": {
+   "name": "Lisburn Cricket Club, Wallace Park, Lisburn",
+   "city": "Lisburn",
+   "country": "Ireland",
+   "last": 2026,
+   "matches": {
+    "odi": 1,
+    "t20": 2
+   },
+   "balls": {
+    "odi": 525,
+    "t20": 405
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.237,
+     "pace_wkt": 0.926,
+     "pace_econ": 1.173,
+     "spin_wkt": 0.843,
+     "spin_econ": 1.065
+    },
+    "t20": {
+     "runs": 1.202,
+     "pace_wkt": 0.942,
+     "pace_econ": 1.067,
+     "spin_wkt": 1.075,
+     "spin_econ": 0.993
+    }
+   }
+  },
+  "v-maharashtra-cricket-association-stadium": {
+   "name": "Maharashtra Cricket Association Stadium, Pune",
+   "city": "Pune",
+   "country": "India",
+   "last": 2024,
+   "matches": {
+    "odi": 11,
+    "multiday": 3,
+    "t20": 56
+   },
+   "balls": {
+    "multiday": 5040,
+    "odi": 6207,
+    "t20": 12976
+   },
+   "intl": {
+    "odi": 8,
+    "test": 2,
+    "t20": 3
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.024,
+     "pace_wkt": 0.957,
+     "pace_econ": 1.007,
+     "spin_wkt": 1.399,
+     "spin_econ": 0.981,
+     "new_ball_pace": 1.105,
+     "wear_spin": 0.995
+    },
+    "odi": {
+     "runs": 1.084,
+     "pace_wkt": 0.975,
+     "pace_econ": 1.05,
+     "spin_wkt": 0.878,
+     "spin_econ": 1.123
+    },
+    "t20": {
+     "runs": 1.039,
+     "pace_wkt": 0.921,
+     "pace_econ": 1.0,
+     "spin_wkt": 0.847,
+     "spin_econ": 1.035
+    }
+   }
+  },
+  "v-mahinda-rajapaksa-international-cricket-stadium": {
+   "name": "Mahinda Rajapaksa International Cricket Stadium, Sooriyawewa, Hambantota",
+   "city": "Hambantota",
+   "country": "Sri Lanka",
+   "last": 2025,
+   "matches": {
+    "odi": 17,
+    "t20": 39,
+    "multiday": 8
+   },
+   "balls": {
+    "multiday": 10306,
+    "odi": 7317,
+    "t20": 8422
+   },
+   "intl": {
+    "odi": 1
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.951,
+     "pace_wkt": 0.933,
+     "pace_econ": 1.002,
+     "spin_wkt": 1.069,
+     "spin_econ": 0.939,
+     "new_ball_pace": 0.953,
+     "wear_spin": 1.083
+    },
+    "odi": {
+     "runs": 1.116,
+     "pace_wkt": 0.925,
+     "pace_econ": 1.102,
+     "spin_wkt": 0.994,
+     "spin_econ": 1.066
+    },
+    "t20": {
+     "runs": 0.995,
+     "pace_wkt": 0.962,
+     "pace_econ": 0.951,
+     "spin_wkt": 0.993,
+     "spin_econ": 0.993
+    }
+   }
+  },
+  "v-mannofield-park": {
+   "name": "Mannofield Park, Aberdeen",
+   "city": "Aberdeen",
+   "country": "Scotland",
+   "last": 2022,
+   "matches": {
+    "odi": 12
+   },
+   "balls": {
+    "odi": 6553
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.912,
+     "pace_wkt": 0.866,
+     "pace_econ": 0.947,
+     "spin_wkt": 1.129,
+     "spin_econ": 0.926
+    }
+   }
+  },
+  "v-manuka-oval": {
+   "name": "Manuka Oval, Canberra",
+   "city": "Canberra",
+   "country": "Australia",
+   "last": 2025,
+   "matches": {
+    "odi": 8,
+    "t20": 35,
+    "multiday": 1
+   },
+   "balls": {
+    "multiday": 1791,
+    "odi": 4252,
+    "t20": 7538
+   },
+   "intl": {
+    "test": 1,
+    "t20": 6,
+    "odi": 2
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.14,
+     "pace_wkt": 1.122,
+     "pace_econ": 1.088,
+     "spin_wkt": 0.754,
+     "spin_econ": 1.053,
+     "new_ball_pace": 0.939,
+     "wear_spin": 1.03
+    },
+    "odi": {
+     "runs": 1.073,
+     "pace_wkt": 1.045,
+     "pace_econ": 1.053,
+     "spin_wkt": 0.799,
+     "spin_econ": 1.064
+    },
+    "t20": {
+     "runs": 1.076,
+     "pace_wkt": 0.984,
+     "pace_econ": 1.031,
+     "spin_wkt": 1.018,
+     "spin_econ": 1.074
+    }
+   }
+  },
+  "v-maple-leaf-north-west-ground": {
+   "name": "Maple Leaf North-West Ground, King City",
+   "city": "King City",
+   "country": "Canada",
+   "last": 2026,
+   "matches": {
+    "odi": 22,
+    "t20": 17
+   },
+   "balls": {
+    "odi": 10631,
+    "t20": 3253
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0
+    },
+    "t20": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0
+    }
+   }
+  },
+  "v-mardyke": {
+   "name": "Mardyke, Cork",
+   "city": "Cork",
+   "country": "Ireland",
+   "last": 2025,
+   "matches": {
+    "t20": 16,
+    "odi": 11
+   },
+   "balls": {
+    "odi": 5379,
+    "t20": 3229
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.981,
+     "pace_wkt": 1.042,
+     "pace_econ": 0.959,
+     "spin_wkt": 1.026,
+     "spin_econ": 1.039
+    },
+    "t20": {
+     "runs": 1.061,
+     "pace_wkt": 1.116,
+     "pace_econ": 0.989,
+     "spin_wkt": 1.215,
+     "spin_econ": 0.998
+    }
+   }
+  },
+  "v-mission-road-ground": {
+   "name": "Mission Road Ground, Mong Kok, Hong Kong",
+   "city": "Mong Kok",
+   "country": "Hong Kong",
+   "last": 2025,
+   "matches": {
+    "odi": 13,
+    "multiday": 1,
+    "t20": 35
+   },
+   "balls": {
+    "multiday": 2230,
+    "odi": 6376,
+    "t20": 7283
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0,
+     "new_ball_pace": 1.0,
+     "wear_spin": 1.0
+    },
+    "odi": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0
+    },
+    "t20": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0
+    }
+   }
+  },
+  "v-mitchells-and-butlers-ground": {
+   "name": "Mitchells and Butlers' Ground, Birmingham",
+   "city": "Birmingham",
+   "country": "England",
+   "last": 2022,
+   "matches": {
+    "odi": 4
+   },
+   "balls": {
+    "odi": 2173
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.077,
+     "pace_wkt": 1.007,
+     "pace_econ": 1.032,
+     "spin_wkt": 0.907,
+     "spin_econ": 1.114
+    }
+   }
+  },
+  "v-moara-vlasiei-cricket-ground": {
+   "name": "Moara Vlasiei Cricket Ground, Ilfov County",
+   "city": "Ilfov County",
+   "country": "Romania",
+   "last": 2026,
+   "matches": {
+    "t20": 64
+   },
+   "balls": {
+    "t20": 13870
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0
+    }
+   }
+  },
+  "v-moors-sports-club-ground": {
+   "name": "Moors Sports Club Ground, Colombo",
+   "city": "Colombo",
+   "country": "Sri Lanka",
+   "last": 2026,
+   "matches": {
+    "odi": 7
+   },
+   "balls": {
+    "odi": 3343
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.917,
+     "pace_wkt": 1.008,
+     "pace_econ": 0.927,
+     "spin_wkt": 1.082,
+     "spin_econ": 0.954
+    }
+   }
+  },
+  "v-motibaug-cricket-ground": {
+   "name": "Motibaug Cricket Ground",
+   "city": null,
+   "country": "India",
+   "last": 2020,
+   "matches": {
+    "t20": 13
+   },
+   "balls": {
+    "t20": 2898
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.821,
+     "pace_wkt": 1.058,
+     "pace_econ": 0.849,
+     "spin_wkt": 1.054,
+     "spin_econ": 0.847
+    }
+   }
+  },
+  "v-navy-ground": {
+   "name": "Navy Ground, Welisara",
+   "city": "Welisara",
+   "country": "Sri Lanka",
+   "last": 2024,
+   "matches": {
+    "multiday": 1
+   },
+   "balls": {
+    "multiday": 1585
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.075,
+     "pace_wkt": 0.938,
+     "pace_econ": 1.083,
+     "spin_wkt": 1.174,
+     "spin_econ": 1.032,
+     "new_ball_pace": 1.017,
+     "wear_spin": 0.818
+    }
+   }
+  },
+  "v-nehru-stadium": {
+   "name": "Nehru Stadium",
+   "city": null,
+   "country": "India",
+   "last": 2021,
+   "matches": {
+    "t20": 4
+   },
+   "balls": {
+    "t20": 925
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.919,
+     "pace_wkt": 0.957,
+     "pace_econ": 0.976,
+     "spin_wkt": 0.91,
+     "spin_econ": 0.939
+    }
+   }
+  },
+  "v-new-close-county-cricket-ground": {
+   "name": "New Close County Cricket Ground, Newport, Isle-of-Wight",
+   "city": "Newport",
+   "country": "England",
+   "last": 2023,
+   "matches": {
+    "multiday": 1,
+    "odi": 2
+   },
+   "balls": {
+    "multiday": 1995,
+    "odi": 1075
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.961,
+     "pace_wkt": 1.03,
+     "pace_econ": 0.897,
+     "spin_wkt": 0.867,
+     "spin_econ": 1.115,
+     "new_ball_pace": 0.918,
+     "wear_spin": 1.023
+    },
+    "odi": {
+     "runs": 1.051,
+     "pace_wkt": 1.086,
+     "pace_econ": 0.991,
+     "spin_wkt": 1.079,
+     "spin_econ": 1.122
+    }
+   }
+  },
+  "v-new-strabane-park": {
+   "name": "New Strabane Park",
+   "city": "Strabane",
+   "country": "Ireland",
+   "last": 2017,
+   "matches": {
+    "odi": 2,
+    "t20": 1
+   },
+   "balls": {
+    "odi": 636,
+    "t20": 231
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.086,
+     "pace_wkt": 0.948,
+     "pace_econ": 1.072,
+     "spin_wkt": 0.898,
+     "spin_econ": 1.061
+    },
+    "t20": {
+     "runs": 0.858,
+     "pace_wkt": 1.051,
+     "pace_econ": 0.885,
+     "spin_wkt": 1.051,
+     "spin_econ": 0.932
+    }
+   }
+  },
+  "v-nondescripts-cricket-club-ground": {
+   "name": "Nondescripts Cricket Club Ground, Colombo",
+   "city": "Colombo",
+   "country": "Sri Lanka",
+   "last": 2026,
+   "matches": {
+    "t20": 14,
+    "odi": 15,
+    "multiday": 10
+   },
+   "balls": {
+    "multiday": 14194,
+    "odi": 7591,
+    "t20": 2897
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.068,
+     "pace_wkt": 0.957,
+     "pace_econ": 1.151,
+     "spin_wkt": 1.077,
+     "spin_econ": 1.021,
+     "new_ball_pace": 1.01,
+     "wear_spin": 1.051
+    },
+    "odi": {
+     "runs": 0.966,
+     "pace_wkt": 1.084,
+     "pace_econ": 1.02,
+     "spin_wkt": 1.06,
+     "spin_econ": 0.932
+    },
+    "t20": {
+     "runs": 0.977,
+     "pace_wkt": 1.201,
+     "pace_econ": 0.993,
+     "spin_wkt": 1.2,
+     "spin_econ": 0.936
+    }
+   }
+  },
+  "v-north-dalton-park": {
+   "name": "North Dalton Park, Wollongong",
+   "city": "Wollongong",
+   "country": "Australia",
+   "last": 2022,
+   "matches": {
+    "multiday": 2
+   },
+   "balls": {
+    "multiday": 3738
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.993,
+     "pace_wkt": 0.812,
+     "pace_econ": 0.988,
+     "spin_wkt": 1.006,
+     "spin_econ": 0.984,
+     "new_ball_pace": 1.009,
+     "wear_spin": 1.058
+    }
+   }
+  },
+  "v-oak-hill-cricket-club": {
+   "name": "Oak Hill Cricket Club, Wicklow",
+   "city": "Wicklow",
+   "country": "Ireland",
+   "last": 2025,
+   "matches": {
+    "odi": 5,
+    "t20": 2
+   },
+   "balls": {
+    "odi": 2526,
+    "t20": 367
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.067,
+     "pace_wkt": 1.011,
+     "pace_econ": 1.075,
+     "spin_wkt": 0.82,
+     "spin_econ": 1.021
+    },
+    "t20": {
+     "runs": 1.017,
+     "pace_wkt": 1.003,
+     "pace_econ": 0.955,
+     "spin_wkt": 1.139,
+     "spin_econ": 0.99
+    }
+   }
+  },
+  "v-oakham-school-ground": {
+   "name": "Oakham School Ground",
+   "city": "Oakham",
+   "country": "England",
+   "last": 2023,
+   "matches": {
+    "odi": 1,
+    "multiday": 1
+   },
+   "balls": {
+    "multiday": 1094,
+    "odi": 449
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.977,
+     "pace_wkt": 1.38,
+     "pace_econ": 0.982,
+     "spin_wkt": 0.933,
+     "spin_econ": 0.993,
+     "new_ball_pace": 0.734,
+     "wear_spin": 1.033
+    },
+    "odi": {
+     "runs": 0.956,
+     "pace_wkt": 0.93,
+     "pace_econ": 1.031,
+     "spin_wkt": 1.03,
+     "spin_econ": 0.993
+    }
+   }
+  },
+  "v-oakland-coliseum": {
+   "name": "Oakland Coliseum,Oakland",
+   "city": "Oakland",
+   "country": "USA",
+   "last": 2026,
+   "matches": {
+    "t20": 21
+   },
+   "balls": {
+    "t20": 4773
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.082,
+     "pace_wkt": 1.01,
+     "pace_econ": 1.055,
+     "spin_wkt": 1.179,
+     "spin_econ": 1.101
+    }
+   }
+  },
+  "v-observatory-lane": {
+   "name": "Observatory Lane, Rathmines, Dublin",
+   "city": "Dublin",
+   "country": "Ireland",
+   "last": 2018,
+   "matches": {
+    "odi": 3
+   },
+   "balls": {
+    "odi": 1568
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.989,
+     "pace_wkt": 0.954,
+     "pace_econ": 1.019,
+     "spin_wkt": 0.936,
+     "spin_econ": 0.994
+    }
+   }
+  },
+  "v-panadura-esplanade": {
+   "name": "Panadura Esplanade",
+   "city": "Panadura",
+   "country": "Sri Lanka",
+   "last": 2026,
+   "matches": {
+    "odi": 11,
+    "multiday": 4
+   },
+   "balls": {
+    "multiday": 4100,
+    "odi": 4115
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.067,
+     "pace_wkt": 0.937,
+     "pace_econ": 1.018,
+     "spin_wkt": 1.678,
+     "spin_econ": 1.039,
+     "new_ball_pace": 1.054,
+     "wear_spin": 1.042
+    },
+    "odi": {
+     "runs": 1.064,
+     "pace_wkt": 0.983,
+     "pace_econ": 1.092,
+     "spin_wkt": 1.388,
+     "spin_econ": 1.026
+    }
+   }
+  },
+  "v-park-25-no-2": {
+   "name": "Park 25 No 2, Adelaide",
+   "city": "Adelaide",
+   "country": "Australia",
+   "last": 2020,
+   "matches": {
+    "multiday": 4
+   },
+   "balls": {
+    "multiday": 8545
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.997,
+     "pace_wkt": 0.838,
+     "pace_econ": 0.993,
+     "spin_wkt": 0.764,
+     "spin_econ": 0.966,
+     "new_ball_pace": 1.151,
+     "wear_spin": 1.141
+    }
+   }
+  },
+  "v-pembroke-cricket-club": {
+   "name": "Pembroke Cricket Club, Sandymount, Dublin",
+   "city": "Dublin",
+   "country": "Ireland",
+   "last": 2026,
+   "matches": {
+    "t20": 46,
+    "odi": 16
+   },
+   "balls": {
+    "odi": 7861,
+    "t20": 9691
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.111,
+     "pace_wkt": 0.95,
+     "pace_econ": 1.098,
+     "spin_wkt": 0.853,
+     "spin_econ": 1.096
+    },
+    "t20": {
+     "runs": 1.068,
+     "pace_wkt": 1.038,
+     "pace_econ": 1.013,
+     "spin_wkt": 1.154,
+     "spin_econ": 1.028
+    }
+   }
+  },
+  "v-perth-stadium": {
+   "name": "Perth Stadium",
+   "city": "Perth",
+   "country": "Australia",
+   "last": 2025,
+   "matches": {
+    "odi": 4,
+    "multiday": 6,
+    "t20": 55
+   },
+   "balls": {
+    "multiday": 11058,
+    "odi": 1616,
+    "t20": 12402
+   },
+   "intl": {
+    "odi": 3,
+    "test": 6,
+    "t20": 7
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.036,
+     "pace_wkt": 1.114,
+     "pace_econ": 1.015,
+     "spin_wkt": 0.968,
+     "spin_econ": 1.024,
+     "new_ball_pace": 0.86,
+     "wear_spin": 1.126
+    },
+    "odi": {
+     "runs": 0.908,
+     "pace_wkt": 1.17,
+     "pace_econ": 0.886,
+     "spin_wkt": 1.09,
+     "spin_econ": 1.017
+    },
+    "t20": {
+     "runs": 1.045,
+     "pace_wkt": 1.07,
+     "pace_econ": 0.98,
+     "spin_wkt": 0.952,
+     "spin_econ": 1.098
+    }
+   }
+  },
+  "v-police-park-ground": {
+   "name": "Police Park Ground, Colombo",
+   "city": "Colombo",
+   "country": "Sri Lanka",
+   "last": 2026,
+   "matches": {
+    "multiday": 6,
+    "odi": 9,
+    "t20": 4
+   },
+   "balls": {
+    "multiday": 6935,
+    "odi": 4351,
+    "t20": 819
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.953,
+     "pace_wkt": 0.955,
+     "pace_econ": 0.946,
+     "spin_wkt": 1.461,
+     "spin_econ": 0.973,
+     "new_ball_pace": 0.884,
+     "wear_spin": 0.95
+    },
+    "odi": {
+     "runs": 0.904,
+     "pace_wkt": 1.001,
+     "pace_econ": 0.971,
+     "spin_wkt": 1.147,
+     "spin_econ": 0.901
+    },
+    "t20": {
+     "runs": 0.813,
+     "pace_wkt": 1.199,
+     "pace_econ": 0.911,
+     "spin_wkt": 1.244,
+     "spin_econ": 0.875
+    }
+   }
+  },
+  "v-queens-park": {
+   "name": "Queen's Park",
+   "city": null,
+   "country": "New Zealand",
+   "last": 2019,
+   "matches": {
+    "multiday": 1
+   },
+   "balls": {
+    "multiday": 1568
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.961,
+     "pace_wkt": 1.25,
+     "pace_econ": 0.987,
+     "spin_wkt": 0.977,
+     "spin_econ": 0.968,
+     "new_ball_pace": 0.842,
+     "wear_spin": 1.007
+    }
+   }
+  },
+  "v-reliance-cricket-stadium": {
+   "name": "Reliance Cricket Stadium",
+   "city": null,
+   "country": "India",
+   "last": 2021,
+   "matches": {
+    "t20": 18
+   },
+   "balls": {
+    "t20": 4181
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.956,
+     "pace_wkt": 0.954,
+     "pace_econ": 0.936,
+     "spin_wkt": 0.845,
+     "spin_econ": 0.963
+    }
+   }
+  },
+  "v-repton-school-ground": {
+   "name": "Repton School Ground",
+   "city": "Repton",
+   "country": "England",
+   "last": 2026,
+   "matches": {
+    "odi": 1
+   },
+   "balls": {
+    "odi": 584
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.062,
+     "pace_wkt": 0.996,
+     "pace_econ": 1.019,
+     "spin_wkt": 1.009,
+     "spin_econ": 1.098
+    }
+   }
+  },
+  "v-riverway-stadium": {
+   "name": "Riverway Stadium, Townsville",
+   "city": "Townsville",
+   "country": "Australia",
+   "last": 2022,
+   "matches": {
+    "odi": 2
+   },
+   "balls": {
+    "odi": 754
+   },
+   "intl": {
+    "odi": 1
+   },
+   "profiles": {
+    "odi": {
+     "runs": 0.909,
+     "pace_wkt": 1.222,
+     "pace_econ": 0.903,
+     "spin_wkt": 1.132,
+     "spin_econ": 0.98
+    }
+   }
+  },
+  "v-saffrons": {
+   "name": "The Saffrons, Eastbourne",
+   "city": "Eastbourne",
+   "country": "England",
+   "last": 2019,
+   "matches": {
+    "odi": 3
+   },
+   "balls": {
+    "odi": 1739
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.001,
+     "pace_wkt": 0.914,
+     "pace_econ": 1.034,
+     "spin_wkt": 0.925,
+     "spin_econ": 0.999
+    }
+   }
+  },
+  "v-sao-fernando-polo-and-cricket-club": {
+   "name": "Sao Fernando Polo and Cricket Club, Seropedica",
+   "city": "Seropedica",
+   "country": "Mexico",
+   "last": 2025,
+   "matches": {
+    "t20": 3
+   },
+   "balls": {
+    "t20": 448
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0
+    }
+   }
+  },
+  "v-saurashtra-cricket-association-stadium": {
+   "name": "Saurashtra Cricket Association Stadium, Rajkot",
+   "city": "Rajkot",
+   "country": "India",
+   "last": 2025,
+   "matches": {
+    "multiday": 3,
+    "t20": 38,
+    "odi": 5
+   },
+   "balls": {
+    "multiday": 6227,
+    "odi": 2978,
+    "t20": 8634
+   },
+   "intl": {
+    "test": 2,
+    "t20": 4,
+    "odi": 3
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 1.145,
+     "pace_wkt": 0.778,
+     "pace_econ": 1.02,
+     "spin_wkt": 1.133,
+     "spin_econ": 1.125,
+     "new_ball_pace": 1.154,
+     "wear_spin": 1.052
+    },
+    "odi": {
+     "runs": 1.069,
+     "pace_wkt": 0.817,
+     "pace_econ": 1.083,
+     "spin_wkt": 0.915,
+     "spin_econ": 1.044
+    },
+    "t20": {
+     "runs": 1.085,
+     "pace_wkt": 0.92,
+     "pace_econ": 1.05,
+     "spin_wkt": 0.871,
+     "spin_econ": 1.072
+    }
+   }
+  },
+  "v-sedbergh-school": {
+   "name": "Sedbergh School",
+   "city": "Sedbergh",
+   "country": "England",
+   "last": 2023,
+   "matches": {
+    "multiday": 1,
+    "odi": 1
+   },
+   "balls": {
+    "multiday": 2250,
+    "odi": 252
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.854,
+     "pace_wkt": 0.922,
+     "pace_econ": 0.884,
+     "spin_wkt": 0.91,
+     "spin_econ": 0.961,
+     "new_ball_pace": 1.056,
+     "wear_spin": 0.939
+    },
+    "odi": {
+     "runs": 1.169,
+     "pace_wkt": 1.006,
+     "pace_econ": 1.092,
+     "spin_wkt": 1.034,
+     "spin_econ": 1.099
+    }
+   }
+  },
+  "v-sedgars-park": {
+   "name": "Sedgars Park, Potchefstroom",
+   "city": "Potchefstroom",
+   "country": "South Africa",
+   "last": 2023,
+   "matches": {
+    "odi": 1
+   },
+   "balls": {
+    "odi": 507
+   },
+   "intl": {
+    "odi": 1
+   },
+   "profiles": {
+    "odi": {
+     "runs": 1.139,
+     "pace_wkt": 0.981,
+     "pace_econ": 1.103,
+     "spin_wkt": 1.064,
+     "spin_econ": 1.02
+    }
+   }
+  },
+  "v-shaheed-veer-narayan-singh-international-stadium": {
+   "name": "Shaheed Veer Narayan Singh International Stadium, Raipur",
+   "city": "Raipur",
+   "country": "India",
+   "last": 2026,
+   "matches": {
+    "t20": 24,
+    "odi": 2
+   },
+   "balls": {
+    "odi": 924,
+    "t20": 5554
+   },
+   "intl": {
+    "odi": 2,
+    "t20": 2
+   },
+   "profiles": {
+    "odi": {
+     "runs": 1.091,
+     "pace_wkt": 0.993,
+     "pace_econ": 1.036,
+     "spin_wkt": 0.913,
+     "spin_econ": 1.127
+    },
+    "t20": {
+     "runs": 0.998,
+     "pace_wkt": 0.937,
+     "pace_econ": 0.958,
+     "spin_wkt": 0.779,
+     "spin_econ": 1.022
+    }
+   }
+  },
+  "v-sharad-pawar-cricket-academy-bkc": {
+   "name": "Sharad Pawar Cricket Academy BKC",
+   "city": null,
+   "country": "India",
+   "last": 2020,
+   "matches": {
+    "t20": 10
+   },
+   "balls": {
+    "t20": 2263
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.011,
+     "pace_wkt": 0.828,
+     "pace_econ": 1.016,
+     "spin_wkt": 0.903,
+     "spin_econ": 0.98
+    }
+   }
+  },
+  "v-sikh-union-club-ground": {
+   "name": "Sikh Union Club Ground, Nairobi",
+   "city": "Nairobi",
+   "country": "Kenya",
+   "last": 2024,
+   "matches": {
+    "t20": 11
+   },
+   "balls": {
+    "t20": 2484
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0
+    }
+   }
+  },
+  "v-sri-lanka-army-ordnance-corps-international-cricket-stadium": {
+   "name": "Sri Lanka Army Ordnance Corps International Cricket Stadium, Kaluthara",
+   "city": "Kaluthara",
+   "country": "Sri Lanka",
+   "last": 2024,
+   "matches": {
+    "odi": 10
+   },
+   "balls": {
+    "odi": 4533
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.726,
+     "pace_wkt": 1.177,
+     "pace_econ": 0.857,
+     "spin_wkt": 1.329,
+     "spin_econ": 0.755
+    }
+   }
+  },
+  "v-sri-ramachandra-medical-college": {
+   "name": "Sri Ramachandra Medical College",
+   "city": null,
+   "country": "India",
+   "last": 2020,
+   "matches": {
+    "t20": 5
+   },
+   "balls": {
+    "t20": 955
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.975,
+     "pace_wkt": 0.763,
+     "pace_econ": 0.984,
+     "spin_wkt": 0.815,
+     "spin_econ": 0.976
+    }
+   }
+  },
+  "v-ssn-college-ground": {
+   "name": "SSN College Ground",
+   "city": null,
+   "country": "India",
+   "last": 2020,
+   "matches": {
+    "t20": 5
+   },
+   "balls": {
+    "t20": 1033
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.816,
+     "pace_wkt": 0.898,
+     "pace_econ": 0.907,
+     "spin_wkt": 1.052,
+     "spin_econ": 0.866
+    }
+   }
+  },
+  "v-st-pauls-college-ground-kalamassery": {
+   "name": "St  Pauls college ground  Kalamassery",
+   "city": null,
+   "country": "India",
+   "last": 2015,
+   "matches": {
+    "t20": 7
+   },
+   "balls": {
+    "t20": 1638
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.894,
+     "pace_wkt": 0.896,
+     "pace_econ": 0.889,
+     "spin_wkt": 1.0,
+     "spin_econ": 0.967
+    }
+   }
+  },
+  "v-stxaviers-kca-cricket-ground": {
+   "name": "St'Xavier's KCA Cricket Ground",
+   "city": null,
+   "country": "India",
+   "last": 2019,
+   "matches": {
+    "t20": 7
+   },
+   "balls": {
+    "t20": 1350
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.904,
+     "pace_wkt": 1.11,
+     "pace_econ": 0.886,
+     "spin_wkt": 0.786,
+     "spin_econ": 1.001
+    }
+   }
+  },
+  "v-surrey-village": {
+   "name": "Surrey Village, Maggona",
+   "city": "Maggona",
+   "country": "Sri Lanka",
+   "last": 2026,
+   "matches": {
+    "t20": 7,
+    "odi": 13,
+    "multiday": 15
+   },
+   "balls": {
+    "multiday": 18659,
+    "odi": 5857,
+    "t20": 1326
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.019,
+     "pace_wkt": 1.015,
+     "pace_econ": 1.042,
+     "spin_wkt": 1.451,
+     "spin_econ": 1.018,
+     "new_ball_pace": 0.793,
+     "wear_spin": 0.989
+    },
+    "odi": {
+     "runs": 0.787,
+     "pace_wkt": 1.244,
+     "pace_econ": 0.86,
+     "spin_wkt": 1.354,
+     "spin_econ": 0.815
+    },
+    "t20": {
+     "runs": 0.921,
+     "pace_wkt": 1.153,
+     "pace_econ": 0.979,
+     "spin_wkt": 1.197,
+     "spin_econ": 0.908
+    }
+   }
+  },
+  "v-svanholm-park": {
+   "name": "Svanholm Park, Brondby",
+   "city": "Brondby",
+   "country": "Denmark",
+   "last": 2026,
+   "matches": {
+    "t20": 24
+   },
+   "balls": {
+    "t20": 5261
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0
+    }
+   }
+  },
+  "v-sylhet-international-cricket-stadium": {
+   "name": "Sylhet International Cricket Stadium",
+   "city": "Sylhet",
+   "country": "Bangladesh",
+   "last": 2026,
+   "matches": {
+    "t20": 92,
+    "odi": 7,
+    "multiday": 6
+   },
+   "balls": {
+    "multiday": 11067,
+    "odi": 3182,
+    "t20": 20702
+   },
+   "intl": {
+    "odi": 7,
+    "t20": 7,
+    "test": 6
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.999,
+     "pace_wkt": 0.972,
+     "pace_econ": 1.119,
+     "spin_wkt": 1.183,
+     "spin_econ": 1.004,
+     "new_ball_pace": 0.885,
+     "wear_spin": 0.981
+    },
+    "odi": {
+     "runs": 1.082,
+     "pace_wkt": 1.059,
+     "pace_econ": 1.052,
+     "spin_wkt": 0.827,
+     "spin_econ": 1.048
+    },
+    "t20": {
+     "runs": 0.994,
+     "pace_wkt": 1.063,
+     "pace_econ": 0.955,
+     "spin_wkt": 1.027,
+     "spin_econ": 0.984
+    }
+   }
+  },
+  "v-t-i-murugappa-ground": {
+   "name": "T I Murugappa Ground",
+   "city": null,
+   "country": "India",
+   "last": 2020,
+   "matches": {
+    "t20": 5
+   },
+   "balls": {
+    "t20": 1150
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.841,
+     "pace_wkt": 0.922,
+     "pace_econ": 0.887,
+     "spin_wkt": 0.932,
+     "spin_econ": 0.922
+    }
+   }
+  },
+  "v-ted-summerton-reserve": {
+   "name": "Ted Summerton Reserve, Moe",
+   "city": "Moe",
+   "country": "Australia",
+   "last": 2019,
+   "matches": {
+    "t20": 2
+   },
+   "balls": {
+    "t20": 454
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.996,
+     "pace_wkt": 1.078,
+     "pace_econ": 0.96,
+     "spin_wkt": 0.903,
+     "spin_econ": 1.05
+    }
+   }
+  },
+  "v-thurstan-college-ground": {
+   "name": "Thurstan College Ground, Colombo",
+   "city": "Colombo",
+   "country": "Sri Lanka",
+   "last": 2026,
+   "matches": {
+    "odi": 6,
+    "multiday": 2
+   },
+   "balls": {
+    "multiday": 1858,
+    "odi": 2788
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 1.178,
+     "pace_wkt": 0.932,
+     "pace_econ": 1.103,
+     "spin_wkt": 1.373,
+     "spin_econ": 1.098,
+     "new_ball_pace": 0.955,
+     "wear_spin": 0.721
+    },
+    "odi": {
+     "runs": 0.978,
+     "pace_wkt": 1.145,
+     "pace_econ": 1.003,
+     "spin_wkt": 1.163,
+     "spin_econ": 0.957
+    }
+   }
+  },
+  "v-tolerance-oval": {
+   "name": "Tolerance Oval, Abu Dhabi",
+   "city": "Abu Dhabi",
+   "country": "UAE",
+   "last": 2019,
+   "matches": {
+    "t20": 9
+   },
+   "balls": {
+    "t20": 1878
+   },
+   "intl": {
+    "t20": 3
+   },
+   "profiles": {
+    "t20": {
+     "runs": 0.877,
+     "pace_wkt": 1.124,
+     "pace_econ": 0.89,
+     "spin_wkt": 0.94,
+     "spin_econ": 0.876
+    }
+   }
+  },
+  "v-tony-ireland-stadium": {
+   "name": "Tony Ireland Stadium, Townsville",
+   "city": "Townsville",
+   "country": "Australia",
+   "last": 2022,
+   "matches": {
+    "odi": 2,
+    "multiday": 1,
+    "t20": 2
+   },
+   "balls": {
+    "multiday": 1961,
+    "odi": 741,
+    "t20": 367
+   },
+   "intl": {
+    "odi": 2
+   },
+   "profiles": {
+    "multiday": {
+     "runs": 0.929,
+     "pace_wkt": 1.075,
+     "pace_econ": 0.939,
+     "spin_wkt": 0.852,
+     "spin_econ": 0.981,
+     "new_ball_pace": 1.028,
+     "wear_spin": 1.068
+    },
+    "odi": {
+     "runs": 0.878,
+     "pace_wkt": 1.106,
+     "pace_econ": 0.833,
+     "spin_wkt": 1.151,
+     "spin_econ": 1.049
+    },
+    "t20": {
+     "runs": 0.949,
+     "pace_wkt": 1.212,
+     "pace_econ": 0.975,
+     "spin_wkt": 1.114,
+     "spin_econ": 0.989
+    }
+   }
+  },
+  "v-tribhuvan-university-international-cricket-ground": {
+   "name": "Tribhuvan University International Cricket Ground, Kirtipur",
+   "city": "Kirtipur",
+   "country": "Nepal",
+   "last": 2026,
+   "matches": {
+    "odi": 50,
+    "t20": 100
+   },
+   "balls": {
+    "odi": 25463,
+    "t20": 22363
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0
+    },
+    "t20": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0
+    }
+   }
+  },
+  "v-vca-ground": {
+   "name": "VCA Ground",
+   "city": null,
+   "country": "India",
+   "last": 2015,
+   "matches": {
+    "t20": 7
+   },
+   "balls": {
+    "t20": 1476
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 0.958,
+     "pace_wkt": 0.995,
+     "pace_econ": 0.917,
+     "spin_wkt": 1.006,
+     "spin_econ": 1.038
+    }
+   }
+  },
+  "v-velden-cricket-ground": {
+   "name": "Velden Cricket Ground, Latschach",
+   "city": "Latschach",
+   "country": "Austria",
+   "last": 2025,
+   "matches": {
+    "t20": 9
+   },
+   "balls": {
+    "t20": 2075
+   },
+   "intl": {},
+   "profiles": {
+    "t20": {
+     "runs": 1.0,
+     "pace_wkt": 1.0,
+     "pace_econ": 1.0,
+     "spin_wkt": 1.0,
+     "spin_econ": 1.0
+    }
+   }
+  },
+  "v-vineyard": {
+   "name": "The Vineyard, Dublin",
+   "city": "Dublin",
+   "country": "Ireland",
+   "last": 2018,
+   "matches": {
+    "odi": 3
+   },
+   "balls": {
+    "odi": 1405
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.034,
+     "pace_wkt": 1.042,
+     "pace_econ": 1.05,
+     "spin_wkt": 0.859,
+     "spin_econ": 1.017
+    }
+   }
+  },
+  "v-vra-ground": {
+   "name": "VRA Ground, Amstelveen",
+   "city": "Amstelveen",
+   "country": "Netherlands",
+   "last": 2025,
+   "matches": {
+    "odi": 15,
+    "t20": 10
+   },
+   "balls": {
+    "odi": 7762,
+    "t20": 2201
+   },
+   "intl": {
+    "odi": 6
+   },
+   "profiles": {
+    "odi": {
+     "runs": 1.047,
+     "pace_wkt": 0.864,
+     "pace_econ": 1.051,
+     "spin_wkt": 1.099,
+     "spin_econ": 1.036
+    },
+    "t20": {
+     "runs": 0.984,
+     "pace_wkt": 0.959,
+     "pace_econ": 0.997,
+     "spin_wkt": 0.956,
+     "spin_econ": 0.962
+    }
+   }
+  },
+  "v-welagedara-stadium": {
+   "name": "Welagedara Stadium, Kurunegala",
+   "city": "Kurunegala",
+   "country": "Sri Lanka",
+   "last": 2026,
+   "matches": {
+    "odi": 11,
+    "multiday": 10
+   },
+   "balls": {
+    "multiday": 12976,
+    "odi": 4689
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.9,
+     "pace_wkt": 0.873,
+     "pace_econ": 0.913,
+     "spin_wkt": 1.039,
+     "spin_econ": 0.913,
+     "new_ball_pace": 1.036,
+     "wear_spin": 0.96
+    },
+    "odi": {
+     "runs": 0.803,
+     "pace_wkt": 1.263,
+     "pace_econ": 0.886,
+     "spin_wkt": 1.332,
+     "spin_econ": 0.808
+    }
+   }
+  },
+  "v-welbeck-abbey-cricket-ground": {
+   "name": "Welbeck Abbey Cricket Ground",
+   "city": "Welbeck",
+   "country": "England",
+   "last": 2022,
+   "matches": {
+    "odi": 3
+   },
+   "balls": {
+    "odi": 933
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 0.973,
+     "pace_wkt": 1.145,
+     "pace_econ": 0.989,
+     "spin_wkt": 0.936,
+     "spin_econ": 1.039
+    }
+   }
+  },
+  "v-woodvale-road": {
+   "name": "Woodvale Road, Eglinton",
+   "city": "Eglinton",
+   "country": "Ireland",
+   "last": 2026,
+   "matches": {
+    "t20": 2,
+    "odi": 7
+   },
+   "balls": {
+    "odi": 3429,
+    "t20": 460
+   },
+   "intl": {},
+   "profiles": {
+    "odi": {
+     "runs": 1.004,
+     "pace_wkt": 0.888,
+     "pace_econ": 1.033,
+     "spin_wkt": 0.925,
+     "spin_econ": 0.944
+    },
+    "t20": {
+     "runs": 1.03,
+     "pace_wkt": 0.936,
+     "pace_econ": 0.992,
+     "spin_wkt": 1.068,
+     "spin_econ": 0.966
+    }
+   }
+  },
+  "v-york-cricket-club": {
+   "name": "York Cricket Club",
+   "city": "York",
+   "country": "England",
+   "last": 2025,
+   "matches": {
+    "multiday": 2,
+    "odi": 8,
+    "t20": 1
+   },
+   "balls": {
+    "multiday": 4041,
+    "odi": 4174,
+    "t20": 222
+   },
+   "intl": {},
+   "profiles": {
+    "multiday": {
+     "runs": 0.879,
+     "pace_wkt": 0.943,
+     "pace_econ": 0.924,
+     "spin_wkt": 0.962,
+     "spin_econ": 0.876,
+     "new_ball_pace": 0.969,
+     "wear_spin": 1.408
+    },
+    "odi": {
+     "runs": 1.042,
+     "pace_wkt": 1.005,
+     "pace_econ": 1.009,
+     "spin_wkt": 0.814,
+     "spin_econ": 1.079
+    },
+    "t20": {
+     "runs": 1.031,
+     "pace_wkt": 1.115,
+     "pace_econ": 1.033,
+     "spin_wkt": 1.165,
+     "spin_econ": 1.118
+    }
+   }
+  }
+ }
+}

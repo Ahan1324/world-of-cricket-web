@@ -1,0 +1,1131 @@
+# Commentary lines (webapp/commentary.py), read as a scorecard site's ball-by-ball. The feed prints
+# "Bumrah to Head, FOUR, " then the line: the delivery (built by the code from the ball: length, line, speed,
+# variation, movement) and the play line below it, so a play line says the stroke and where it went, in the
+# active voice, and never re-describes the delivery or repeats the result's shout.
+#   play  the stroke and what came of it ("{batter} rocks back and {hits} it {thru}"); starts lower case or a name
+#   line  a whole line with no delivery in front: wides, no-balls, byes, run outs
+#   before / after  side comments in the feed between balls, not in the ball's line: milestones and
+#         big moments always, others at their %chance and no closer than a few balls apart
+# Header: "@slot tag tag !tag %chance -lead -after". Tags: python tools/commentary_lab.py vocab.
+# The stroke fits the ball: {hits} its verb (drives, pulls, sweeps ...), {stroke} its noun (the drive), and where it
+# went: {to} (to cover), {thru} (through the covers), {deep} (to deep cover), {over} (over extra cover), {pos} (cover),
+# {dpos} (deep cover), {at} (where a catch was taken). Also {batter} {bowler} {non} {fielder} {score} {wkts} ...
+
+# ── dots ──────────────────────────────────────────────────────────────────────────────────────
+
+@play r:0 shot:defend
+{batter} defends
+{batter} blocks it back to the bowler
+solid defence from {batter}
+{batter} plays it back down the pitch
+{batter} defends it into the off side
+
+@play r:0 shot:defend zone:full
+{batter} gets forward and smothers it
+{batter} leans forward and blocks
+{batter} gets a big stride in and defends
+pushed back to {bowler} off the front foot
+
+@play r:0 shot:defend zone:length
+{batter} stays back and defends
+{batter} gets behind the line and blocks
+{batter} defends off the back foot
+{batter} plays it with soft hands, it drops at his feet
+
+@play r:0 shot:defend zone:short !line:wide
+{batter} hops up and drops it at his feet
+{batter} rides the bounce and plays it down
+{batter} gets on top of the bounce and defends
+
+@play r:0 shot:defend zone:bouncer
+{batter} ducks under it
+{batter} sways out of the way
+{batter} lets it go over his head
+{batter} gets inside the line and ducks
+
+@play r:0 shot:defend zone:yorker
+{batter} digs it out
+{batter} jams the bat down just in time
+{batter} squeezes it out to the bowler
+
+@play r:0 shot:defend line:off !zone:yorker !zone:bouncer
+{batter} leaves it alone
+left alone
+{batter} shoulders arms
+{batter} lets it go through to the keeper
+
+@play r:0 shot:defend line:wide !zone:yorker
+{batter} lets it go
+left alone, nowhere near off stump
+{batter} watches it through to the keeper
+
+@play r:0 shot:defend bowl:spin line:pads
+{batter} kicks it away
+{batter} gets the pad out and kicks it away
+
+@play r:0 shot:work
+{batter} {hits} it {to}
+{batter} {hits} it {to}, no run
+{hits} {to}
+{batter} {hits} it {to}, can't beat the fielder
+
+@play r:0 shot:drive
+{batter} {hits} it straight {to}
+{batter} {hits} it hard, but {to}
+{batter} {hits} it well, but straight {to}
+{batter} {hits} it {to}, good stop
+
+@play r:0 shot:loft
+{batter} {hits} hard, straight {to}
+{batter} goes for {stroke}, can't beat {pos}
+
+@play r:0 aggr:slog
+{batter} swings hard and misses
+{batter} has a big swing, no connection
+
+@play r:0 field:ring shot:work
+{batter} {hits} it {to}, the ring is in and there's no single
+{batter} looks for a single but {pos} is up
+
+# ── moments ───────────────────────────────────────────────────────────────────────────────────
+
+@play m:beaten
+{batter} pokes at it and is beaten
+beats the outside edge
+{batter} is beaten all ends up
+past the edge, {batter} was feeling for that
+{batter} goes after it and misses
+
+@play m:beaten shot:defend
+{batter} plays for it and is beaten
+{batter} pushes forward, beaten
+{batter} plays inside the line
+{batter} pushes at it and misses
+{batter} is squared up, nothing on it
+
+@play m:beaten shot:loft
+{batter} has a wild swing and misses
+{batter} swings and misses
+{batter} goes for {stroke}, nothing doing
+
+@play m:beaten zone:short bowl:pace
+{batter} goes for the pull and is beaten for pace
+{batter} is late on {stroke}, it goes past him
+
+@play m:beaten zone:bouncer
+{batter} goes for the hook and misses
+{batter} is hurried, it whistles past the gloves
+
+@play m:beaten bowl:spin mv:turn
+{batter} plays for the straight one and it turns past the edge
+{batter} pushes forward, it spins past the bat
+
+@play m:beaten bowl:spin mv:straight
+{batter} plays for turn that isn't there, beaten
+{batter} plays down the wrong line
+
+@play m:beaten var:googly
+{batter} doesn't pick it, beaten
+{batter} plays for the leg-break, it goes the other way
+
+@play m:beaten var:slower
+{batter} is through his shot far too early
+{batter} reads it late and swings through early
+
+@play m:beaten mv:swing
+{batter} feels for it and it swings past the edge
+{batter} plays for the inswinger, beaten on the outside
+
+@play m:beaten mv:seam
+{batter} is squared up, past the edge
+{batter} is beaten by the movement off the pitch
+
+@play m:mistimed
+{batter} goes for {stroke}, off the toe of the bat
+{batter} doesn't time {stroke}
+{batter} {hits} it, off the inside half
+{batter} {hits} it, a leading edge
+
+@play m:mistimed r:0
+{batter} {hits} but mistimes it {to}
+{batter} {hits} it off the inside half, and it goes nowhere
+
+@play m:mistimed r:4
+{batter} {hits} it off the toe, but it still finds the gap {thru}
+not off the middle, but {batter} gets enough on it to beat {pos}
+
+@play m:mistimed r:6
+{batter} {hits} it, not off the middle, but there's enough on it to clear {dpos}
+{batter} doesn't get it all, but it carries over {dpos}
+
+@play m:edge
+{batter} gets a thick edge, and it runs away to third man
+edged, along the ground past the slips
+outside edge, wide of the slips
+
+@play m:edge r:0
+{batter} edges it, falls short of the slips
+outside edge, and it dies before second slip
+{batter} gets an edge, along the ground to gully
+
+@play m:edge r:4
+{batter} edges it, and it flies past the slips
+thick outside edge, and it races away to the third-man boundary
+edged, and it goes through the vacant slip region
+
+@play m:edge r:4 field:close
+edged, and it flies between the keeper and first slip
+{batter} edges it, it bisects slip and gully
+
+@play m:pads
+struck on the pad, big appeal, not out
+{batter} misses, hit on the pad, the umpire says no
+hits {batter} on the pad, a shout, turned down
+
+@play m:pads line:pads
+{batter} misses the flick and is hit on the pad, going down leg
+{batter} misses {stroke}, struck on the pad, sliding down
+
+@play m:pads zone:yorker
+hits {batter} on the boot, a big appeal, not out
+{batter} is hit on the toe, appeal turned down
+
+@play m:pads mv:skid
+keeps low, hits the pad, appeal turned down
+
+@play m:nomans
+{batter} {hits} it in the air, but it falls safe
+{batter} {hits} it uppishly, just short of {pos}
+{batter} {hits} it in the air, and it lands in no man's land
+{batter} skies it, and it drops between three fielders
+
+@play m:dropped
+{batter} {hits} it straight to {pos}, and it's put down
+{batter} {hits} it in the air, and {pos} drops it
+dropped! {batter} {hits} it {to} and the chance goes down
+
+@play m:dropped shot:loft
+{batter} {hits} it high towards {dpos}, and it's spilled on the rope
+{batter} skies {stroke}, and the catch goes down
+
+@play m:missedst
+{batter} comes down the track and misses, the keeper fumbles the stumping
+{batter} is out of his ground, but the keeper misses it
+
+@play m:notgiven
+{batter} misses, hit on the pad in front, but the umpire says not out
+plumb in front? Not given, and {batter} survives
+
+@play m:missedro
+a mix-up, the throw misses the stumps with {batter} short
+{batter} is sent back, and the shy misses
+
+# ── runs ──────────────────────────────────────────────────────────────────────────────────────
+
+@play r:1
+{batter} {hits} it {to} for a single
+{batter} {hits} it {to} and they take one
+{hits} {to} for one
+{batter} {hits} it {deep} for one
+{batter} {hits} it {to} and calls for the run
+
+@play r:1 shot:defend
+{batter} drops it at his feet and scampers through
+{batter} taps it into the gap and calls for one
+{batter} pushes it {to} and they scamper through
+{batter} defends it into the gap and takes a quick single
+{batter} plays it softly {to}, and they're through for one
+{batter} pushes it {to}, an easy single
+{batter} opens the face and runs it {to}
+
+@play r:1 shot:loft
+{batter} {hits} it in the air {deep}, one
+{batter} {hits} it {deep}, it bounces before the fielder, a single
+
+@play r:1 field:spread %35
+{batter} {hits} it {deep}, they take the single on offer
+{batter} {hits} it {deep}, an easy single
+
+@play r:1 field:ring %50
+{batter} {hits} it past {pos} for one
+{batter} {hits} it wide of {pos}, they sneak a single
+
+@play r:1 line:pads
+{batter} {hits} it off the pads {to} for one
+{batter} works it off his pads, a single
+
+@play r:2
+{batter} {hits} it {deep} and comes back for two
+{batter} {hits} it into the gap {thru}, they run two
+{batter} {hits} it {deep}, good running gets them two
+
+@play r:2 shot:loft
+{batter} {hits} it {over}, lands short of {dpos}, two
+{batter} {hits} it {deep}, the fielder runs round, two
+
+@play r:2 field:spread %50
+{batter} {hits} it {deep}, they push hard for the second
+
+@play r:3
+{batter} {hits} it {thru}, it's chased down just inside the rope, three
+{batter} {hits} it {deep}, the fielder dives to stop it, three
+three as {batter} {hits} it {thru}
+
+# ── fours ─────────────────────────────────────────────────────────────────────────────────────
+
+@play r:4
+{batter} {hits} it {thru}
+{batter} {hits} it {thru}, races away
+{hits} {thru}, no stopping that
+{batter} {hits} it {thru}, beats the dive
+{batter} {hits} it {thru}, finds the gap
+
+@play r:4 zone:full
+{batter} leans into it and {hits} it {thru}
+{batter} gets forward and {hits} it {thru}
+{batter} gets to the pitch and {hits} it {thru}
+
+@play r:4 zone:length
+{batter} {hits} it {thru}, timed sweetly
+{batter} stands tall and {hits} it {thru}
+{batter} {hits} it {thru}, all timing
+{batter} stays in his crease and {hits} it {thru}
+{batter} gets on top of the bounce and {hits} it {thru}
+
+@play r:4 zone:short
+{batter} rocks back and {hits} it {thru}
+{batter} is onto it quickly, {hits} it {thru}
+{batter} goes back and {hits} it {thru}
+
+@play r:4 zone:yorker
+{batter} gets the bat down and {hits} it {thru}
+{batter} {hits} the yorker {thru}, brilliant batting
+
+@play r:4 shot:loft
+{batter} {hits} it {over}, one bounce and over the rope
+{batter} {hits} it {over}, lands just inside the rope
+{batter} {hits} it {over}, bounces once and into the boards
+
+@play r:4 len:fulltoss
+{batter} doesn't miss out, {hits} it {thru}
+{batter} {hits} the full toss {thru}
+
+@play r:4 len:halfvolley
+{batter} doesn't miss out, {hits} it {thru}
+in the slot, and {batter} {hits} it {thru}
+
+@play r:4 len:longhop
+{batter} pounces, {hits} it {thru}
+{batter} has time to pick his spot, {hits} it {thru}
+
+@play r:4 field:ring %50
+{batter} {hits} it {thru}, beats the ring
+{batter} finds the gap in the ring, {hits} it {thru}
+
+@play r:4 field:spread %50
+{batter} {hits} it {thru}, beats the man on the rope
+{batter} {hits} it {thru}, bisects the two boundary riders
+
+@play r:4 field:off line:pads
+{batter} {hits} it {thru}, there's nobody on the leg side
+
+@play r:4 field:leg line:off
+{batter} {hits} it {thru}, nobody on the off side to stop it
+
+@play r:4 field:close
+{batter} {hits} it {thru}, through the gap the attacking field leaves
+
+# ── sixes ─────────────────────────────────────────────────────────────────────────────────────
+
+@play r:6
+{batter} {hits} it {over}
+{batter} {hits} it {over}, all the way
+{batter} {hits} it {over}, into the stands
+{hits} it {over}, huge
+{batter} {hits} it {over}, that's out of here
+
+@play r:6 bowl:spin zone:full
+{batter} gets to the pitch and {hits} it {over}
+{batter} uses his feet and {hits} it {over}
+
+@play r:6 bowl:spin zone:length
+{batter} goes down on one knee and {hits} it {over}
+{batter} picks the length early and {hits} it {over}
+
+@play r:6 zone:short
+{batter} picks the length early and {hits} it {over}
+{batter} gets inside the line and {hits} it {over}
+{batter} swivels and {hits} it {over}
+
+@play r:6 zone:yorker
+{batter} gets under the yorker and {hits} it {over}
+{batter} makes room and {hits} it {over}, brilliant hitting
+
+@play r:6 len:fulltoss
+{batter} {hits} the full toss {over}
+{batter} {hits} it {over}, a gift and he takes it
+
+@play r:6 var:slower
+{batter} reads it early and {hits} it {over}
+{batter} waits for it and {hits} it {over}
+
+@play r:6 field:spread
+{batter} {hits} it {over}, clears {dpos} with ease
+
+@play r:6 aggr:slog
+{batter} swings hard, {hits} it {over}, that's gone a long way
+
+# ── wickets ───────────────────────────────────────────────────────────────────────────────────
+
+@play r:out out:bowled
+{batter} misses and it hits the stumps
+{batter} plays all around it, bowled
+{batter} plays down the wrong line and loses his stumps
+through the gate, {batter} is bowled
+{batter} misses {stroke} and the bails are off
+
+@play r:out out:bowled zone:yorker
+{batter} is too late on it, and the stumps are rattled
+{batter} can't dig it out, and middle stump goes cartwheeling
+
+@play r:out out:bowled shot:loft
+{batter} has a big swing and misses, the stumps are shattered
+{batter} backs away to make room, and it hits the stumps
+
+@play r:out out:bowled shot:defend
+{batter} defends, but it takes the inside edge onto the stumps
+{batter} pushes forward, it goes between bat and pad and hits the stumps
+
+@play r:out out:bowled mv:turn
+it turns through the gate and hits the stumps
+{batter} plays for less turn, it spins through and hits the stumps
+
+@play r:out out:bowled var:googly
+{batter} doesn't read it, and it hits the stumps
+
+@play r:out out:bowled var:slower
+{batter} is through {stroke} too early, and it hits the stumps
+
+@play r:out out:bowled mv:skid
+it keeps low and hits the stumps
+
+@play r:out out:bowled mv:swing
+it swings in late, beats the bat and hits the stumps
+
+@play r:out out:lbw
+{batter} misses, struck in front, given
+{batter} misses {stroke}, hit on the pad in front, given
+trapped in front, {batter} has to go
+{batter} plays across the line and is hit on the pad, given
+
+@play r:out out:lbw zone:yorker
+hits {batter} on the boot in front of the stumps, given
+
+@play r:out out:lbw mv:swing
+it swings back in, {batter} misses, given lbw
+
+@play r:out out:lbw var:armball
+it goes on with the arm, {batter} plays for turn, trapped in front
+
+@play r:out out:lbw bowl:spin mv:straight
+it skids on, {batter} plays for turn and misses, given lbw
+
+@play r:out out:caught !out:behind
+{batter} {hits} it in the air and {fielder} takes it
+
+@play r:out out:behind
+{batter} pokes at it and edges it, {fielder} takes it
+{batter} nicks it, and {fielder} takes the catch
+
+@play r:out out:keeper
+{batter} feels for it, a thin edge, taken by {fielder} behind the stumps
+{batter} edges it and {fielder} takes it behind
+{batter} nicks it through to {fielder}
+
+@play r:out out:slip
+{batter} pokes at it, edges it, and {fielder} takes it in the cordon
+thick edge, snapped up by {fielder} in the slips
+{batter} drives, gets an edge, and {fielder} holds on
+
+@play r:out out:behind mv:swing
+it swings away, takes the edge, and {fielder} does the rest
+
+@play r:out out:behind zone:short line:off
+{batter} goes for the cut, gets a thick edge, and {fielder} takes it
+
+@play r:out out:ring
+{batter} {hits} it straight to {fielder} {at}
+{batter} {hits} it in the air, {fielder} takes it {at}
+{batter} {hits} it uppishly, and {fielder} {at} holds on
+{batter} {hits} it, doesn't keep it down, {fielder} takes it {at}
+
+@play r:out out:deep
+{batter} {hits} it high {over}, but not far enough, {fielder} takes it {at}
+{batter} {hits} it towards {dpos}, {fielder} settles under it
+{batter} {hits} it {over}, and {fielder} takes it {at}
+{batter} goes for {stroke}, doesn't get enough on it, {fielder} takes it {at}
+
+@play r:out out:deep zone:short
+{batter} goes for {stroke}, top edge, {fielder} takes it {at}
+{batter} {hits} it, top edge, and {fielder} runs in to take it {at}
+
+@play r:out out:deep field:spread
+{batter} {hits} it {over}, straight to {fielder} {at}
+
+@play r:out out:cab
+{batter} chips it straight back to {bowler}, who takes the return catch
+leading edge, and {bowler} takes the return catch
+{batter} drives it back hard, {bowler} takes a sharp catch
+
+@play r:out out:stumped
+{batter} charges, misses, and {fielder} whips the bails off
+{batter} comes down the track, beaten, and {fielder} does the rest
+{batter} is drawn out of his crease and stumped
+
+@play r:out out:stumped var:googly
+{batter} doesn't pick it, out of his ground, stumped
+
+@line r:out out:runout
+a mix-up, and {fielder} completes the run out
+they go for a tight single, {fielder} hits the stumps
+direct hit from {fielder}, and the batter is short
+{batter} {hits} it {to} and sets off, sent back, {fielder}'s throw beats him
+
+@line r:out out:hitwicket
+{batter} goes back and treads on his stumps
+hit wicket! {batter} knocks the bails off going back
+
+# ── extras ────────────────────────────────────────────────────────────────────────────────────
+
+@line r:wide
+strays down the leg side
+too far outside off, called wide
+loses his line, down leg
+too wide, the umpire signals it
+
+@line r:wide len:bouncer
+bouncer over the head, called wide
+
+@line r:wide field:leg
+down leg, the leg-side line has its cost
+
+@line r:wide bowl:tired
+{bowler} is tiring, and strays down leg
+
+@line r:nb
+{bowler} has overstepped
+{bowler} has overstepped, free hit to come
+his front foot is over the line
+
+@line r:bye
+misses everything, and the keeper can't gather it
+beats bat and keeper
+off the pad, they scamper through
+
+@line r:5
+overthrows! {batter} {hits} it {to}, the throw is wild and they get five
+
+# ── the winning hit, the tie, the defended total ──────────────────────────────────────────────
+
+@play sit:win r:6
+{batter} {hits} it {over}, and that's the match
+{batter} {hits} it {over} to finish it in style
+
+@play sit:win r:4
+{batter} {hits} it {thru}, and that's the winning hit
+{batter} {hits} it {thru} to seal it
+
+@play sit:win r:1
+{batter} {hits} it {to} and they run the winning single
+{batter} nudges it {to}, that's the winning run
+
+@play sit:win r:2
+{batter} {hits} it {deep} and they run two to win it
+
+@play sit:win r:3
+{batter} {hits} it {thru}, three, and it's over
+
+@line sit:win r:5
+overthrows give them the win, chaos in the field
+
+@line sit:win r:wide
+a wide, and the match ends on a wide
+
+@line sit:win r:nb
+a no-ball wins it. What a way to finish
+
+@line sit:win r:bye
+byes, and that's enough to win it
+
+@play sit:win sit:lastball r:6
+{batter} {hits} it {over} off the last ball to win the match! Unbelievable scenes
+last ball, and {batter} {hits} it {over}! He's won it
+
+@play sit:win sit:lastball r:4
+last ball, and {batter} {hits} it {thru}! They've won it
+
+@play sit:win sit:lastball r:1
+last ball, {batter} {hits} it {to} and they scramble the winning single
+
+@play sit:win sit:lastball r:2
+last ball, {batter} {hits} it {deep} and they come back for the second... made it!
+
+@play sit:win sit:need6 r:6
+six needed, and {batter} {hits} it {over}! He's done it
+
+@play sit:need4 r:6 sit:win
+four needed, and {batter} {hits} it {over}, all the way to win it
+
+@line sit:tie
+it's a TIE! Scores level
+a tie! The teams cannot be separated
+
+@line sit:tie r:out
+out going for the winner... and it's a TIE!
+
+@play sit:defended r:0
+{batter} can't get it away, and that's the match. {bowler} has defended it
+{batter} {hits} it {to}, no run, and the bowling side have won it
+
+@play sit:defended r:0 sit:lastball
+{batter} misses, and {bowler} wins it with the final delivery
+
+@play sit:defended r:1
+{batter} {hits} it {to}, just a single, not enough. {bowler} has defended {target}
+
+@play sit:defended r:2
+{batter} {hits} it {deep}, two, not enough. They fall short by {need}
+
+@play sit:defended r:4
+{batter} {hits} it {thru}, but it's too late. They fall short by {need}
+
+@play sit:defended r:6
+{batter} {hits} it {over}, but it's not enough. {need} short
+
+@play sit:defended r:out sit:allout
+{batter} is gone, and that's the final wicket. They fall {need} short
+
+@play sit:defended r:out !sit:allout
+{batter} is gone, and that's the match. They fall {need} short
+
+@play sit:need6 r:4
+{batter} {hits} it {thru}, but they needed six
+
+# ── rare overs and streaks ────────────────────────────────────────────────────────────────────
+
+@play over:sixsixes r:6 -after
+{batter} {hits} it {over}! SIX SIXES IN THE OVER! History made
+{batter} {hits} it {over}, and that's six in six! {bowler} has been taken apart
+
+@play streak:s3 r:6
+{batter} {hits} it {over}, three sixes in a row
+{batter} {hits} it {over} again, three on the bounce
+
+@play streak:b3 r:4
+{batter} {hits} it {thru}, three boundaries in a row now
+{batter} {hits} it {thru}, he's picking {bowler} apart
+
+# ── hat-tricks ────────────────────────────────────────────────────────────────────────────────
+
+@play r:out ms:hattrick -after
+HAT-TRICK! {batter} is gone and {bowler} has three in three
+{bowler} has a HAT-TRICK! Three in three
+
+@play r:out ms:hattrick out:bowled -after
+bowled, and that's a HAT-TRICK for {bowler}
+
+@play r:out ms:hattrick out:lbw -after
+trapped in front! HAT-TRICK for {bowler}
+
+@play r:out ms:hattrick out:caught -after
+{fielder} takes it, and {bowler} has a HAT-TRICK
+
+@play r:0 ms:hatball
+{batter} survives the hat-trick ball, defends
+{batter} keeps out the hat-trick ball
+
+@play r:4 ms:hatball
+{batter} answers the hat-trick ball, {hits} it {thru}
+
+# ── rare flavour (turns up now and then) ──────────────────────────────────────────────────────
+
+@play r:6 shot:loft %4
+{batter} {hits} it {over} and out of the ground! They'll need a new ball
+{batter} {hits} it {over}, onto the roof of the stand
+
+@play r:6 %3
+{batter} {hits} it {over}, and a spectator takes a fine catch in the crowd
+
+@play r:4 zone:full line:off %3
+{batter} {hits} it {thru}, a picture-perfect shot, he holds the pose
+
+@play r:0 shot:defend %2
+{batter} defends, and {bowler} gives him a long stare
+
+@play r:out out:deep %6
+{batter} {hits} it {over}, {fielder} takes a stunner on the rope, juggling and completing it
+
+@play r:out out:ring %5
+{batter} {hits} it {to}, {fielder} dives full length and plucks it out of the air
+
+@play r:out out:cab %20
+{batter} drills it back, {bowler} sticks out a hand on the follow-through and it sticks
+
+@play r:out out:stumped %15
+{batter} is beaten, lightning work from {fielder}, the bails were off in a flash
+
+@play m:dropped %15
+{batter} {hits} it straight to {pos}, a sitter, and it's grassed
+
+# ══ side comments: their own rows in the feed, between balls ══════════════════════════════════════
+
+# ── after the ball: milestones (always) ────────────────────────────────────────────────────────────────
+
+@after ms:offmark %30
+{batter} is off the mark.
+And {batter} is up and running.
+
+@after ms:fifty
+That brings up the fifty for {batter}, off {balls} balls.
+Fifty for {batter}! The bat goes up.
+
+@after ms:hundred
+HUNDRED! {batter} reaches three figures off {balls} balls.
+A century for {batter}. What an innings.
+
+@after ms:big
+{score} for {batter}. A monumental knock.
+
+@after ms:duck
+{batter} goes for a duck.
+Nought for {batter}. A walk back without troubling the scorers.
+
+@after ms:golden
+First ball! A golden duck for {batter}.
+
+@after ms:three
+That's {bowler}'s third.
+Three for {bowler} now.
+
+@after ms:fivefor
+FIVE for {bowler}! He holds the ball up.
+A five-wicket haul for {bowler}.
+
+# ── after the ball: context (sometimes) ────────────────────────────────────────────────────────────────
+
+@after ctx:freehit r:0 %80
+And the free hit is wasted.
+
+@after ctx:freehit r:6 %70
+That's how to use a free hit.
+
+@after ctx:safe r:0 %15
+Back to his stock ball after the boundary, and it works.
+
+@after ctx:shake m:beaten %50
+The new field has got into {batter}'s head.
+
+@after plan:on r:out %60
+Bowled to the field, and it worked.
+That was the plan all along.
+
+@after plan:off r:4 %50
+Wrong ball for that field.
+{bowler} bowled the one ball that field couldn't cover.
+
+@after plan:off r:6 %50
+The field was set for something else entirely.
+
+@after fit:poor r:4 %40
+That field doesn't suit {bowler}.
+
+@after bowl:tired r:4 %35
+{bowler} has nothing left. Down to {speed}.
+
+@after bowl:tired r:6 %35
+{bowler} is running on empty.
+
+@after bat:new m:beaten %40
+{batter} isn't in yet.
+
+@after bat:new r:4 %30
+That'll settle {batter}'s nerves.
+
+@after bat:set r:out %60
+And he looked so set, too.
+He'd done the hard work.
+
+@after bat:tired r:out %50
+Fatigue might have played its part there.
+
+@after aggr:slog r:0 %25
+{batter} is looking to go big every ball.
+
+@after aggr:dig r:0 %15
+Content to see off {bowler}.
+
+@after q:peach r:out !shot:loft !out:deep %50
+Too good for anyone.
+
+@after q:loose r:4 %40
+{bowler} won't want to see that again.
+
+@after ctx:newball m:beaten %30
+The new ball is doing plenty.
+
+@after ctx:death r:0 bowl:pace %15
+A dot at the death is gold.
+
+@after ctx:pp r:0 field:pp %20
+Even with only two out, nothing doing.
+
+# ── rare overs and streaks ────────────────────────────────────────────────────────────────────
+
+@after over:big %70
+{overruns} off the over already.
+That over has gone for {overruns}.
+
+@after over:huge
+{overruns} off the over! {bowler} will want to forget that one.
+
+@after over:maiden %60
+And that's a maiden. Superb from {bowler}.
+Maiden over. Six balls, no runs, {batter} tied down.
+
+@after over:wmaiden
+A wicket maiden for {bowler}. Outstanding.
+
+@after over:two r:out
+Two in the over for {bowler}!
+
+@after over:three r:out
+Three in the over! {bowler} is running through them.
+
+@after streak:wkts2 r:out %70
+Two in two balls!
+Wickets on consecutive balls. The fielding side are buzzing.
+
+@after streak:dots r:0 %35
+The pressure is mounting, dot after dot.
+The scoreboard has stopped moving. A dozen dots in a row.
+
+# ── the bowler's run ─────────────────────────────────────────────────────────────────────────
+
+@after ms:twointwo r:out
+Two in two for {bowler}! He's on a hat-trick.
+That's two in two, and {bowler} will have a hat-trick ball.
+
+@after ms:fourfor
+Four for {bowler} now.
+That's {bowler}'s fourth. What a spell this is.
+
+@after ms:fivefor sit:defended
+A five-wicket haul to win the match. {bowler} will remember this one.
+
+@after sit:newspell r:out %60
+First ball of his new spell, and {bowler} strikes!
+Brought back, and {bowler} delivers straight away.
+
+@after sit:firstball r:out
+First ball of the innings! What a start for {bowler}.
+
+@after sit:firstball r:4 %70
+Off the first ball of the innings. Statement made.
+
+@after sit:firstball r:6
+A six off the very first ball of the innings!
+
+# ── the innings ──────────────────────────────────────────────────────────────────────────────
+
+@after sit:collapse r:out %70
+This is a collapse. Wickets tumbling, {total} now.
+Another one! They've lost three in a heap, {total}.
+Panic in the dressing room. That's {total}.
+
+@after sit:allout
+And that's the innings. All out, {total}.
+
+@after sit:lastpair r:4 %50
+The last pair are having a go!
+
+@after sit:lastpair r:6 %70
+The number eleven has a swing, and it's gone all the way!
+
+@after sit:tail r:6 %40
+The tail is wagging!
+
+@after sit:steep r:out %50
+That surely ends the chase. {need} off {left} now.
+
+@after sit:steep r:6 %40
+Keeps them alive. {need} off {left}.
+
+@after sit:close r:4 %50
+That eases the pressure. {need} needed off {left} now.
+
+@after sit:close r:6 %60
+Huge blow in the chase! {need} off {left}.
+
+@after sit:close r:0 %40
+Pressure! {need} off {left} now.
+
+@after sit:close r:out %70
+Massive wicket in the context of the chase. {need} off {left}.
+
+@after sit:easy r:4 %30
+Cruising now. {need} needed.
+
+@after sit:lastover sit:chase r:0 %60
+Dot ball! {need} needed off {left}.
+
+@after ms:teamhundred
+That brings up the {mark}.
+{mark} up for the batting side.
+
+@after ms:stand50 %70
+The partnership is worth fifty now, off {standballs} balls.
+Fifty stand between {batter} and {non}.
+
+@after ms:stand100
+A hundred partnership! {batter} and {non} have put on {stand} off {standballs} balls.
+That's a century stand. {batter} and {non} are batting the opposition out of it.
+
+# ── batting milestones in context ────────────────────────────────────────────────────────────
+
+@after ms:fifty r:6
+Fifty up with a six! {batter} brings it up in style.
+And that's his fifty, brought up with a maximum.
+
+@after ms:fifty r:4
+That brings up the fifty with a boundary. Off {balls} balls.
+
+@after ms:fifty ms:fast
+A blistering fifty off just {balls} balls!
+{batter} reaches fifty in {balls} balls. Brutal hitting.
+
+@after ms:fifty ms:slow
+Fifty for {batter}, off {balls} balls. It's been hard work, but it's been valuable.
+A gritty fifty. {batter} has had to dig deep for every run.
+
+@after ms:fifty sit:chase
+Fifty for {batter}, and he's leading the chase. {need} still needed.
+
+@after ms:fifty sit:close
+Fifty for {batter}, but he can't celebrate yet. {need} off {left}.
+The bat goes up, briefly. Fifty for {batter}, and {need} still needed.
+
+@after ms:fifty sit:steep
+Fifty for {batter}, but it may be a lone hand. {need} off {left}.
+
+@after ms:fifty sit:rescue
+Fifty for {batter}, and what a rescue act this has been. {total} now.
+A fifty out of the wreckage. {batter} has dragged his side back.
+
+@after ms:fifty sit:tail
+Fifty for {batter} from down the order! He's made the top order look silly.
+
+@after ms:fifty sit:win
+Fifty for {batter}, and he finishes the job too.
+
+@after ms:fifty sit:setting sit:lastover
+Fifty for {batter} with the innings almost done. {total}.
+
+@after ms:hundred r:6
+HUNDRED! He brings it up with a SIX! What a way to reach three figures.
+
+@after ms:hundred r:4
+Hundred! Up with a boundary, off {balls} balls. Arms aloft for {batter}.
+
+@after ms:hundred ms:fast
+A HUNDRED off just {balls} balls! One of the great innings.
+Three figures in {balls} balls. {batter} has destroyed this attack.
+
+@after ms:hundred ms:slow
+A hundred of patience and character. {balls} balls of graft from {batter}.
+Hundred for {batter}. Every run earned, {balls} balls.
+
+@after ms:hundred sit:chase
+Hundred for {batter}, and he's carrying the chase. {need} still to get.
+
+@after ms:hundred sit:close
+A hundred for {batter}, but there's no time for celebrations. {need} off {left}.
+
+@after ms:hundred sit:win
+A HUNDRED AND THE WINNING RUNS! {batter} has won this game on his own.
+Century and victory in the same moment. Dream stuff for {batter}.
+
+@after ms:hundred sit:rescue
+A hundred from the ruins! They were in deep trouble and {batter} has hauled them out.
+
+@after ms:hundred sit:tail
+A hundred batting with the tail. {batter} has farmed the strike superbly.
+
+@after ms:hundred sit:fourth
+A fourth-innings hundred. On a wearing pitch, this is the stuff of legend.
+
+@after ms:hundred sit:lastball
+A hundred off the final ball of the innings! Timed to perfection.
+
+@after ms:big
+{score} for {batter}! A monumental knock.
+{batter} is on {score} and still going.
+
+@after ms:triple
+TRIPLE HUNDRED! {batter} joins the most exclusive club in the game.
+
+@after ms:nineties r:0 %35
+{batter} is in the nineties and the nerves are showing.
+The crowd hold their breath. {batter} on {score}.
+
+@after ms:nineties r:1 %40
+{batter} edges closer. {score} now.
+
+@after ms:outnear
+Agony! {batter} falls on {score}, so close to the milestone.
+Out on {score}! He'll feel that one for a long time.
+
+@after ms:outnear sit:chase
+Out on {score}, and the chase is not done yet. {need} still needed.
+
+@after ms:golden sit:firstball
+First ball of the innings, and {batter} is gone without scoring. Disaster.
+
+@after ms:offmark r:6
+Off the mark with a six! {batter} means business.
+
+@after ms:offmark r:4 %60
+Off the mark in style.
+
+# ── the chase ────────────────────────────────────────────────────────────────────────────────
+
+@before over:first sit:lastover sit:chase
+Last over. {needb} needed off {leftb}.
+Into the final over: {needb} to get off {leftb}.
+
+@before sit:lastball sit:chase
+Last ball. {needb} needed.
+One ball left, {needb} to win. The whole ground is on its feet.
+
+@before sit:lastball sit:setting %60
+Last ball of the innings coming up.
+
+@before over:first sit:close sit:chase %60
+{needb} needed off {leftb}. This is going right down to the wire.
+The equation: {needb} off {leftb}.
+
+@before over:first sit:steep sit:chase %40
+{needb} off {leftb}. The chase is slipping away.
+
+@before over:first sit:easy sit:chase %25
+{needb} needed off {leftb}. They're cruising.
+
+# ── the bowler ───────────────────────────────────────────────────────────────────────────────
+
+@before ms:hatball
+{bowler} is on a hat-trick! Everyone is round the bat.
+Hat-trick ball coming up for {bowler}.
+
+@before sit:firstball
+{bowler} has the new ball, {batter} on strike.
+
+@before sit:newspell %35
+{bowler} is back into the attack.
+A change of bowling: {bowler} comes back on.
+
+@before over:first bowl:tired %40
+{bowler} is starting to look weary.
+The legs are going for {bowler}.
+
+@before over:first bowl:longspell %30
+{bowler} keeps going. That's a long spell now.
+
+@before ctx:freehit
+Free hit coming up.
+
+@before over:first sit:lastpair %50
+Last pair together. One more wicket and it's over.
+
+@before over:first ctx:death bowl:pace %15
+Into the death overs, and {bowler} has the ball.
+
+# ── the field (when it changes) ──────────────────────────────────────────────────────────────
+
+@before field:new field:spread %60
+The field goes back. {batter} will have to find the gaps.
+Boundary riders out for {batter}.
+
+@before field:new field:ring %60
+The ring comes in to save the single.
+The infield closes in. {batter} will have to hit over it.
+
+@before field:new field:close bowl:pace %60
+The slips go in. {bowler} is hunting wickets.
+Three slips and a gully for {batter}.
+
+@before field:new field:close bowl:spin %60
+Men round the bat for {batter}.
+
+@before field:new field:off bowl:pace %60
+{bowler} packs the off side and will bowl outside off.
+
+@before field:new field:off bowl:spin %60
+The off side is stacked for {bowler}.
+
+@before field:new field:leg bowl:pace %60
+Two men back on the leg side. The short ball is coming.
+
+@before field:new field:leg bowl:spin %60
+Leg side packed, {bowler} will attack the stumps.
+
+@before field:new field:balanced %40
+Back to a standard field.
+
+@before field:new fit:good %60
+A field made for {bowler}'s style.
+
+@before field:new fit:poor %60
+An odd field for {bowler}. It doesn't really suit him.
+
+# ══ after the ball: how the plan played ═══════════════════════════════════════════════════════
+
+@after plan:on r:0 q:tidy %12
+Exactly what the field was set for.
+
+@after plan:on m:beaten %25
+{bowler} is bowling to his field, and {batter} can't get at him.
+
+# ── added by tools/commentary_lab.py ────────────────────────────────────────
+
+@play r:1 shot:defend zone:length
+{batter} stays back and nudges it {to} for one
+{batter} gets behind it and dabs it {to}, a quick single
+
+@play r:1 shot:defend zone:full
+{batter} gets forward and pushes it {to} for a single
+{batter} leans into it and taps it {to}, they scamper through
+
+@play r:1 shot:defend zone:short
+{batter} rides the bounce and drops it {to}, one
+{batter} hops up and plays it down {to} for a single
+
+@play r:1 shot:work
+{batter} works it {to} for one
+{batter} {hits} it {to}, strike rotated
+{batter} {hits} it into the gap {to}, a single
+
+@play r:1 zone:full
+{batter} gets forward and {hits} it {to} for one
+{batter} leans into it, {hits} it {deep} for a single
+
+@play r:1 zone:short
+{batter} goes back and {hits} it {to} for one
+{batter} {hits} it off the back foot {deep}, one
+
+@play m:pads shot:defend
+{batter} plays around his front pad, appeal, not out
+{batter} misses the push, hit on the pad, the umpire shakes his head
+
+@play r:6 zone:length
+{batter} stands tall and {hits} it {over}
+{batter} clears the front leg and {hits} it {over}
+{batter} {hits} it {over}, sweetly struck

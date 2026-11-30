@@ -1,0 +1,15 @@
+{
+  "support": {
+    "email": "",
+    "issues_url": "",
+    "note": "Where players send bug reports: an email address and/or a web page (a GitHub issues page, a form). Empty: the report is saved and the player is told where it is."
+  },
+  "updates": {
+    "url": "",
+    "note": "A JSON file online, {\"version\": \"Beta 1.1\", \"url\": \"<download page>\", \"notes\": \"what changed\"}. When its version differs from the game's, the launcher shows a notice. Empty: the game never goes online."
+  },
+  "credits": [
+    "Ball-by-ball match data from Cricsheet (cricsheet.org), made available under the Open Data Commons Attribution License.",
+    "Player records and season tables compiled from public scorecards."
+  ]
+}

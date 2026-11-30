@@ -1,0 +1,24 @@
+{
+ "t20": {
+  "w": 0.05647,
+  "r": 1.4878,
+  "r_real": 1.4306,
+  "balls": 71645,
+  "matches": 621
+ },
+ "odi": {
+  "w": 0.02837,
+  "r": 1.002,
+  "r_real": 0.9453,
+  "balls": 174132,
+  "matches": 622
+ },
+ "test": {
+  "w": 0.01819,
+  "r": 0.5516,
+  "r_real": 0.5516,
+  "balls": 699119,
+  "matches": 384
+ },
+ "source": "pipeline/export_engine_targets.py: full members' internationals since 2016 (Cricsheet)"
+}

@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: world-of-cricket
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --chdir webapp wsgi:app --workers 1 --threads 32 --timeout 120 --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/status
+    autoDeploy: true
+    envVars:
+      - key: CRICKET_WEB
+        value: "1"
+      - key: PYTHON_VERSION
+        value: "3.14.6"

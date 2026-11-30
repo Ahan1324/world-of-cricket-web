@@ -1,0 +1,37 @@
+{
+  "_doc": "Iconic series are placed in phase 1 (per_cycle times per 4-year cycle, hosts alternating from last_host). rivalry_bonus multiplies a pair's score in phase 2. political flags: no_bilateral = the pair only meets at ICC events.",
+  "iconic": [
+    {"id": "ashes", "name": "The Ashes", "teams": ["england", "australia"], "tests": 5, "odis": 3, "t20is": 3, "per_cycle": 2, "last_host": "australia", "bonus": 3.0},
+    {"id": "bgt", "name": "Border-Gavaskar Trophy", "teams": ["india", "australia"], "tests": 5, "odis": 3, "t20is": 3, "per_cycle": 2, "last_host": "australia", "bonus": 2.6},
+    {"id": "atr", "name": "Anderson-Tendulkar Trophy", "teams": ["india", "england"], "tests": 5, "odis": 3, "t20is": 5, "per_cycle": 2, "last_host": "england", "bonus": 2.4}
+  ],
+  "rivalry_bonus": [
+    {"teams": ["australia", "south-africa"], "bonus": 1.3},
+    {"teams": ["england", "south-africa"], "bonus": 1.25},
+    {"teams": ["india", "south-africa"], "bonus": 1.2},
+    {"teams": ["australia", "new-zealand"], "bonus": 1.2},
+    {"teams": ["australia", "pakistan"], "bonus": 1.2},
+    {"teams": ["england", "new-zealand"], "bonus": 1.15},
+    {"teams": ["england", "west-indies"], "bonus": 1.15},
+    {"teams": ["england", "pakistan"], "bonus": 1.15},
+    {"teams": ["india", "new-zealand"], "bonus": 1.1},
+    {"teams": ["india", "sri-lanka"], "bonus": 1.1},
+    {"teams": ["bangladesh", "sri-lanka"], "bonus": 1.1},
+    {"teams": ["afghanistan", "pakistan"], "bonus": 0.8}
+  ],
+  "political": [
+    {"teams": ["india", "pakistan"], "flag": "no_bilateral"}
+  ],
+  "_tensions": "How prone a pair is to a political row that cancels its bilateral tours mid-cycle (engine/ftp/amend.py, settings politics): weight multiplies the base chance (every other pair 1); withdraws is the side that pulls out when it is known (else the visitor of their next tour).",
+  "tensions": [
+    {"teams": ["australia", "afghanistan"], "weight": 12, "withdraws": "australia"},
+    {"teams": ["england", "afghanistan"], "weight": 6, "withdraws": "england"},
+    {"teams": ["india", "bangladesh"], "weight": 8},
+    {"teams": ["pakistan", "afghanistan"], "weight": 8},
+    {"teams": ["pakistan", "bangladesh"], "weight": 3},
+    {"teams": ["new-zealand", "pakistan"], "weight": 4, "withdraws": "new-zealand"},
+    {"teams": ["england", "pakistan"], "weight": 3, "withdraws": "england"},
+    {"teams": ["india", "sri-lanka"], "weight": 2},
+    {"teams": ["england", "zimbabwe"], "weight": 3, "withdraws": "england"}
+  ]
+}

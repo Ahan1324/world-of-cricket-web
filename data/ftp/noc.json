@@ -1,0 +1,16 @@
+{
+  "_doc": "Player-board relations (-100..100) and NOC decisions. A player wants a league with desire = attractiveness/100 x (0.7 + 0.3 x age factor) x (1 + max(0, -relation)/100). With a clash he asks to skip national duty when desire > national_pull = pull_base + pull_slope x relation/100. A refusal he wanted costs refusal_hit x desire relation; below franchise_only_threshold each refusal risks him going franchise-only with chance (threshold - relation) x franchise_only_chance_per_point. uncontracted_pull: national pull lost by a player without a central contract (organisation layer). A board can override the policy for one player (grant / partial / refuse) or compel him to domestic duty (always refused).",
+  "lead_weeks": 4, "uncontracted_pull": 0.15,
+  "relation_initial_mean": 30,
+  "relation_initial_sd": 30,
+  "pull_base": 0.55,
+  "pull_slope": 0.45,
+  "refusal_hit": 22,
+  "grant_gain": 4,
+  "partial_gain": 1,
+  "franchise_only_threshold": -50,
+  "franchise_only_chance_per_point": 0.012,
+  "core_size": 15,
+  "age_factor_from": 24,
+  "age_factor_span": 12
+}

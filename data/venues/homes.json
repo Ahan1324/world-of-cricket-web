@@ -1,0 +1,112 @@
+{
+  "_doc": "Home ground of every domestic club and franchise (engine/venues.py). A value is a ground's id or name (or {name, country} for a new ground outside the team's country) in data/seed/venues.json (matched on its name, or the part before the first comma, within the team's country); a name that matches none is a new ground with no data (it plays like its country). A club owns its ground; a franchise is a tenant there, or the owner when no club plays there; grounds no team owns belong to the national board. Clubs listed by their name in data/lifecycle/domestic.json, franchises by team id.",
+  "clubs": {
+    "england": {
+      "Derbyshire": "d13044cf", "Durham": "cc767911", "Essex": "4f19260e", "Glamorgan": "9eecb9ce", "Gloucestershire": "afed0e37",
+      "Hampshire": "0443d94f", "Kent": "50039b09", "Lancashire": "2a20f4bc", "Leicestershire": "38a7a67b", "Middlesex": "c6e9ea3f",
+      "Northamptonshire": "e70b9a7c", "Nottinghamshire": "93304ba7", "Somerset": "cc221190", "Surrey": "b97da5c8", "Sussex": "f84ac755",
+      "Warwickshire": "6b2f7c19", "Worcestershire": "c28dafd8", "Yorkshire": "7e0fa9a4"
+    },
+    "australia": {
+      "New South Wales": "3198489d", "Queensland": "89068030", "South Australia": "ca92c7ab", "Tasmania": "783a2b83",
+      "Victoria": "6a114331", "Western Australia": "1fdf4def"
+    },
+    "india": {
+      "Andhra": "Dr. Y.S. Rajasekhara Reddy ACA VDCA Cricket Stadium", "Arunachal Pradesh": "Arunachal Cricket Association Ground, Doimukh",
+      "Assam": "61e72dcd", "Baroda": "Motibaug Cricket Ground", "Bengal": "672f066b", "Bihar": "Moin-ul-Haq Stadium, Patna",
+      "Chandigarh": "1b74c7ea", "Chhattisgarh": "Shaheed Veer Narayan Singh International Stadium", "Delhi": "eef26f35",
+      "Goa": "Goa Cricket Association Academy Ground, Porvorim", "Gujarat": "dea6641b", "Haryana": "Chaudhry Bansi Lal Cricket Stadium",
+      "Himachal Pradesh": "Himachal Pradesh Cricket Association Stadium", "Hyderabad": "5094a793",
+      "Jammu and Kashmir": "Sher-i-Kashmir Stadium, Srinagar", "Jharkhand": "cc5717a5", "Karnataka": "351ac0b1",
+      "Kerala": "a5199fe6", "Madhya Pradesh": "354f95b9", "Maharashtra": "Maharashtra Cricket Association Stadium",
+      "Manipur": "Luwangpokpa Cricket Stadium, Imphal", "Meghalaya": "Meghalaya Cricket Association Ground, Shillong",
+      "Mizoram": "Mizoram Cricket Association Ground, Aizawl", "Mumbai": "9e236baa", "Nagaland": "Nagaland Cricket Association Stadium, Sovima",
+      "Odisha": "6cbe6b49", "Puducherry": "Siechem Stadium, Puducherry", "Punjab": "f4fe4119", "Railways": "Karnail Singh Stadium, Delhi",
+      "Rajasthan": "5a985b66", "Saurashtra": "Saurashtra Cricket Association Stadium", "Services": "Airforce Complex ground",
+      "Sikkim": "Mining Cricket Stadium, Rangpo", "Tamil Nadu": "6b0a6071", "Tripura": "Maharaja Bir Bikram College Stadium, Agartala",
+      "Uttar Pradesh": "9dd68e5f", "Uttarakhand": "Abhimanyu Cricket Academy", "Vidarbha": "a0fc5764"
+    },
+    "pakistan": {
+      "Faisalabad": "Iqbal Stadium, Faisalabad", "Karachi Blues": "70795294", "Karachi Whites": "Southend Club Cricket Stadium, Karachi",
+      "Lahore Blues": "4666efc5", "Lahore Whites": "LCCA Ground, Lahore", "Multan": "c3607be2",
+      "Peshawar": "Imran Khan Cricket Stadium, Peshawar", "Rawalpindi": "64e8f8d7"
+    },
+    "south-africa": {
+      "Boland": "05ceed33", "Dolphins": "25b64fb5", "Knights": "405a8927", "Lions": "fcc90eb2", "North West": "80fc5774",
+      "Titans": "3dc422fc", "Warriors": "e8345861", "Western Province": "a899c2b7"
+    },
+    "new-zealand": {
+      "Auckland Aces": "3d631e0e", "Canterbury": "7152cefb", "Central Stags": "189d0732", "Northern Districts": "a1d67071",
+      "Otago Volts": "d9627581", "Wellington Firebirds": "993ce27b"
+    },
+    "sri-lanka": {
+      "Ace Capital Cricket Club": "Ace Capital Cricket Club Ground", "Badureliya Sports Club": "Surrey Village",
+      "Bloomfield Cricket and Athletic Club": "Bloomfield Cricket and Athletic Club Ground", "Burgher Recreation Club": "Burgher Recreation Club Ground",
+      "Chilaw Marians Cricket Club": "FTZ Sports Complex (Board of Investment)", "Colombo Cricket Club": "7b17a134",
+      "Colts Cricket Club": "Colts Cricket Club Ground", "Kandy Customs Cricket Club": "Kandy Customs Cricket Club Ground",
+      "Kurunegala Youth Cricket Club": "Welagedara Stadium", "Moors Sports Club": "Moors Sports Club Ground",
+      "Negombo Cricket Club": "Negombo Cricket Club Ground", "Nondescripts Cricket Club": "Nondescripts Cricket Club Ground",
+      "Nugegoda Sports Welfare Club": "Nugegoda Sports Welfare Club Ground", "Panadura Sports Club": "Panadura Esplanade",
+      "Police Sports Club": "Police Park Ground", "Ragama Cricket Club": "Ragama Cricket Club Ground",
+      "Sinhalese Sports Club": "eadbad25", "Tamil Union Cricket and Athletic Club": "163af78d"
+    },
+    "west-indies": {
+      "Barbados": "d2a4ff70", "Guyana": "01a4fdb1", "Jamaica": "9a7cfff8", "Leeward Islands": "a1af6c3f",
+      "Trinidad and Tobago": "d2fdb0fb", "Windward Islands": "441641a6"
+    },
+    "bangladesh": {
+      "Barishal": "Barishal Divisional Stadium", "Chattogram": "425055d2", "Dhaka": "a167b335", "Dhaka Metropolis": "BKSP Ground, Savar",
+      "Khulna": "044842ae", "Rajshahi": "Shaheed Kamaruzzaman Stadium, Rajshahi", "Rangpur": "Rangpur Cricket Garden",
+      "Sylhet": "Sylhet International Cricket Stadium"
+    },
+    "afghanistan": {
+      "Amo Region": "Amo Region Cricket Ground", "Band-e-Amir Region": "Kabul International Cricket Stadium",
+      "Boost Region": "Kandahar International Cricket Stadium", "Mis Ainak Region": "Khost Cricket Stadium",
+      "Speen Ghar Region": "Ghazi Amanullah Khan International Cricket Stadium, Jalalabad"
+    },
+    "ireland": {
+      "Leinster Lightning": "Pembroke Cricket Club", "Munster Reds": "Mardyke", "North-West Warriors": "Bready Cricket Club",
+      "Northern Knights": "Civil Service Cricket Club"
+    },
+    "zimbabwe": {
+      "Mashonaland Eagles": "586b8dfc", "Matabeleland Tuskers": "81137e75", "Mid West Rhinos": "Kwekwe Sports Club",
+      "Mountaineers": "Mutare Sports Club", "Southern Rocks": "Masvingo Sports Club"
+    }
+  },
+  "franchises": {
+    "bbl-adelaide-strikers": "ca92c7ab", "bbl-brisbane-heat": "89068030", "bbl-hobart-hurricanes": "783a2b83",
+    "bbl-melbourne-renegades": "477f1ae2", "bbl-melbourne-stars": "291a7a33", "bbl-perth-scorchers": "Perth Stadium",
+    "bbl-sydney-sixers": "3198489d", "bbl-sydney-thunder": "df3f7f6e",
+    "bpl-chattogram-royals": "425055d2", "bpl-dhaka-capitals": "a167b335", "bpl-noakhali-express": "a167b335",
+    "bpl-rajshahi-warriors": "Shaheed Kamaruzzaman Stadium, Rajshahi", "bpl-rangpur-riders": "Rangpur Cricket Garden",
+    "bpl-sylhet-titans": "Sylhet International Cricket Stadium",
+    "cpl-antigua-and-barbuda-falcons": "a1af6c3f", "cpl-barbados-tridents": "d2a4ff70", "cpl-guyana-amazon-warriors": "01a4fdb1",
+    "cpl-jamaica-kingsmen": "9a7cfff8", "cpl-st-kitts-and-nevis-patriots": "ada144d6", "cpl-st-lucia-kings": "441641a6",
+    "cpl-trinbago-knight-riders": "Brian Lara Stadium",
+    "etpl-amsterdam-flames": "VRA Ground", "etpl-belfast-wolves": "Civil Service Cricket Club", "etpl-dublin-guardians": "a656b2cd",
+    "etpl-edinburgh-castle-rockers": "Grange Cricket Club Ground", "etpl-glasgow-cosmic": {"name": "Titwood, Glasgow", "country": "Scotland"}, "etpl-rotterdam-dockers": "Hazelaarweg",
+    "hundred-birmingham-phoenix": "6b2f7c19", "hundred-london-spirit": "c6e9ea3f", "hundred-mi-london": "b97da5c8",
+    "hundred-manchester-super-giants": "2a20f4bc", "hundred-southern-brave": "0443d94f", "hundred-sunrisers-leeds": "7e0fa9a4",
+    "hundred-trent-rockets": "93304ba7", "hundred-welsh-fire": "9eecb9ce",
+    "il20-abu-dhabi-knight-riders": "12c104c1", "il20-desert-vipers": "a48e1e3a", "il20-dubai-capitals": "a48e1e3a",
+    "il20-gulf-giants": "a48e1e3a", "il20-mi-emirates": "12c104c1", "il20-sharjah-warriorz": "2fa1bb17",
+    "ipl-chennai-super-kings": "6b0a6071", "ipl-delhi-capitals": "eef26f35", "ipl-gujarat-titans": "dea6641b",
+    "ipl-kolkata-knight-riders": "672f066b", "ipl-lucknow-super-giants": "ed4e4230", "ipl-mumbai-indians": "9e236baa",
+    "ipl-punjab-kings": "98010cd2", "ipl-rajasthan-royals": "5a985b66", "ipl-royal-challengers-bengaluru": "351ac0b1",
+    "ipl-sunrisers-hyderabad": "5094a793",
+    "lpl-colombo-kaps": "146a8a08", "lpl-dambulla-sixers": "4bacac99", "lpl-galle-gallants": "2e3b883d",
+    "lpl-jaffna-kings": "Mahinda Rajapaksa International Cricket Stadium", "lpl-kandy-royals": "b7eee9e3",
+    "mlc-los-angeles-knight-riders": "Knight Riders Cricket Ground", "mlc-mi-new-york": "Nassau County International Cricket Stadium, New York",
+    "mlc-san-francisco-unicorns": "Oakland Coliseum", "mlc-seattle-orcas": "Marymoor Park, Redmond",
+    "mlc-texas-super-kings": "aeb7f2e0", "mlc-washington-freedom": "Church Street Park",
+    "npl-biratnagar-kings": "Tribhuvan University International Cricket Ground", "npl-chitwan-rhinos": "Tribhuvan University International Cricket Ground",
+    "npl-janakpur-bolts": "Tribhuvan University International Cricket Ground", "npl-karnali-yaks": "Tribhuvan University International Cricket Ground",
+    "npl-kathmandu-gorkhas": "Tribhuvan University International Cricket Ground", "npl-lumbini-lions": "Tribhuvan University International Cricket Ground",
+    "npl-pokhara-avengers": "Tribhuvan University International Cricket Ground", "npl-sudur-paschim-royals": "Tribhuvan University International Cricket Ground",
+    "psl-hyderabad-kingsmen": "Niaz Stadium, Hyderabad", "psl-islamabad-united": "64e8f8d7", "psl-karachi-kings": "70795294",
+    "psl-lahore-qalandars": "4666efc5", "psl-multan-sultans": "c3607be2", "psl-peshawar-zalmi": "Imran Khan Cricket Stadium, Peshawar",
+    "psl-quetta-gladiators": "Bugti Stadium, Quetta", "psl-rawalpindiz": "64e8f8d7",
+    "sa20-durban-s-super-giants": "25b64fb5", "sa20-joburg-super-kings": "fcc90eb2", "sa20-mi-cape-town": "a899c2b7",
+    "sa20-paarl-royals": "05ceed33", "sa20-pretoria-capitals": "3dc422fc", "sa20-sunrisers-eastern-cape": "e8345861"
+  }
+}

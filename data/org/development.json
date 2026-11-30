@@ -1,0 +1,49 @@
+{
+  "_doc": "Building a domestic game and full membership (engine/org/development.py). A board without a domestic game in the real world (the associates) can set one up, one competition at a time: it pays the influence up front and the money in weekly instalments over the project's weeks; when the work is done the clubs exist and the competition starts with the next calendar year. Clubs are added or removed by motion in the board's domestic body (rule clubs), and a club's new squad is generated. Full membership (Test status) is an ICC motion (membership.<board>) for an associate that runs a first-class competition.",
+
+  "found": {
+    "t20": {"label": "Domestic T20 competition", "base_cost": 300000, "cost_per_club": 120000, "influence": 20, "weeks": 26},
+    "la":  {"label": "Domestic one-day (List A) competition", "base_cost": 300000, "cost_per_club": 150000, "influence": 25, "weeks": 30},
+    "fc":  {"label": "First-class competition", "base_cost": 600000, "cost_per_club": 300000, "influence": 40, "weeks": 40}
+  },
+  "_found": "cost (USD) = (base_cost + cost_per_club x clubs for the first competition; a further competition for the same clubs costs base_cost only) x the board's club scale (economy.json domestic: Nepal about a quarter, Italy a twentieth). influence is paid when the work starts; the money is paid weekly over weeks.",
+  "new_game": {"clubs": [4, 8], "default_clubs": 6, "squad_size": 16, "level": 0.22, "max_matches": {"t20": 10, "la": 8, "fc": 6}},
+  "_new_game": "a new domestic game: clubs (min, max), professional contracts per club, the domestic level (development exposure: Ireland 0.30, international 1), and matches a club per season (a double round robin, at most max_matches). Its competitions' windows split the board's home season: first-class through it, List A in the first half, T20 in the second.",
+
+  "club_names": {
+    "england": ["Berkshire", "Buckinghamshire", "Cheshire", "Cornwall", "Cumbria", "Devon", "Dorset", "Herefordshire", "Lincolnshire", "Norfolk", "Northumberland", "Oxfordshire", "Shropshire", "Staffordshire", "Suffolk", "Wiltshire"],
+    "australia": ["ACT Comets", "Northern Territory", "Gold Coast", "Newcastle", "Geelong", "Cairns"],
+    "india": ["Ladakh", "Mumbai Suburban", "Pune", "Lucknow", "Indore", "Jaipur", "Ahmedabad", "Bengaluru"],
+    "pakistan": ["Islamabad", "Quetta", "Sialkot", "Hyderabad (Pakistan)", "Abbottabad", "Bahawalpur", "Sargodha", "Larkana"],
+    "south-africa": ["Easterns", "Northern Cape", "Free State", "Border", "KwaZulu-Natal Inland", "Limpopo", "Mpumalanga", "South Western Districts"],
+    "new-zealand": ["Hawke's Bay", "Manawatu", "Southland", "Bay of Plenty", "Taranaki", "Nelson"],
+    "sri-lanka": ["Saracens Sports Club", "Sebastianites Cricket Club", "Kalutara Town Club", "Lankan Cricket Club", "Galle Cricket Club", "Matara Sports Club", "Sri Lanka Air Force Sports Club", "Sri Lanka Army Sports Club"],
+    "west-indies": ["Combined Campuses and Colleges", "West Indies Academy", "Bermuda", "Cayman Islands", "St Kitts and Nevis", "Antigua and Barbuda"],
+    "bangladesh": ["Mymensingh", "Cumilla", "Bogura", "Faridpur", "Narayanganj", "Gazipur"],
+    "afghanistan": ["Hindukush", "Pamir", "Kabul", "Kandahar", "Herat", "Nangarhar"],
+    "ireland": ["Connacht", "Dublin", "Ulster Country", "Cork", "Galway", "Limerick"],
+    "zimbabwe": ["Masvingo", "Harare Metropolitan", "Bulawayo", "Manicaland", "Midlands", "Mashonaland Central"],
+    "netherlands": ["VRA Amsterdam", "Excelsior '20", "HCC Den Haag", "Voorburg", "VOC Rotterdam", "Quick Haag", "Punjab Rotterdam", "Hermes DVS"],
+    "scotland": ["Eastern Knights", "Western Warriors", "Northern Lightning", "Highland Hurricanes", "Southern Sharks", "Grange", "Carlton", "Clydesdale"],
+    "namibia": ["Windhoek", "Walvis Bay", "Swakopmund", "Oshakati", "Rehoboth", "Keetmanshoop", "Otjiwarongo", "Luderitz"],
+    "nepal": ["Koshi Province", "Madhesh Province", "Bagmati Province", "Gandaki Province", "Lumbini Province", "Karnali Province", "Sudurpaschim Province", "Tribhuwan Army Club"],
+    "uae": ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Ras Al Khaimah", "Fujairah", "Umm Al Quwain", "Al Ain"],
+    "usa": ["New York", "Los Angeles", "Texas", "Washington", "Seattle", "San Francisco", "Atlanta", "Chicago"],
+    "oman": ["Muscat", "Sohar", "Salalah", "Nizwa", "Sur", "Ibri", "Barka", "Buraimi"],
+    "canada": ["Ontario", "British Columbia", "Alberta", "Quebec", "Manitoba", "Nova Scotia", "Saskatchewan", "Toronto"],
+    "italy": ["Rome", "Milan", "Bologna", "Venice", "Turin", "Florence", "Naples", "Brescia"],
+    "papua-new-guinea": ["Port Moresby", "Lae", "Hanuabada", "Mount Hagen", "Madang", "Kokopo", "Goroka", "Alotau"],
+    "uganda": ["Kampala", "Entebbe", "Jinja", "Mbale", "Gulu", "Mbarara", "Lugogo", "Wanderers"]
+  },
+  "_club_names": "names for clubs a board adds or founds, in order (then '<country> XI <n>'). Edit freely.",
+
+  "full_member": {
+    "results": 2.2, "results_bar": 0.35, "commercial": 0.4, "commercial_bar": 0.3, "readiness": 0.8,
+    "full_member_bias": -0.15, "associate_bias": 0.1, "region": 0.05, "votes": 1.5,
+    "window_years": 4, "prior_matches": 6, "prior_share": 0.1, "fc_seasons": 3, "icc_share": 0.028
+  },
+  "_full_member": "how each ICC member weighs an associate's case for Test status, as Ireland and Afghanistan (2017), Bangladesh (2000) and Zimbabwe (1992) were judged: mostly results, u = results x (results score - results_bar) + commercial x (commercial score - commercial_bar) + readiness x (readiness - 0.5), the full members a little wary of sharing (full_member_bias), the associates for it (associate_bias), the same region a little for it. results score: half its ranking in its main format (ODI, else T20I; 1 = top), half its win share against full members over the last window_years (shrunk towards prior_share by prior_matches). commercial: commercial power / 30 (at most 1). readiness: half the first-class seasons it has run (out of fc_seasons), a third its clubs' facilities, a fifth whether its books are in the black. A new full member gets votes at the ICC, plays Tests, ODIs and T20Is, takes icc_share of the ICC's distribution (Afghanistan's under the 2024-27 model; an associate gets a few tenths of a percent) and is outside the WTC like Ireland, Afghanistan and Zimbabwe.",
+
+  "ai": {"found_chance": 0.25, "cash_cover": 2.0, "membership_support": 0.4},
+  "_ai": "each season an AI associate may start its next competition (T20, then List A, then first-class) with found_chance when its cash covers cash_cover x the cost and it has the influence; an eligible AI associate raises its own full-membership motion when it expects at least membership_support of the ICC's vote."
+}

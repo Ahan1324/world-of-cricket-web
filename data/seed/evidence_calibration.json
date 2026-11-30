@@ -1,0 +1,411 @@
+{
+ "_doc": "\nCalibrate in-game evidence against the simulator's own truth -> data/seed/evidence_calibration.json\n\nEach match draws every player's skills from his estimate, and the draws are recorded, so a simulated season\nshows exactly how the ingestion-style measurement of simulated balls relates to the skill that produced them\n(the mean of his draws in that format that season). Per skill x format, a weighted fit (weights 1 / variance) of\n  obs - truth = offset + slope (truth - level) + opp (ease - opp_mean)\nease being how easy his opposition was (evidence.opposition; the slope is kept at 0 for batting's headline\nability, which the ball model does not play from: NOT_PLAYED), and\n  inflation mean(residual^2 / variance)    variances multiplied by it (if > 1)\nevidence.calibrate inverts it, so the scouts' estimates are neither pushed up / down systematically, nor\nstretched at the top (a positive slope compounds: he plays the next season at the flattered rating), nor\nflattered by weak opposition, nor over-confident. Needed where the ingestion's measure is on a different scale\nfrom what the ball model realises (e.g. CVAP-based white-ball phase skills vs attack + control).\n\nThe measure runs from the start world (or --world, several to pool a wider range of levels) to the week before\nthe season ends, against the raw (uncalibrated) evidence.\n\n    python tools/calibrate_evidence.py [--world saves/x.json.gz ...] [--seasons 1]\n",
+ "calibration": {
+  "ability": {
+   "odi": {
+    "offset": 0.0985,
+    "slope": 0.0,
+    "level": -0.2871,
+    "opp": 0.077,
+    "opp_mean": 3.7397,
+    "inflation": 1.0,
+    "n": 3118
+   },
+   "t20": {
+    "offset": 0.0619,
+    "slope": 0.0,
+    "level": -0.1698,
+    "opp": -0.009,
+    "opp_mean": 3.3947,
+    "inflation": 1.0,
+    "n": 2459
+   },
+   "test": {
+    "offset": -0.1292,
+    "slope": 0.0,
+    "level": -0.3505,
+    "opp": 0.2693,
+    "opp_mean": 3.7269,
+    "inflation": 1.0,
+    "n": 2965
+   }
+  },
+  "attack": {
+   "odi": {
+    "offset": -0.0996,
+    "slope": 0.3784,
+    "level": -0.3555,
+    "opp": -0.2947,
+    "opp_mean": -3.3801,
+    "inflation": 1.441,
+    "n": 1771
+   },
+   "t20": {
+    "offset": -0.1061,
+    "slope": 0.435,
+    "level": -0.3053,
+    "opp": -0.1514,
+    "opp_mean": -2.6361,
+    "inflation": 1.394,
+    "n": 1710
+   },
+   "test": {
+    "offset": -0.0804,
+    "slope": 0.1802,
+    "level": -0.336,
+    "opp": -0.0759,
+    "opp_mean": -3.5038,
+    "inflation": 1.687,
+    "n": 1361
+   }
+  },
+  "control": {
+   "odi": {
+    "offset": 0.003,
+    "slope": 0.1049,
+    "level": -0.1637,
+    "opp": -0.017,
+    "opp_mean": -3.4103,
+    "inflation": 1.0,
+    "n": 1771
+   },
+   "t20": {
+    "offset": 0.0249,
+    "slope": 0.1496,
+    "level": -0.1776,
+    "opp": -0.009,
+    "opp_mean": -2.6671,
+    "inflation": 1.0,
+    "n": 1710
+   },
+   "test": {
+    "offset": -0.0618,
+    "slope": 0.0,
+    "level": -0.1134,
+    "opp": -0.0913,
+    "opp_mean": -3.5325,
+    "inflation": 1.0,
+    "n": 1361
+   }
+  },
+  "defense": {
+   "odi": {
+    "offset": 0.1658,
+    "slope": 0.0,
+    "level": -0.2664,
+    "opp": 0.2855,
+    "opp_mean": 3.7925,
+    "inflation": 1.0,
+    "n": 3118
+   },
+   "t20": {
+    "offset": 0.118,
+    "slope": 0.3603,
+    "level": -0.1996,
+    "opp": -0.044,
+    "opp_mean": 3.422,
+    "inflation": 1.0,
+    "n": 2459
+   },
+   "test": {
+    "offset": 0.0957,
+    "slope": 0.0,
+    "level": -0.237,
+    "opp": 0.3092,
+    "opp_mean": 3.7389,
+    "inflation": 1.0,
+    "n": 2965
+   }
+  },
+  "fitness": {
+   "odi": {
+    "offset": 0.1496,
+    "slope": 0.0,
+    "level": -0.0317,
+    "opp": -0.2542,
+    "opp_mean": -3.3814,
+    "inflation": 1.0,
+    "n": 94
+   },
+   "t20": {
+    "offset": 0.2043,
+    "slope": 0.0,
+    "level": -0.0632,
+    "opp": 0.0759,
+    "opp_mean": -2.6116,
+    "inflation": 1.0,
+    "n": 206
+   },
+   "test": {
+    "offset": -0.3142,
+    "slope": 0.0,
+    "level": -0.0057,
+    "opp": -0.2806,
+    "opp_mean": -3.4915,
+    "inflation": 1.368,
+    "n": 1206
+   }
+  },
+  "new_ball": {
+   "odi": {
+    "offset": 0.2013,
+    "slope": 0.4186,
+    "level": -0.2146,
+    "opp": 0.3476,
+    "opp_mean": 3.8558,
+    "inflation": 1.0,
+    "n": 590
+   },
+   "t20": {
+    "offset": 0.155,
+    "slope": 0.0951,
+    "level": -0.1615,
+    "opp": 0.0294,
+    "opp_mean": 3.468,
+    "inflation": 1.0,
+    "n": 404
+   },
+   "test": {
+    "offset": 0.2924,
+    "slope": 1.0,
+    "level": -0.3533,
+    "opp": 0.6104,
+    "opp_mean": 3.7821,
+    "inflation": 1.133,
+    "n": 651
+   }
+  },
+  "phase_death": {
+   "odi": {
+    "offset": -0.3005,
+    "slope": 0.0,
+    "level": -0.2961,
+    "opp": -0.4828,
+    "opp_mean": -3.3178,
+    "inflation": 1.369,
+    "n": 912
+   },
+   "t20": {
+    "offset": -0.2659,
+    "slope": 0.7342,
+    "level": -0.2623,
+    "opp": -0.6851,
+    "opp_mean": -2.5583,
+    "inflation": 1.546,
+    "n": 631
+   },
+   "test": {
+    "offset": -0.243,
+    "slope": 0.1178,
+    "level": -0.2836,
+    "opp": -0.7863,
+    "opp_mean": -3.4998,
+    "inflation": 1.705,
+    "n": 865
+   }
+  },
+  "phase_mid": {
+   "odi": {
+    "offset": -0.3934,
+    "slope": 0.666,
+    "level": -0.2685,
+    "opp": -0.3342,
+    "opp_mean": -3.4065,
+    "inflation": 1.465,
+    "n": 1662
+   },
+   "t20": {
+    "offset": -0.3924,
+    "slope": 0.9067,
+    "level": -0.2246,
+    "opp": -0.3457,
+    "opp_mean": -2.6893,
+    "inflation": 1.497,
+    "n": 1385
+   },
+   "test": {
+    "offset": -0.3788,
+    "slope": 0.299,
+    "level": -0.2001,
+    "opp": -0.4618,
+    "opp_mean": -3.5309,
+    "inflation": 1.584,
+    "n": 923
+   }
+  },
+  "phase_pp": {
+   "odi": {
+    "offset": -0.4857,
+    "slope": 0.0,
+    "level": -0.207,
+    "opp": -0.6638,
+    "opp_mean": -3.4148,
+    "inflation": 1.318,
+    "n": 919
+   },
+   "t20": {
+    "offset": -0.4015,
+    "slope": 0.0718,
+    "level": -0.1499,
+    "opp": -0.2762,
+    "opp_mean": -2.6404,
+    "inflation": 1.492,
+    "n": 956
+   },
+   "test": {
+    "offset": -0.241,
+    "slope": 0.6129,
+    "level": -0.2556,
+    "opp": -0.3971,
+    "opp_mean": -3.5221,
+    "inflation": 1.456,
+    "n": 816
+   }
+  },
+  "power": {
+   "odi": {
+    "offset": -0.0399,
+    "slope": 0.4662,
+    "level": -0.3178,
+    "opp": 0.4114,
+    "opp_mean": 3.8557,
+    "inflation": 2.543,
+    "n": 3118
+   },
+   "t20": {
+    "offset": -0.0687,
+    "slope": 0.4182,
+    "level": -0.1891,
+    "opp": 0.3205,
+    "opp_mean": 3.4573,
+    "inflation": 1.896,
+    "n": 2459
+   },
+   "test": {
+    "offset": -0.0112,
+    "slope": 0.24,
+    "level": -0.2553,
+    "opp": 0.0628,
+    "opp_mean": 3.7706,
+    "inflation": 1.181,
+    "n": 2965
+   }
+  },
+  "rotation": {
+   "odi": {
+    "offset": 0.0704,
+    "slope": 0.0,
+    "level": -0.1251,
+    "opp": -0.0069,
+    "opp_mean": 3.8235,
+    "inflation": 1.047,
+    "n": 3118
+   },
+   "t20": {
+    "offset": 0.0156,
+    "slope": 0.2667,
+    "level": 0.0079,
+    "opp": -0.02,
+    "opp_mean": 3.4411,
+    "inflation": 1.239,
+    "n": 2459
+   },
+   "test": {
+    "offset": 0.1103,
+    "slope": 0.0,
+    "level": -0.1418,
+    "opp": -0.0108,
+    "opp_mean": 3.7441,
+    "inflation": 1.836,
+    "n": 2965
+   }
+  },
+  "tempo": {
+   "odi": {
+    "offset": 0.0108,
+    "slope": 0.2045,
+    "level": -0.1787,
+    "opp": 0.099,
+    "opp_mean": 3.8316,
+    "inflation": 1.076,
+    "n": 3118
+   },
+   "t20": {
+    "offset": -0.0054,
+    "slope": 0.1324,
+    "level": -0.1119,
+    "opp": 0.08,
+    "opp_mean": 3.4436,
+    "inflation": 1.0,
+    "n": 2459
+   },
+   "test": {
+    "offset": 0.0201,
+    "slope": 0.0,
+    "level": -0.2233,
+    "opp": 0.0184,
+    "opp_mean": 3.7535,
+    "inflation": 1.241,
+    "n": 2965
+   }
+  },
+  "vs_pace": {
+   "odi": {
+    "offset": 0.1234,
+    "slope": 0.2257,
+    "level": -0.2691,
+    "opp": 0.1092,
+    "opp_mean": 3.7776,
+    "inflation": 1.0,
+    "n": 2415
+   },
+   "t20": {
+    "offset": 0.0541,
+    "slope": 0.0,
+    "level": -0.1429,
+    "opp": 0.0147,
+    "opp_mean": 3.4146,
+    "inflation": 1.0,
+    "n": 1842
+   },
+   "test": {
+    "offset": -0.0006,
+    "slope": 0.438,
+    "level": -0.2889,
+    "opp": 0.4724,
+    "opp_mean": 3.7335,
+    "inflation": 1.0,
+    "n": 1704
+   }
+  },
+  "vs_spin": {
+   "odi": {
+    "offset": 0.0418,
+    "slope": 0.2249,
+    "level": -0.2606,
+    "opp": -0.0086,
+    "opp_mean": 3.7845,
+    "inflation": 1.0,
+    "n": 2137
+   },
+   "t20": {
+    "offset": 0.0663,
+    "slope": 0.0109,
+    "level": -0.1605,
+    "opp": -0.0222,
+    "opp_mean": 3.4312,
+    "inflation": 1.0,
+    "n": 1385
+   },
+   "test": {
+    "offset": 0.0944,
+    "slope": 0.6044,
+    "level": -0.3477,
+    "opp": 0.1024,
+    "opp_mean": 3.7586,
+    "inflation": 1.0,
+    "n": 2161
+   }
+  }
+ }
+}

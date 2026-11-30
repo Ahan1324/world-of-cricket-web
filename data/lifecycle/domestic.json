@@ -1,0 +1,606 @@
+{
+ "_doc": "Domestic structure per board. clubs: domestic sides (first-class / List A / domestic T20). matches: a club's matches per season in each domestic format (0 = no such competition; e.g. Australia's T20 is the BBL franchise league). cricsheet_comps / summary_codes: where existing players' clubs are read from. squad_size: players a club keeps registered; intake fills vacancies. level: development exposure weight of a full season here (international = 1). cricsheet_comps are competition labels from competitions.py (the raw-data manifest); club_aliases maps team names used there (old or sponsor names) to the club. windows: the calendar weeks each competition runs in, [first, last] (wrapping over the new year when first > last: an edition then ends in the next calendar year); fixtures skip the weeks of the board's own franchise league unless that leaves too few. founded: competitions a board set up in the game (engine/org/development.py).",
+ "england": {
+  "clubs": [
+   "Derbyshire",
+   "Durham",
+   "Essex",
+   "Glamorgan",
+   "Gloucestershire",
+   "Hampshire",
+   "Kent",
+   "Lancashire",
+   "Leicestershire",
+   "Middlesex",
+   "Northamptonshire",
+   "Nottinghamshire",
+   "Somerset",
+   "Surrey",
+   "Sussex",
+   "Warwickshire",
+   "Worcestershire",
+   "Yorkshire"
+  ],
+  "matches": {
+   "fc": 14,
+   "la": 8,
+   "t20": 14
+  },
+  "squad_size": 22,
+  "cricsheet_comps": [
+   "County",
+   "County OD",
+   "Blast"
+  ],
+  "level": 0.47,
+  "club_aliases": {
+   "Birmingham Bears": "Warwickshire"
+  },
+  "windows": {
+   "fc": [
+    14,
+    39
+   ],
+   "la": [
+    30,
+    37
+   ],
+   "t20": [
+    21,
+    38
+   ]
+  }
+ },
+ "australia": {
+  "clubs": [
+   "New South Wales",
+   "Queensland",
+   "South Australia",
+   "Tasmania",
+   "Victoria",
+   "Western Australia"
+  ],
+  "matches": {
+   "fc": 10,
+   "la": 7,
+   "t20": 0
+  },
+  "squad_size": 24,
+  "cricsheet_comps": [
+   "Shield",
+   "Australia OD"
+  ],
+  "level": 0.5,
+  "windows": {
+   "fc": [
+    40,
+    12
+   ],
+   "la": [
+    38,
+    9
+   ],
+   "t20": [
+    45,
+    4
+   ]
+  }
+ },
+ "india": {
+  "clubs": [
+   "Andhra",
+   "Arunachal Pradesh",
+   "Assam",
+   "Baroda",
+   "Bengal",
+   "Bihar",
+   "Chandigarh",
+   "Chhattisgarh",
+   "Delhi",
+   "Goa",
+   "Gujarat",
+   "Haryana",
+   "Himachal Pradesh",
+   "Hyderabad",
+   "Jammu and Kashmir",
+   "Jharkhand",
+   "Karnataka",
+   "Kerala",
+   "Madhya Pradesh",
+   "Maharashtra",
+   "Manipur",
+   "Meghalaya",
+   "Mizoram",
+   "Mumbai",
+   "Nagaland",
+   "Odisha",
+   "Puducherry",
+   "Punjab",
+   "Railways",
+   "Rajasthan",
+   "Saurashtra",
+   "Services",
+   "Sikkim",
+   "Tamil Nadu",
+   "Tripura",
+   "Uttar Pradesh",
+   "Uttarakhand",
+   "Vidarbha"
+  ],
+  "summary_codes": {
+   "AP": "Andhra",
+   "ARP": "Arunachal Pradesh",
+   "ASSAM": "Assam",
+   "BENG": "Bengal",
+   "BIHAR": "Bihar",
+   "BRODA": "Baroda",
+   "CGR": "Chhattisgarh",
+   "CHD": "Chandigarh",
+   "DELHI": "Delhi",
+   "GOA": "Goa",
+   "GUJ": "Gujarat",
+   "HP": "Himachal Pradesh",
+   "HRYNA": "Haryana",
+   "HYD": "Hyderabad",
+   "J & K": "Jammu and Kashmir",
+   "JHK": "Jharkhand",
+   "KER": "Kerala",
+   "KNTKA": "Karnataka",
+   "MAHA": "Maharashtra",
+   "MEGHA": "Meghalaya",
+   "MIZO": "Mizoram",
+   "MNPR": "Manipur",
+   "MP": "Madhya Pradesh",
+   "MUM": "Mumbai",
+   "NAGA": "Nagaland",
+   "ODSA": "Odisha",
+   "PNJB": "Punjab",
+   "PONDI": "Puducherry",
+   "RAJ": "Rajasthan",
+   "RLYS": "Railways",
+   "SAU": "Saurashtra",
+   "SIKM": "Sikkim",
+   "SVCS": "Services",
+   "TN": "Tamil Nadu",
+   "TPURA": "Tripura",
+   "UP": "Uttar Pradesh",
+   "UTK": "Uttarakhand",
+   "VIDAR": "Vidarbha"
+  },
+  "matches": {
+   "fc": 7,
+   "la": 7,
+   "t20": 7
+  },
+  "squad_size": 20,
+  "level": 0.42,
+  "cricsheet_comps": [
+   "SMAT"
+  ],
+  "club_aliases": {
+   "Himachal": "Himachal Pradesh",
+   "Hyderabad (India)": "Hyderabad",
+   "Jammu & Kashmir": "Jammu and Kashmir"
+  },
+  "windows": {
+   "fc": [
+    41,
+    11
+   ],
+   "la": [
+    50,
+    2
+   ],
+   "t20": [
+    45,
+    50
+   ]
+  }
+ },
+ "pakistan": {
+  "clubs": [
+   "Faisalabad",
+   "Karachi Blues",
+   "Karachi Whites",
+   "Lahore Blues",
+   "Lahore Whites",
+   "Multan",
+   "Peshawar",
+   "Rawalpindi"
+  ],
+  "matches": {
+   "fc": 7,
+   "la": 7,
+   "t20": 7
+  },
+  "squad_size": 20,
+  "level": 0.4,
+  "windows": {
+   "fc": [
+    41,
+    51
+   ],
+   "la": [
+    1,
+    6
+   ],
+   "t20": [
+    36,
+    40
+   ]
+  },
+  "summary_codes": {
+   "FSLB": "Faisalabad",
+   "KRBLS": "Karachi Blues",
+   "KRWTS": "Karachi Whites",
+   "LAHB": "Lahore Blues",
+   "LAHW": "Lahore Whites",
+   "MUL": "Multan",
+   "PESH": "Peshawar",
+   "RWP": "Rawalpindi",
+   "PINDI": "Rawalpindi",
+   "KARW": "Karachi Whites"
+  }
+ },
+ "south-africa": {
+  "clubs": [
+   "Boland",
+   "Dolphins",
+   "Knights",
+   "Lions",
+   "North West",
+   "Titans",
+   "Warriors",
+   "Western Province"
+  ],
+  "matches": {
+   "fc": 7,
+   "la": 7,
+   "t20": 7
+  },
+  "squad_size": 20,
+  "level": 0.42,
+  "cricsheet_comps": [
+   "CSA T20"
+  ],
+  "club_aliases": {
+   "Cape Cobras": "Western Province",
+   "Impi": "Dolphins"
+  },
+  "windows": {
+   "fc": [
+    40,
+    11
+   ],
+   "la": [
+    41,
+    12
+   ],
+   "t20": [
+    37,
+    41
+   ]
+  },
+  "summary_codes": {
+   "TITNS": "Titans",
+   "WPR": "Western Province",
+   "DOLPH": "Dolphins",
+   "LIONS": "Lions",
+   "WAR": "Warriors",
+   "BOL": "Boland",
+   "NWEST": "North West",
+   "KNGHT": "Knights"
+  }
+ },
+ "new-zealand": {
+  "clubs": [
+   "Auckland Aces",
+   "Canterbury",
+   "Central Stags",
+   "Northern Districts",
+   "Otago Volts",
+   "Wellington Firebirds"
+  ],
+  "matches": {
+   "fc": 10,
+   "la": 10,
+   "t20": 10
+  },
+  "squad_size": 20,
+  "cricsheet_comps": [
+   "Plunket",
+   "SuperSmash"
+  ],
+  "level": 0.42,
+  "club_aliases": {
+   "Auckland": "Auckland Aces",
+   "Central Districts": "Central Stags",
+   "Otago": "Otago Volts",
+   "Wellington": "Wellington Firebirds"
+  },
+  "windows": {
+   "fc": [
+    42,
+    12
+   ],
+   "la": [
+    44,
+    10
+   ],
+   "t20": [
+    50,
+    4
+   ]
+  },
+  "summary_codes": {
+   "CANT": "Canterbury",
+   "AUCK": "Auckland Aces",
+   "WELL": "Wellington Firebirds",
+   "ND": "Northern Districts",
+   "OTAGO": "Otago Volts",
+   "CD": "Central Stags"
+  }
+ },
+ "sri-lanka": {
+  "clubs": [
+   "Ace Capital Cricket Club",
+   "Badureliya Sports Club",
+   "Bloomfield Cricket and Athletic Club",
+   "Burgher Recreation Club",
+   "Chilaw Marians Cricket Club",
+   "Colombo Cricket Club",
+   "Colts Cricket Club",
+   "Kandy Customs Cricket Club",
+   "Kurunegala Youth Cricket Club",
+   "Moors Sports Club",
+   "Negombo Cricket Club",
+   "Nondescripts Cricket Club",
+   "Nugegoda Sports Welfare Club",
+   "Panadura Sports Club",
+   "Police Sports Club",
+   "Ragama Cricket Club",
+   "Sinhalese Sports Club",
+   "Tamil Union Cricket and Athletic Club"
+  ],
+  "matches": {
+   "fc": 8,
+   "la": 7,
+   "t20": 5
+  },
+  "squad_size": 18,
+  "cricsheet_comps": [
+   "SL First-class",
+   "SL One-day",
+   "SL T20"
+  ],
+  "level": 0.37,
+  "windows": {
+   "fc": [
+    1,
+    14
+   ],
+   "la": [
+    24,
+    30
+   ],
+   "t20": [
+    31,
+    36
+   ]
+  },
+  "summary_codes": {
+   "NCC": "Nondescripts Cricket Club",
+   "ACCC": "Ace Capital Cricket Club",
+   "BLOOM": "Bloomfield Cricket and Athletic Club",
+   "CCC": "Colombo Cricket Club",
+   "NSWC": "Nugegoda Sports Welfare Club",
+   "Tamil": "Tamil Union Cricket and Athletic Club",
+   "BRC": "Burgher Recreation Club",
+   "CHLM": "Chilaw Marians Cricket Club",
+   "COLT": "Colts Cricket Club",
+   "PSC": "Police Sports Club",
+   "BSC": "Badureliya Sports Club",
+   "KYCC": "Kurunegala Youth Cricket Club",
+   "MOORS": "Moors Sports Club",
+   "PAN": "Panadura Sports Club",
+   "SSC": "Sinhalese Sports Club",
+   "KCCC": "Kandy Customs Cricket Club",
+   "RAG": "Ragama Cricket Club",
+   "NEGO": "Negombo Cricket Club"
+  }
+ },
+ "west-indies": {
+  "clubs": [
+   "Barbados",
+   "Guyana",
+   "Jamaica",
+   "Leeward Islands",
+   "Trinidad and Tobago",
+   "Windward Islands"
+  ],
+  "matches": {
+   "fc": 10,
+   "la": 6,
+   "t20": 0
+  },
+  "squad_size": 20,
+  "level": 0.38,
+  "windows": {
+   "fc": [
+    5,
+    20
+   ],
+   "la": [
+    43,
+    47
+   ],
+   "t20": [
+    34,
+    38
+   ]
+  },
+  "summary_codes": {
+   "BDOS": "Barbados",
+   "JAM": "Jamaica",
+   "WWD": "Windward Islands",
+   "LWD": "Leeward Islands",
+   "GUY": "Guyana",
+   "T&T": "Trinidad and Tobago"
+  }
+ },
+ "bangladesh": {
+  "clubs": [
+   "Barishal",
+   "Chattogram",
+   "Dhaka",
+   "Dhaka Metropolis",
+   "Khulna",
+   "Rajshahi",
+   "Rangpur",
+   "Sylhet"
+  ],
+  "matches": {
+   "fc": 6,
+   "la": 8,
+   "t20": 6
+  },
+  "squad_size": 20,
+  "level": 0.36,
+  "windows": {
+   "fc": [
+    41,
+    50
+   ],
+   "la": [
+    9,
+    16
+   ],
+   "t20": [
+    36,
+    40
+   ]
+  },
+  "summary_codes": {
+   "CHATT": "Chattogram",
+   "RAJ": "Rajshahi",
+   "SYL": "Sylhet",
+   "KHU": "Khulna",
+   "RAN": "Rangpur",
+   "BAR": "Barishal",
+   "DHA": "Dhaka",
+   "DHA-M": "Dhaka Metropolis"
+  }
+ },
+ "afghanistan": {
+  "clubs": [
+   "Amo Region",
+   "Band-e-Amir Region",
+   "Boost Region",
+   "Mis Ainak Region",
+   "Speen Ghar Region"
+  ],
+  "matches": {
+   "fc": 5,
+   "la": 5,
+   "t20": 5
+  },
+  "squad_size": 20,
+  "level": 0.33,
+  "windows": {
+   "fc": [
+    40,
+    48
+   ],
+   "la": [
+    34,
+    39
+   ],
+   "t20": [
+    28,
+    33
+   ]
+  },
+  "summary_codes": {
+   "AMOR": "Amo Region",
+   "BEAR": "Band-e-Amir Region",
+   "BOOST": "Boost Region",
+   "MAR": "Mis Ainak Region",
+   "SGR": "Speen Ghar Region",
+   "AMSKS": "Amo Region",
+   "BEAD": "Band-e-Amir Region",
+   "BDD": "Boost Region",
+   "MAK": "Mis Ainak Region",
+   "SGT": "Speen Ghar Region"
+  }
+ },
+ "ireland": {
+  "clubs": [
+   "Leinster Lightning",
+   "Munster Reds",
+   "North-West Warriors",
+   "Northern Knights"
+  ],
+  "matches": {
+   "fc": 0,
+   "la": 6,
+   "t20": 6
+  },
+  "squad_size": 20,
+  "cricsheet_comps": [
+   "Ireland OD",
+   "Ireland T20"
+  ],
+  "level": 0.3,
+  "windows": {
+   "fc": [
+    24,
+    36
+   ],
+   "la": [
+    18,
+    30
+   ],
+   "t20": [
+    22,
+    34
+   ]
+  }
+ },
+ "zimbabwe": {
+  "clubs": [
+   "Mashonaland Eagles",
+   "Matabeleland Tuskers",
+   "Mid West Rhinos",
+   "Mountaineers",
+   "Southern Rocks"
+  ],
+  "matches": {
+   "fc": 5,
+   "la": 5,
+   "t20": 5
+  },
+  "squad_size": 20,
+  "level": 0.32,
+  "windows": {
+   "fc": [
+    36,
+    50
+   ],
+   "la": [
+    10,
+    16
+   ],
+   "t20": [
+    18,
+    22
+   ]
+  },
+  "summary_codes": {
+   "ROCKS": "Southern Rocks",
+   "TUSK": "Matabeleland Tuskers",
+   "EAGLE": "Mashonaland Eagles",
+   "MOUNT": "Mountaineers",
+   "RHINO": "Mid West Rhinos"
+  }
+ }
+}

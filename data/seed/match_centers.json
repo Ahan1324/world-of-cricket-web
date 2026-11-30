@@ -1,0 +1,99 @@
+{
+ "center_log": {
+  "t20": {
+   "ability": -0.03316,
+   "accuracy": 0.13902,
+   "attack": -0.19054,
+   "bounce": -0.13558,
+   "control": -0.10499,
+   "defense": -0.04556,
+   "fitness": -0.06809,
+   "new_ball": -0.25139,
+   "phase_death": -0.27567,
+   "phase_mid": -0.14651,
+   "phase_pp": -0.05374,
+   "power": -0.1031,
+   "rotation": 0.05207,
+   "surface": 0.11186,
+   "swing": -0.26225,
+   "tempo": -0.05565,
+   "variation": -0.04495,
+   "vs_pace": -0.10456,
+   "vs_spin": -0.12032
+  },
+  "odi": {
+   "ability": -0.20102,
+   "accuracy": 0.24175,
+   "attack": -0.24478,
+   "bounce": -0.12096,
+   "control": -0.03802,
+   "defense": -0.19314,
+   "fitness": -0.0479,
+   "new_ball": -0.38331,
+   "phase_death": -0.34929,
+   "phase_mid": -0.15596,
+   "phase_pp": -0.10421,
+   "power": -0.306,
+   "rotation": -0.09483,
+   "surface": 0.6936,
+   "swing": -0.13634,
+   "tempo": -0.09359,
+   "variation": 0.01631,
+   "vs_pace": -0.31218,
+   "vs_spin": -0.23747
+  },
+  "test": {
+   "ability": -0.06121,
+   "accuracy": 0.2193,
+   "attack": -0.0595,
+   "bounce": -0.06655,
+   "control": 0.06914,
+   "defense": 0.01191,
+   "fitness": 0.04737,
+   "new_ball": -0.21892,
+   "phase_death": -0.29801,
+   "phase_mid": 0.08601,
+   "phase_pp": -0.17487,
+   "power": -0.09324,
+   "rotation": -0.06617,
+   "surface": 0.19049,
+   "swing": -0.17443,
+   "tempo": -0.06754,
+   "variation": -0.00553,
+   "vs_pace": -0.02421,
+   "vs_spin": -0.12624
+  }
+ },
+ "settle_norm": {
+  "t20": {
+   "out": 0.9997,
+   "run": 1.0004
+  },
+  "odi": {
+   "out": 1.0042,
+   "run": 1.0434
+  },
+  "test": {
+   "out": 1.0117,
+   "run": 1.0603
+  }
+ },
+ "phase_beta": {
+  "t20": [
+   0.4011,
+   0.3891,
+   0.288
+  ],
+  "odi": [
+   0.2902,
+   0.364,
+   0.1012
+  ],
+  "test": [
+   0.3544,
+   0.6161,
+   0.3454
+  ]
+ },
+ "source": "tools/calibrate_centers.py: ball-weighted values of the full members' international XIs in simulated matches"
+}

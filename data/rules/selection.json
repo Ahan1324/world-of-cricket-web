@@ -1,0 +1,51 @@
+{
+  "_doc": "Bowler tiers and XI composition for the AI selectors (engine/selection.py) and the captain's bowling (engine/match/tactics.py). Tiers are per skill format (t20 / odi / test), from how much a player actually bowls: real records (data/seed/bowler_tiers.json, pipeline/export_bowler_tiers.py) until the game has enough of his own matches, then the game's match log (updated at season end). A player who plays as a bowler moves up a tier when his rating supports it; players with no record get a tier from their rating and role.",
+
+  "tiers": {
+    "team_balls": {"t20": 120, "odi": 300, "test": 820},
+    "min_teammates": 8,
+    "front": {"t20": 0.15, "odi": 0.15, "test": 0.14},
+    "secondary": {"t20": 0.06, "odi": 0.06, "test": 0.05},
+    "regular": 0.6,
+    "part_share": 0.25,
+    "min_matches": 5,
+    "recent_matches": 40,
+    "rating_fallback": {"front": 55, "secondary": 42, "part": 25}
+  },
+  "_tiers": "share = balls he bowled / his side's balls in that match (team_balls when the side's are not known: fewer than min_teammates of them in the records). front: median share over the matches he played at least front (a full share of a five-man attack: 3 of 20 overs, 7.5 of 50, about 19 overs of a Test's 137). secondary: bowled in at least `regular` of his matches, with a median share at least `secondary` in the matches he bowled (bowls regularly, but not his quota). part: bowled in at least part_share of his matches. Otherwise none. Measured over his last recent_matches matches in that format family (Test + first-class, ODI + List A, T20I + T20), with at least min_matches. Role: a player who plays as a bowler (bowling rating at least his batting rating) moves from secondary to front if his bowling rating is at least rating_fallback.front, from part to secondary if at least rating_fallback.secondary. No record: a bowler by rating_fallback on his bowling rating; a batter who bowls is at most secondary.",
+
+  "attack": {
+    "min_pace": {"limited": 2, "test": 3, "test_turner": 2},
+    "spin": {
+      "limited": {"green": [0, 1, 2], "neutral": [1, 2, 3], "turner": [2, 2, 3], "big_turner": [2, 2, 3]},
+      "test": {"green": [0, 1, 1], "neutral": [1, 1, 2], "turner": [2, 2, 3], "big_turner": [2, 2, 3]}
+    },
+    "big_turner_lean": 0.4,
+    "third_spinner_bat": 45,
+    "conditions_points": 40
+  },
+  "_attack": "the front-line attack's balance. min_pace: front-line pacers at least (limited overs; Tests; Tests on a turner). spin: front-line spinners by the pitch, [want, max, max with batters]: want = picked when the squad has them; max = at most; max with batters = at most when the ones beyond max bat (batting rating at least third_spinner_bat). The pitch: log(spin wickets / pace wickets) beyond engine/selection.SPIN_LEAN (0.10) is a turner (or a green top below -0.10), beyond big_turner_lean a big turner; about a third of Test grounds are turners, mostly in Asia, one in twenty a big turner. So a Test side plays one front-line spinner with three quicks in most conditions, two on a turner, and a third only on a big turner and only if he bats. conditions_points: rating points per unit of log(pitch help for his type) when the selectors compare bowlers, so a turner favours spinners and a green top quicks. When a squad has too few front-line pacers the spinners fill in.",
+
+  "composition": {
+    "limited": [
+      {"name": "four front-line bowlers, a secondary bowler and one more option", "front": 4, "front_secondary": 5, "options": 6, "penalty": 0.0},
+      {"name": "five front-line bowlers and one more option", "front": 5, "options": 6, "penalty": 0.0},
+      {"name": "batting to eight: three front-line, two secondary and two more options", "front": 3, "front_secondary": 5, "options": 7, "penalty": {"t20": 0.02, "odi": 0.06}},
+      {"name": "four front-line bowlers and two part-timers", "front": 4, "options": 6, "penalty": {"t20": 0.04, "odi": 0.08}}
+    ],
+    "test": [
+      {"name": "five front-line bowlers", "front": 5, "options": 5, "penalty": 0.0},
+      {"name": "four front-line bowlers and a secondary bowler", "front": 4, "front_secondary": 5, "options": 5, "penalty": 0.0},
+      {"name": "four front-line bowlers and part-timers", "front": 4, "options": 6, "penalty": 0.06},
+      {"name": "three front-line and two secondary bowlers", "front": 3, "front_secondary": 5, "options": 6, "penalty": 0.1}
+    ]
+  },
+  "_composition": "the XI shapes the selectors may use. front: front-line bowlers at least; front_secondary: front-line + secondary at least; options: bowlers of any tier (part-time included) at least. penalty: a share of the score, or per format. Each shape is filled with the best players for it (the front-line attack balanced by `attack`) and scored on batting and bowling quality, minus its penalty; the best shape wins. If the squad cannot fill any shape, the selectors fall back to the most bowlers they can find.",
+
+  "squad": {"pace": {"t20": 4, "odi": 4, "test": 5}, "spin": {"t20": 3, "odi": 3, "test": 2}, "bowlers": {"t20": 7, "odi": 7, "test": 8}, "keepers": 2,
+            "potential": 0.25, "incumbent": 0.3},
+  "_squad": "national squads (15 white-ball, 18 Tests): the best front-line / secondary pacers and spinners first (these numbers, by bowling), the best of the other bowlers up to `bowlers`, the best keepers up to `keepers`, then the rest by batting with their bowling as an option. Players are judged for a squad (engine/selection.squad_judged), in z: ability; the share of form expected to last a season (selection.FORM_HORIZON, from form's fitted fade); `potential` x the gap up to his prime while his prime is a forecast (before his prime window), so selectors invest a little in young players who are going places; `incumbent` for a player in the squad as it stands (at the start, everyone with an international in the format in the last 18 months: data/seed/squad_tenure.json), so a squad member keeps his place unless an outsider is clearly better (0.3 z is about 6-8 rating points among internationals).",
+
+  "bowling": {"secondary_reluctance": {"limited": 0.05, "test": 0.15}, "part_reluctance": {"limited": 0.22, "test": 0.25}},
+  "_bowling": "how reluctant a captain is to bowl each tier (log-quality points subtracted when choosing the bowler for an over): front-line bowlers none, so they bowl their quota most of the time; part-timers a lot, so they bowl only when conditions or match-ups suit them, or to rest a tired attack; secondary bowlers in between."
+}

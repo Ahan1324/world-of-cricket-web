@@ -1,0 +1,226 @@
+{
+ "_doc": "Player lifecycle settings. LEARNED values (aging curves, yearly skill variance, form, observation noise, inactivity, debut prior, transfer between formats, rating pools) come from data/seed/lifecycle_seed.json.gz (pipeline/export_lifecycle.py). Everything here is a DESIGN choice the data cannot pin down, tunable.",
+ "full_season_matches": {
+  "test": 6,
+  "odi": 7,
+  "t20": 10
+ },
+ "full_season_total": 18,
+ "_full_season_matches": "a full season per skill format (about a domestic programme) (first-class counts as test, List A as odi); share played = matches / this",
+ "balls_per_match": {
+  "bat": {
+   "0": {
+    "t20": 19,
+    "odi": 42,
+    "test": 105
+   },
+   "1": {
+    "t20": 15,
+    "odi": 34,
+    "test": 85
+   },
+   "2": {
+    "t20": 6,
+    "odi": 14,
+    "test": 35
+   },
+   "3": {
+    "t20": 10,
+    "odi": 24,
+    "test": 60
+   }
+  },
+  "bowl": {
+   "t20": 21,
+   "odi": 46,
+   "test": 180
+  }
+ },
+ "_balls_per_match": "bat by batting position (0 top, 1 middle, 2 lower, 3 unknown); test = both innings. Test units for the noise model: bat balls / 60, bowl balls / 100 (as in ingestion)",
+ "selection": {
+  "bowlers": 5,
+  "batters": 6,
+  "regular_share": 0.92,
+  "fringe_each": 2,
+  "fringe_share": 0.3,
+  "squad_extra": 5,
+  "squad_share": 0.06,
+  "domestic_absence_if_international": 0.85
+ },
+ "levels": {
+  "international": 1.0,
+  "ipl": 0.82,
+  "franchise": 0.65,
+  "second_xi": 0.25
+ },
+ "second_xi_share": 0.8,
+ "_second_xi": "club squad members not picked play second-XI / academy cricket: second_xi_share of the matches they miss, at level second_xi. It keeps them active (no inactivity or rust for those matches) and counts for development, but produces no first-class evidence (not in the data the ratings are built from).",
+ "_levels": "development weight of a full season of cricket at each level (domestic levels are in domestic.json)",
+ "development": {
+  "rate": 0.025,
+  "reference_exposure": 0.45,
+  "youth_from": 31,
+  "youth_span": 12
+ },
+ "_development": "skill change per season += rate x youth(age) x (exposure - reference). exposure = volume share x average level of the cricket played. youth = clip((youth_from - age) / youth_span, 0, 1). The learned aging (data/seed/lifecycle_seed) is the expected change of real players of that age and level across all the cricket in the data, mostly domestic, so the reference is a domestic-level season (0.45): international cricket speeds a young player up a little, sitting out slows him.",
+ "_current": "current, potential and career per competition come from engine/lifecycle/current.py with the numbers the ratings pipeline fits (player_attributes/current.py: how fast match evidence fades with matches and time, the career mark's weight so a regular's 20 matches in a year are half his current, being left out of a side, the age curve, potential at prime, and the mix the match engine draws each player from). Nothing here to set.",
+ "format_learning": {
+  "quality_speed": 0.75,
+  "test_t20_weight": 0.5
+ },
+ "_format_learning": "a player new to a format carries the learned inexperience offset -D x exp(-n x speed / n0), n = his volume in it. speed = 1 + quality_speed x his best z in the formats he does play: a z = 2 player sheds it 2.5x as fast. ODI sits between Test and T20, so his Test level counts for T20 (and T20 for Test) at test_t20_weight, ODI counts in full both ways.",
+ "format_rust": -0.025,
+ "_format_rust": "per season, multiplier of a format x (1 - share of that format played): not playing a format erodes it (the base erodes by the learned inactivity, -0.05)",
+ "talent": {
+  "persistent_share": 0.35,
+  "general_weight": 0.6,
+  "fade_from": 26,
+  "fade_span": 6,
+  "horizon": 8
+ },
+ "_talent": "hidden development speed: a share of the learned yearly variance is a persistent per-player drift (part general across skills, part per skill), fading out between fade_from and fade_from + fade_span. Its spread is persistent_share x q / horizon per season, so over a horizon-season development window it adds persistent_share of the learned variance in total (a persistent drift accumulates quadratically, the random walk linearly)",
+ "training": {
+  "gain": 0.03,
+  "cost_ratio": 1.0,
+  "format_gain": 0.025,
+  "age_from": 35,
+  "age_span": 15,
+  "min_factor": 0.2
+ },
+ "_training": "a full season focused on one skill adds gain x age factor to it and takes gain x cost_ratio from the player's other skills of that role (split evenly); a format focus moves format_gain from the other formats' multipliers to that one",
+ "retirement": {
+  "base": 0.01,
+  "peak": 0.55,
+  "mid_age": 36.5,
+  "spread": 1.8,
+  "level_slope": 1.2,
+  "domestic_multiplier": 1.6,
+  "unselected_multiplier": 1.8,
+  "max_age": 42,
+  "format_offset": {
+   "test": 0,
+   "odi": 1,
+   "t20": -1
+  },
+  "intl_offset": {
+   "test": 1,
+   "odi": 1,
+   "t20": 0
+  },
+  "format_max_age": {
+   "test": 44,
+   "odi": 44,
+   "t20": 47
+  },
+  "reasons": {
+   "base_share": 1.0,
+   "workload_age": 30,
+   "workload_days": 75,
+   "test_days": 4.5,
+   "workload_weight": 2.5,
+   "money_leagues": 4,
+   "money_share": {
+    "always": 0.6,
+    "core_no_clash": 0.45,
+    "no_clash": 0.5,
+    "never": 0.0
+   },
+   "fee_matches": {
+    "test": 8,
+    "odi": 12,
+    "t20": 15
+   },
+   "money_floor": 150000,
+   "money_from": 0.3,
+   "money_weight": 1.2,
+   "relation_weight": 1.5,
+   "high_age": 32,
+   "high_multiplier": 4.0,
+   "consider_week": 34,
+   "consider_at": 0.3,
+   "talk_cut": 0.5,
+   "pay_rise": 0.25,
+   "promise_weeks": 26,
+   "ai_keep": 0.55,
+   "ai_talk": 0.75
+  },
+  "_reasons": "Why a capped player retires from a format for his country (engine/people/retirement.py). His chance at season end is the hazard above (age + intl_offset, his level; unselected_multiplier when he is out of that format's squad: opportunity) x base_share x a factor per reason: workload, past workload_age, in two or more international squads and over workload_days of cricket in the season (Tests test_days each; last season or this one so far, whichever is more): exp(workload_weight x (days / workload_days - 1)) on his least valued international format only (he sheds one to prolong the others); money, what he would gain a season as a freelancer: (free - kept) / (kept + board's pay + money_floor), free = his worth in his home leagues and his money_leagues best foreign ones (none if his board never releases players), kept = home leagues and his board's max_foreign_leagues best foreign ones x the share international duty leaves of each (money_share by the board's NOC policy for it), board's pay = central retainer + match fees for fee_matches a season in the formats he plays; above money_from: exp(money_weight x (gap - money_from)) (every format alike, so it can end his international career); relation, his relationship with the board below zero: exp(relation_weight x -relation / 100); high, his side won that format's ICC event this season and he is high_age or older: high_multiplier (bowing out on a high). From season week consider_week, a player whose chance reaches consider_at lets the board know, and the board may answer once before season end: a pay rise (central contract retainer x 1 + pay_rise, which also narrows the gap) takes away money, a workload deal (he skips bilateral matches in that format next season and plays its ICC events) takes away workload, a promised place (promise_weeks) takes away opportunity, and talking him round (influence, retire_talk in influence.json) takes away relation and x talk_cut the rest. AI boards answer for a player whose standing in the side is ai_keep or more (talk only from ai_talk). base_share is 1: the reasons are on top of the age hazard, so careers end a little sooner for those who have them; tools/retirement_report.py prints the reasons in a world."
+ },
+ "_retirement": "hazard = base + peak / (1 + exp(-(age - mid_age) / spread)), x exp(-level_slope x (best rating - 50) / 50), x domestic_multiplier if domestic-only, x unselected_multiplier if he played no matches. Not learned: in our data careers 'end' when players drop out of international / franchise cricket, which is not retirement. Per format (population.retirements): each season a player may retire from international cricket in a format, then from the format at every level; the hazard is read at his age + intl_offset / format_offset years, his level in that format, and whether he played it this season (internationals: was in the squad), with format_max_age as the age he plays it to at most; one draw a season for all of them, so they go in the order of their hazards. He has retired when he has left every format. The offsets are the differences in median age at the last appearance (real careers since 2016 that ended by 2022, real dates of birth): all cricket 33, Test 33 (first-class and Test alike), List A and ODI 32, franchise T20 34, international Test and ODI 32, T20I 33. format_max_age: the oldest still playing each format in 2025-26 and at the end of real careers (Test and List A 44-46, franchise T20 47-49), kept a little under so the hazard, not the cap, ends nearly every career; max_age is the old single-career cap, kept for the scouting estimate.",
+ "intake": {
+  "extra_per_club": 1,
+  "late_bloomer_share": 0.06,
+  "late_bloomer_ages": [
+   25,
+   32
+  ]
+ },
+ "_intake": "extra_per_club: clubs sign scouted prospects until they are back at squad_size (domestic.json) + extra_per_club. late_bloomer_share / ages: some prospects are older first-timers.",
+ "scouting": {
+  "week": 44,
+  "choice": 3,
+  "academy_choice": 2
+ },
+ "_scouting": "engine/lifecycle/scouting.py: in this week of the cricket season (44: early January) every domestic club's scouts report next season's prospects: as many as the club is expected to need, plus choice to choose from, plus up to academy_choice for a strong academy (its own and its board's). Clubs sign at the season's end; the rest are gone.",
+ "progression": {
+  "peak_shift_sd": 1.0,
+  "idle_growth": 0.5,
+  "decline_share": 0.5,
+  "aging": {
+   "off_day_size": 1.0,
+   "off_day_max": 0.5,
+   "decline_spread": 1.0,
+   "onset_age": {
+    "all": 36.0,
+    "spin": 35.0,
+    "pace": 34.0
+   },
+   "onset_sd": 2.0,
+   "half_years": 3.0,
+   "shape": 2.0
+  }
+ },
+ "_progression": "ability / form / prime (engine/lifecycle/current.py, season.py absorb). peak_shift_sd: the spread, in years, of a player's own peak age around his kind's (the data give the average peak, not how far players differ from it). idle_growth: the share of a young player's expected yearly gain he still makes in a format he is not playing (the data cannot separate playing from being picked). decline_share: the share of the age profile's fall from the peak that is real decline (the profile is survivor-corrected and counts those who dropped out); 0.5 matches real veterans' year-on-year moves (tools/progression_report.py, 'year on year, older'). aging (current.playing_level): past his peak a player's good days stay at his level then and that fall comes as off days, off_day_size of the pool's spread lower (1.0: real T20 batters at 36+ have poor days 30.5% -> 33.4% and brilliant days 15.8% -> 14.1% of their 26-31 rates; this gives 33.2% and 14.5%), at most off_day_max of his matches; decline_spread: each player's own multiple of it is uniform on 1 +- this (some hardly decline, some twice the average). onset_age by kind (all = batting), onset_sd: when a player's game starts to go, his own normal draw; from then his level falls to the one rated 0.5 ** ((years / half_years) ** shape) of his rating then: slow at first, half three years on, and on down (about 0.93, 0.73, 0.5, 0.29, 0.15 a year apart). Real top-level careers that ended before 2024 ended at a median 33-35 (90% by 36-37; pace earliest, batters latest) with their last seasons only about 10% below their prime: players are dropped before they fall far, so the fall itself cannot be measured; the owner's call is batters at about half by 39-40, still falling after.",
+ "shock": {
+  "rate": 1.0
+ },
+ "_shock": "Evidence below the top level that looks too good to be true (a design choice, the owner's; engine/lifecycle/season.shock, player_attributes/progression.shock_factor for the start world). A season's evidence in a format that puts him d pool sds above both the pool's average and his own estimate counts as exp(-rate x (1 - level) x d) of itself, level the evidence-weighted level of those matches (levels: international 1, IPL 0.82, franchise 0.65; a domestic game its own, e.g. Bangladesh 0.36): at rate 1 a Bangladesh domestic season two sds above average counts as a quarter of itself, three sds as a seventh. International evidence is never discounted. What it holds back is upside on his shown potential (see potential).",
+ "potential": {
+  "spread": 1.0,
+  "fade": 0.5,
+  "min": 0.002
+ },
+ "_potential": "Upside held back by the shock (engine/lifecycle/season.reach, current.reach_chance). Shown potential = his prime + the upside. Each player has a hidden chance of reaching it per skill and format: the share of the shocking lift his evidence kept (a bigger shock on less evidence, a lower chance), moved on the log-odds by his own normal draw x spread (fixed per world, never shown). Each season end, with that chance he makes a step: the upside over his years to his peak (at least one), added to his ability; otherwise the upside shrinks to fade of itself. Results that earn the lift take it off the upside. Below min it is gone.",
+ "manual": {
+  "certainty": {
+   "high": 40,
+   "medium": 15,
+   "low": 5
+  },
+  "reach": {
+   "high": 0.8,
+   "medium": 0.5,
+   "low": 0.2
+  },
+  "units": {
+   "t20": [
+    15.0,
+    24.0
+   ],
+   "odi": [
+    30.0,
+    48.0
+   ],
+   "test": [
+    1.7,
+    1.7
+   ]
+  },
+  "k_start": {
+   "t20": 5.0,
+   "odi": 5.0,
+   "test": 3.0
+  }
+ },
+ "_manual": "Hand-set ratings from a rating review (data/manual/ratings.csv, engine/lifecycle/manual.py), each row once per world. new_current sets his ability to that rating exactly (form, prime mark and decline anchor move with it); certainty is what it is worth in typical matches of the format (certainty), so his mark's uncertainty is a mark resting on that many and his results move it as fast as they would. new_potential sets the shown potential: the gap to the game's forecast becomes his upside (above or below), and potential_certainty is the share his hidden reach chance is drawn around (reach; see potential). units: evidence units per typical match (batting, bowling): balls in limited overs, balls / 60 batting and / 100 bowling in Tests, measured on the data's players. mode \"prior\": the number is one more source worth `certainty` matches beside what his mark rests on (k_start, the anchor's start worth as progression.K_START, plus his evidence in typical matches), so it moves him by certainty / (certainty + that)."
+}

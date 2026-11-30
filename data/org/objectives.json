@@ -1,0 +1,34 @@
+{
+  "_doc": "The board's (owners') priorities: a fixed set of things every organisation of a kind always cares about, each measured continuously through the season as a score from -1 (well short of what was expected) to +1 (well beyond). What changes is how much each one is valued: a priority that has been neglected in past seasons weighs more, one that has been delivered weighs less, and the situation adds needs (an old side that is losing wants young players blooded; a side in debt wants the books fixed). Expectations for results ratchet: reaching the play-offs raises what the owners expect next time, so the same play-off run satisfies less. At season end the weighted satisfaction moves the board's confidence and pays (or costs) a little influence.",
+
+  "dims": {
+    "national":  {"test": 1.0, "odi": 1.0, "t20": 1.0, "events": 1.2, "youth": 0.5, "finances": 0.6, "fans": 0.4, "dressing_room": 0.4},
+    "franchise": {"league": 1.6, "youth": 0.4, "finances": 0.8, "fans": 0.6, "dressing_room": 0.4},
+    "domestic":  {"fc": 1.0, "la": 0.8, "t20": 0.8, "youth": 0.8, "finances": 0.8, "fans": 0.3, "dressing_room": 0.4}
+  },
+  "_dims": "the priorities of each kind of organisation and their base weights. test / odi / t20 (national): international win share in that format. events: how far the side goes in ICC events. league: the franchise's league edition (table, play-offs, title). fc / la / t20 (clubs): the board's first-class, List A and T20 competitions. youth: share of appearances by players aged 23 or under. finances: cash over the season. fans: fan index over the season. dressing_room: the key players' relationship with the side. A priority with nothing to measure this season (no Tests played, no ICC event) sits out and keeps its memory.",
+
+  "results": {"win_spread": 0.25, "min_matches": 2, "win_expect": [0.3, 0.68], "expect_lo": 0.2, "expect_hi": 0.7,
+              "ladder": {"title": 1.0, "final": 0.8, "knockouts": 0.6, "table": 0.6},
+              "ladder_spread": 0.3, "memory_up": 0.6, "memory_down": 0.3, "memory_blend": 0.5, "ambition": 0.03},
+  "_results": "win share: score = (win share - expected) / win_spread. Competitions: achievement on a ladder (title 1, lost final 0.8, knockouts 0.6, otherwise table x (1 - (position - 1) / (teams - 1)); first-class: the table alone, top = 1), score = (achievement - expected) / ladder_spread. Expected = memory_blend x what the side has been achieving + the rest from its strength rank (win share: win_expect from the weakest board to the strongest; ladder: expect_lo .. expect_hi), + ambition. The achievement memory moves memory_up of the way after a better season and memory_down after a worse one, so success raises the bar faster than failure lowers it.",
+
+  "youth": {"target": {"national": 0.08, "franchise": 0.12, "domestic": 0.2}, "spread": 2.0, "age_ref": 29, "age_span": 4, "age_need": 1.5, "age_base": 0.2},
+  "_youth": "score = (share of appearances by players 23 or under - target) / (spread x target): none at all is -0.5, double the target +0.5. Need: an XI older on average than age_ref multiplies the weight by 1 + age_need x min(1.5, (mean age - age_ref) / age_span) x (age_base + how far the results priorities are falling short, 0-1): an old side that is winning feels little of it, an old side that is losing a lot.",
+
+  "finances": {"slack": 0.05, "spread": 0.15, "debt_need": 2.0},
+  "_finances": "score = (cash change since the season began / normal revenue + slack) / spread, less the debt as a share of normal revenue. Need: in debt, weight x (1 + debt_need x debt share).",
+
+  "fans": {"target": 1.0, "spread": 3.0},
+  "dressing_room": {"target": 10, "spread": 30},
+  "_fans_dressing_room": "fans: (fan index change since the season began - target) / spread, measured in the last week (the fan index moves with the season's results at season end; until then it sits out). dressing room: (key players' standing-weighted relationship - target) / spread.",
+
+  "neglect": {"decay": 0.6, "sensitivity": 1.2, "lo": 0.5, "hi": 2.5},
+  "_neglect": "each priority's memory of being neglected: at season end neglect = decay x neglect - (1 - decay) x score. Its weight is base x exp(sensitivity x neglect), between lo and hi of base. Weights are then shared out to sum to 1 over the priorities active this season.",
+
+  "payout": {"confidence": 20, "influence": 6},
+  "_payout": "at season end: confidence + confidence x satisfaction, influence + influence x the organisation's weight x satisfaction (satisfaction = weighted mean score, -1 .. 1).",
+
+  "ease": 0.4,
+  "_ease": "renegotiating (once a season, for influence) lets the board ease off one priority: its weight x ease for the rest of the season."
+}

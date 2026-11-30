@@ -1,0 +1,22 @@
+{
+  "_doc": "What a national board may change in its domestic structure (proposal scope domestic:<board>), and how the domestic level responds. Changes apply from the next season (fixtures are rebuilt in week 1); NOC and pathway rules apply at once.",
+
+  "rules": {
+    "matches.fc": {"type": "int", "min": 0, "max": 16}, "matches.la": {"type": "int", "min": 0, "max": 12}, "matches.t20": {"type": "int", "min": 0, "max": 16},
+    "finals.la": {"values": ["none", "final", "semis"]}, "finals.t20": {"values": ["none", "final", "semis"]},
+    "squad_size": {"type": "int", "min": 14, "max": 30},
+    "noc": {"values": ["always", "no_clash", "core_no_clash", "never"], "per_league": true},
+    "max_foreign_leagues": {"type": "int", "min": 0, "max": 6},
+    "plays_during_home_league": {"values": [true, false]},
+    "pathway_min_domestic": {"type": "int", "min": 0, "max": 10},
+    "overseas_slots": {"type": "int", "min": 0, "max": 3},
+    "start.fc": {"type": "int", "min": 1, "max": 52}, "end.fc": {"type": "int", "min": 1, "max": 52},
+    "start.la": {"type": "int", "min": 1, "max": 52}, "end.la": {"type": "int", "min": 1, "max": 52},
+    "start.t20": {"type": "int", "min": 1, "max": 52}, "end.t20": {"type": "int", "min": 1, "max": 52},
+    "clubs": {"type": "int", "min": 2, "max": 40}
+  },
+  "_rules": "matches.<fc|la|t20>: matches per club per season (0 switches the competition off; switching one on needs every club to have 13 players). finals: the one-day competitions' knockouts. squad_size: professional contracts per club (the intake keeps clubs at this size). noc.<league>: NOC policy for that league. plays_during_home_league: whether internationals may clash with the home franchise league. pathway_min_domestic: domestic matches last season the AI selectors require before a national debut. overseas_slots: foreign players per club. start.<fc|la|t20> / end.<fc|la|t20>: the calendar weeks a competition runs from and to (its dates; the window must hold its rounds; from the next calendar year). clubs: the number of clubs (new ones are founded with a generated squad; the last added, else the one with fewest fans, closes and its players become free agents; made in calendar week 1).",
+
+  "level": {"drift": 0.12, "facilities_weight": 0.12, "stars_weight": 0.08, "stars_baseline": 0.25, "max_step": 0.01},
+  "_level": "Each season a board's domestic level moves drift of the way to: start level x (1 + facilities_weight x (mean club facilities - 50) / 50 + stars_weight x (share of national players' possible domestic matches they played - stars_baseline)), by at most max_step."
+}

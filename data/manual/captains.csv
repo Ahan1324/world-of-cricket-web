@@ -1,0 +1,65 @@
+team,format,player_id,name
+india,test,b4b99816,Shubman Gill
+india,odi,b4b99816,Shubman Gill
+india,t20,271f83cd,Suryakumar Yadav
+australia,test,ded9240e,Pat Cummins
+australia,odi,3d8feaf8,Mitchell Marsh
+australia,t20,3d8feaf8,Mitchell Marsh
+england,test,e087956b,Ben Stokes
+england,odi,4ae1755b,Harry Brook
+england,t20,4ae1755b,Harry Brook
+south-africa,test,9ffd1ac1,Temba Bavuma
+south-africa,odi,9ffd1ac1,Temba Bavuma
+south-africa,t20,6a26221c,Aiden Markram
+new-zealand,test,e824e6ee,Tom Latham
+new-zealand,odi,e4a0deae,Mitchell Santner
+new-zealand,t20,e4a0deae,Mitchell Santner
+pakistan,test,6843a783,Shan Masood
+pakistan,odi,45a7e761,Shaheen Shah Afridi
+pakistan,t20,89c16049,Salman Ali Agha
+sri-lanka,test,7d608e12,Dhananjaya de Silva
+sri-lanka,odi,732c038e,Charith Asalanka
+sri-lanka,t20,3ff033bb,Dasun Shanaka
+west-indies,test,3feda4fa,Roston Chase
+west-indies,odi,1fc6ef83,Shai Hope
+west-indies,t20,1fc6ef83,Shai Hope
+bangladesh,test,1274d7ab,Najmul Hossain Shanto
+bangladesh,odi,c58b0108,Mehidy Hasan Miraz
+bangladesh,t20,0404d43c,Litton Das
+afghanistan,test,c2a46cb4,Hashmatullah Shahidi
+afghanistan,odi,c2a46cb4,Hashmatullah Shahidi
+afghanistan,t20,5f547c8b,Rashid Khan
+zimbabwe,test,c96311d4,Craig Ervine
+zimbabwe,odi,c96311d4,Craig Ervine
+zimbabwe,t20,26d041c4,Sikandar Raza
+ireland,test,6ef13460,Andrew Balbirnie
+ireland,odi,cf494ffe,Paul Stirling
+ireland,t20,cf494ffe,Paul Stirling
+netherlands,odi,b59db04f,Scott Edwards
+netherlands,t20,b59db04f,Scott Edwards
+scotland,odi,e21bc7f3,Richie Berrington
+scotland,t20,e21bc7f3,Richie Berrington
+nepal,odi,1a3cc554,Rohit Paudel
+nepal,t20,1a3cc554,Rohit Paudel
+namibia,odi,95a5e066,Gerhard Erasmus
+namibia,t20,95a5e066,Gerhard Erasmus
+oman,odi,b80dd12c,Jatinder Singh
+oman,t20,b80dd12c,Jatinder Singh
+uae,odi,6f02fe2a,Muhammad Waseem
+uae,t20,6f02fe2a,Muhammad Waseem
+usa,odi,25d7f1ac,Monank Patel
+usa,t20,25d7f1ac,Monank Patel
+canada,odi,e3540b8c,Dilpreet Bajwa
+canada,t20,e3540b8c,Dilpreet Bajwa
+italy,t20,86e0f3f0,Wayne Madsen
+papua-new-guinea,t20,72e60730,Assad Vala
+ipl-chennai-super-kings,t20,45a43fe2,Ruturaj Gaikwad
+ipl-delhi-capitals,t20,2e171977,Axar Patel
+ipl-gujarat-titans,t20,b4b99816,Shubman Gill
+ipl-kolkata-knight-riders,t20,29e95537,Ajinkya Rahane
+ipl-lucknow-super-giants,t20,919a3be2,Rishabh Pant
+ipl-mumbai-indians,t20,dbe50b21,Hardik Pandya
+ipl-punjab-kings,t20,85ec8e33,Shreyas Iyer
+ipl-rajasthan-royals,t20,04a418e8,Riyan Parag
+ipl-royal-challengers-bengaluru,t20,c740ea83,Rajat Patidar
+ipl-sunrisers-hyderabad,t20,ded9240e,Pat Cummins

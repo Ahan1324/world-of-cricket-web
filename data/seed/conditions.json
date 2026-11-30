@@ -1,0 +1,484 @@
+{
+ "_doc": "\nPlaying conditions learned from the ball-by-ball data -> data/seed/conditions.json\n\npitch profiles (per host country, multi-day = Tests + home first-class, limited overs = ODI/T20 DBs):\n  runs        runs per ball vs the context expectation (venue factor removed, opposition-adjusted)\n  pace_wkt / spin_wkt     wickets for that bowler type vs expected, relative to that type everywhere\n  pace_econ / spin_econ   runs conceded by that type vs expected, relative to that type everywhere\n  new_ball_pace           (multi-day) pace wickets with a ball < 15 overs old vs pace overall, vs everywhere\n  wear_spin               (multi-day) spin wickets in innings 3-4 vs 1-2, vs everywhere\n  every ratio shrunk to 1 with pseudo-counts\nhome advantage   runs per wicket of home vs away batting sides (Tests, ODI / T20 internationals)\nfamiliarity      region x region: how players from one region perform in another, relative to\n                 their performance at home-region venues (batting: ln rel runs + ln rel survival;\n                 bowling: ln rel wickets + ln rel economy), shrunk; multi-day and limited overs\nVenue -> country: Tests by the side that plays most often at the venue, domestic competitions by\ntheir board, leagues by their home country, UAE grounds as UAE.\n",
+ "region": {
+  "India": "asia",
+  "Pakistan": "asia",
+  "Sri Lanka": "asia",
+  "Bangladesh": "asia",
+  "Afghanistan": "asia",
+  "UAE": "asia",
+  "England": "uk_ireland",
+  "Ireland": "uk_ireland",
+  "Australia": "aus_nz",
+  "New Zealand": "aus_nz",
+  "South Africa": "southern_africa",
+  "Zimbabwe": "southern_africa",
+  "West Indies": "caribbean"
+ },
+ "profiles": {
+  "multiday": {
+   "Australia": {
+    "balls": 519335,
+    "runs": 1.016,
+    "pace_wkt": 1.039,
+    "pace_econ": 0.987,
+    "spin_wkt": 0.905,
+    "spin_econ": 1.029,
+    "new_ball_pace": 0.982,
+    "wear_spin": 0.993
+   },
+   "Bangladesh": {
+    "balls": 87512,
+    "runs": 0.97,
+    "pace_wkt": 0.864,
+    "pace_econ": 1.034,
+    "spin_wkt": 1.018,
+    "spin_econ": 1.023,
+    "new_ball_pace": 1.04,
+    "wear_spin": 1.08
+   },
+   "England": {
+    "balls": 2751290,
+    "runs": 1.006,
+    "pace_wkt": 0.999,
+    "pace_econ": 1.003,
+    "spin_wkt": 0.948,
+    "spin_econ": 0.994,
+    "new_ball_pace": 1.009,
+    "wear_spin": 1.0
+   },
+   "India": {
+    "balls": 94440,
+    "runs": 1.018,
+    "pace_wkt": 0.946,
+    "pace_econ": 1.0,
+    "spin_wkt": 1.213,
+    "spin_econ": 0.976,
+    "new_ball_pace": 1.021,
+    "wear_spin": 1.004
+   },
+   "Ireland": {
+    "balls": 2787,
+    "runs": 0.905,
+    "pace_wkt": 0.993,
+    "pace_econ": 1.018,
+    "spin_wkt": 1.055,
+    "spin_econ": 0.992,
+    "new_ball_pace": 1.001,
+    "wear_spin": 0.839
+   },
+   "New Zealand": {
+    "balls": 717508,
+    "runs": 1.005,
+    "pace_wkt": 0.997,
+    "pace_econ": 1.002,
+    "spin_wkt": 1.003,
+    "spin_econ": 1.002,
+    "new_ball_pace": 0.998,
+    "wear_spin": 0.985
+   },
+   "Pakistan": {
+    "balls": 94301,
+    "runs": 0.967,
+    "pace_wkt": 0.855,
+    "pace_econ": 0.948,
+    "spin_wkt": 1.083,
+    "spin_econ": 1.012,
+    "new_ball_pace": 0.992,
+    "wear_spin": 1.129
+   },
+   "South Africa": {
+    "balls": 92467,
+    "runs": 1.03,
+    "pace_wkt": 1.185,
+    "pace_econ": 1.023,
+    "spin_wkt": 0.988,
+    "spin_econ": 1.033,
+    "new_ball_pace": 0.878,
+    "wear_spin": 1.039
+   },
+   "Sri Lanka": {
+    "balls": 286651,
+    "runs": 0.995,
+    "pace_wkt": 0.897,
+    "pace_econ": 1.017,
+    "spin_wkt": 1.143,
+    "spin_econ": 0.991,
+    "new_ball_pace": 1.017,
+    "wear_spin": 0.981
+   },
+   "West Indies": {
+    "balls": 84593,
+    "runs": 0.912,
+    "pace_wkt": 1.03,
+    "pace_econ": 0.936,
+    "spin_wkt": 0.958,
+    "spin_econ": 0.972,
+    "new_ball_pace": 1.026,
+    "wear_spin": 1.127
+   },
+   "Zimbabwe": {
+    "balls": 47481,
+    "runs": 0.901,
+    "pace_wkt": 0.853,
+    "pace_econ": 0.978,
+    "spin_wkt": 0.967,
+    "spin_econ": 1.084,
+    "new_ball_pace": 1.0,
+    "wear_spin": 0.91
+   }
+  },
+  "t20": {
+   "Australia": {
+    "balls": 110082,
+    "runs": 1.052,
+    "pace_wkt": 1.042,
+    "pace_econ": 1.011,
+    "spin_wkt": 0.926,
+    "spin_econ": 1.046
+   },
+   "Bangladesh": {
+    "balls": 17018,
+    "runs": 0.955,
+    "pace_wkt": 1.073,
+    "pace_econ": 0.921,
+    "spin_wkt": 1.073,
+    "spin_econ": 0.94
+   },
+   "England": {
+    "balls": 50408,
+    "runs": 1.137,
+    "pace_wkt": 1.091,
+    "pace_econ": 1.079,
+    "spin_wkt": 1.112,
+    "spin_econ": 1.154
+   },
+   "India": {
+    "balls": 263490,
+    "runs": 1.076,
+    "pace_wkt": 0.926,
+    "pace_econ": 1.046,
+    "spin_wkt": 0.883,
+    "spin_econ": 1.053
+   },
+   "Ireland": {
+    "balls": 42405,
+    "runs": 0.994,
+    "pace_wkt": 0.998,
+    "pace_econ": 0.949,
+    "spin_wkt": 1.085,
+    "spin_econ": 0.97
+   },
+   "New Zealand": {
+    "balls": 15799,
+    "runs": 1.127,
+    "pace_wkt": 1.063,
+    "pace_econ": 1.06,
+    "spin_wkt": 1.047,
+    "spin_econ": 1.146
+   },
+   "Pakistan": {
+    "balls": 13694,
+    "runs": 1.042,
+    "pace_wkt": 0.968,
+    "pace_econ": 1.01,
+    "spin_wkt": 0.974,
+    "spin_econ": 1.037
+   },
+   "South Africa": {
+    "balls": 41675,
+    "runs": 1.08,
+    "pace_wkt": 1.053,
+    "pace_econ": 1.048,
+    "spin_wkt": 0.964,
+    "spin_econ": 1.054
+   },
+   "Sri Lanka": {
+    "balls": 14456,
+    "runs": 0.978,
+    "pace_wkt": 1.029,
+    "pace_econ": 0.968,
+    "spin_wkt": 1.114,
+    "spin_econ": 0.955
+   },
+   "UAE": {
+    "balls": 48410,
+    "runs": 0.965,
+    "pace_wkt": 0.986,
+    "pace_econ": 0.933,
+    "spin_wkt": 0.941,
+    "spin_econ": 0.955
+   },
+   "West Indies": {
+    "balls": 89161,
+    "runs": 1.044,
+    "pace_wkt": 0.993,
+    "pace_econ": 1.037,
+    "spin_wkt": 1.013,
+    "spin_econ": 0.998
+   },
+   "Zimbabwe": {
+    "balls": 43641,
+    "runs": 0.949,
+    "pace_wkt": 0.99,
+    "pace_econ": 0.91,
+    "spin_wkt": 1.049,
+    "spin_econ": 0.961
+   }
+  },
+  "odi": {
+   "Australia": {
+    "balls": 12771,
+    "runs": 0.959,
+    "pace_wkt": 1.045,
+    "pace_econ": 0.94,
+    "spin_wkt": 0.986,
+    "spin_econ": 1.001
+   },
+   "Bangladesh": {
+    "balls": 25368,
+    "runs": 0.935,
+    "pace_wkt": 1.018,
+    "pace_econ": 0.95,
+    "spin_wkt": 0.978,
+    "spin_econ": 0.926
+   },
+   "England": {
+    "balls": 49554,
+    "runs": 1.047,
+    "pace_wkt": 0.98,
+    "pace_econ": 1.026,
+    "spin_wkt": 0.989,
+    "spin_econ": 1.083
+   },
+   "India": {
+    "balls": 45086,
+    "runs": 1.063,
+    "pace_wkt": 0.979,
+    "pace_econ": 1.055,
+    "spin_wkt": 0.957,
+    "spin_econ": 1.066
+   },
+   "Ireland": {
+    "balls": 8015,
+    "runs": 1.055,
+    "pace_wkt": 0.914,
+    "pace_econ": 1.065,
+    "spin_wkt": 0.88,
+    "spin_econ": 1.014
+   },
+   "New Zealand": {
+    "balls": 20743,
+    "runs": 1.01,
+    "pace_wkt": 1.109,
+    "pace_econ": 0.995,
+    "spin_wkt": 0.934,
+    "spin_econ": 1.031
+   },
+   "Pakistan": {
+    "balls": 21734,
+    "runs": 0.992,
+    "pace_wkt": 0.92,
+    "pace_econ": 0.997,
+    "spin_wkt": 0.882,
+    "spin_econ": 0.994
+   },
+   "South Africa": {
+    "balls": 27955,
+    "runs": 1.003,
+    "pace_wkt": 1.007,
+    "pace_econ": 0.997,
+    "spin_wkt": 1.006,
+    "spin_econ": 1.015
+   },
+   "Sri Lanka": {
+    "balls": 27193,
+    "runs": 0.971,
+    "pace_wkt": 1.031,
+    "pace_econ": 1.006,
+    "spin_wkt": 1.141,
+    "spin_econ": 0.947
+   },
+   "UAE": {
+    "balls": 10624,
+    "runs": 0.924,
+    "pace_wkt": 0.975,
+    "pace_econ": 0.943,
+    "spin_wkt": 0.904,
+    "spin_econ": 0.923
+   },
+   "West Indies": {
+    "balls": 20237,
+    "runs": 0.938,
+    "pace_wkt": 0.989,
+    "pace_econ": 0.969,
+    "spin_wkt": 1.122,
+    "spin_econ": 0.912
+   },
+   "Zimbabwe": {
+    "balls": 19436,
+    "runs": 0.934,
+    "pace_wkt": 0.993,
+    "pace_econ": 0.93,
+    "spin_wkt": 1.095,
+    "spin_econ": 0.955
+   }
+  }
+ },
+ "home_advantage": {
+  "t20": 1.023,
+  "odi": 1.065,
+  "test": 1.092
+ },
+ "familiarity": {
+  "multiday": {
+   "bat": {
+    "asia": {
+     "asia": 0.0,
+     "aus_nz": -0.02,
+     "caribbean": -0.056,
+     "southern_africa": -0.05,
+     "uk_ireland": -0.027
+    },
+    "aus_nz": {
+     "asia": -0.199,
+     "aus_nz": 0.0,
+     "caribbean": -0.19,
+     "southern_africa": 0.013,
+     "uk_ireland": -0.133
+    },
+    "caribbean": {
+     "asia": -0.127,
+     "aus_nz": -0.111,
+     "caribbean": 0.0,
+     "southern_africa": -0.126,
+     "uk_ireland": -0.131
+    },
+    "southern_africa": {
+     "asia": -0.237,
+     "aus_nz": -0.054,
+     "caribbean": -0.04,
+     "southern_africa": 0.0,
+     "uk_ireland": -0.274
+    },
+    "uk_ireland": {
+     "asia": -0.144,
+     "aus_nz": -0.129,
+     "caribbean": -0.136,
+     "southern_africa": 0.04,
+     "uk_ireland": 0.0
+    }
+   },
+   "bowl": {
+    "asia": {
+     "asia": 0.0,
+     "aus_nz": -0.095,
+     "caribbean": -0.102,
+     "southern_africa": -0.155,
+     "uk_ireland": 0.014
+    },
+    "aus_nz": {
+     "asia": -0.122,
+     "aus_nz": 0.0,
+     "caribbean": 0.048,
+     "southern_africa": -0.094,
+     "uk_ireland": -0.028
+    },
+    "caribbean": {
+     "asia": -0.205,
+     "aus_nz": -0.358,
+     "caribbean": 0.0,
+     "southern_africa": -0.012,
+     "uk_ireland": -0.215
+    },
+    "southern_africa": {
+     "asia": -0.03,
+     "aus_nz": -0.012,
+     "caribbean": 0.04,
+     "southern_africa": 0.0,
+     "uk_ireland": 0.133
+    },
+    "uk_ireland": {
+     "asia": -0.199,
+     "aus_nz": -0.114,
+     "caribbean": -0.348,
+     "southern_africa": -0.261,
+     "uk_ireland": 0.0
+    }
+   }
+  },
+  "t20": {
+   "asia": {
+    "asia": 0.0,
+    "aus_nz": -0.14,
+    "caribbean": 0.064,
+    "southern_africa": 0.067,
+    "uk_ireland": -0.019
+   },
+   "aus_nz": {
+    "asia": -0.153,
+    "aus_nz": 0.0,
+    "caribbean": -0.015,
+    "southern_africa": 0.372,
+    "uk_ireland": -0.015
+   },
+   "caribbean": {
+    "asia": -0.144,
+    "aus_nz": -0.179,
+    "caribbean": 0.0,
+    "southern_africa": 0.169,
+    "uk_ireland": 0.142
+   },
+   "southern_africa": {
+    "asia": -0.026,
+    "aus_nz": -0.19,
+    "caribbean": -0.114,
+    "southern_africa": 0.0,
+    "uk_ireland": -0.005
+   },
+   "uk_ireland": {
+    "asia": -0.058,
+    "aus_nz": 0.069,
+    "caribbean": -0.024,
+    "southern_africa": 0.012,
+    "uk_ireland": 0.0
+   }
+  },
+  "odi": {
+   "asia": {
+    "asia": 0.0,
+    "aus_nz": -0.132,
+    "caribbean": -0.021,
+    "southern_africa": 0.081,
+    "uk_ireland": 0.011
+   },
+   "aus_nz": {
+    "asia": 0.013,
+    "aus_nz": 0.0,
+    "caribbean": -0.221,
+    "southern_africa": -0.068,
+    "uk_ireland": -0.068
+   },
+   "caribbean": {
+    "asia": 0.068,
+    "aus_nz": -0.259,
+    "caribbean": 0.0,
+    "southern_africa": 0.037,
+    "uk_ireland": 0.246
+   },
+   "southern_africa": {
+    "asia": 0.071,
+    "aus_nz": -0.031,
+    "southern_africa": 0.0,
+    "uk_ireland": 0.14
+   },
+   "uk_ireland": {
+    "asia": -0.277,
+    "aus_nz": -0.484,
+    "caribbean": -0.223,
+    "southern_africa": -0.351,
+    "uk_ireland": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,95 @@
+{
+  "_doc": "Generator weights. Every scoring term is a multiplier around 1; see engine/ftp/generator.py. Durations: a series of n matches lasts n x match_days + (n - 1) x days_between_matches (rest days between the end of one match and the start of the next); series on one tour are separated by series_gap_days; a tour occupies ceil(days / 7) weeks.",
+  "cycle_years": 4,
+  "publish": {"year_offset": 2, "week": 26},
+
+  "templates": {"tests": [0, 2, 3, 5], "odis": [0, 3, 5], "t20is": [0, 3, 5]},
+  "match_days": {"test": 5, "odi": 1, "t20": 1},
+  "days_between_matches": {"test": 5, "odi": 3, "t20": 2},
+  "series_gap_days": 3,
+  "combined_order": ["test", "odi", "t20"],
+  "combined_tour_factor": 0.85,
+  "test_summer": {"bonus": 1.4, "over_quota": 0.35},
+  "match_value": {"test": 1.0, "odi": 0.5, "t20": 0.25},
+  "length_multiplier": {"tests": {"2": 0.85, "3": 1.0, "4": 1.05, "5": 1.15}, "odis": {"3": 1.0, "5": 1.05}, "t20is": {"3": 1.0, "5": 1.1}},
+  "week_cost_exponent": 1.0,
+
+  "format_week_weight": {"test": 2.0, "odi": 0.8, "t20": 0.6},
+  "format_need_floor": 0.03,
+  "popularity_elasticity": 1.0,
+
+  "rest_weeks_between_tours": 1,
+  "event_buffer_weeks": 1,
+  "season_shoulder_weeks": 2,
+  "season_shoulder_fit": 0.35,
+  "min_season_fit": 0.7,
+  "league_hard_block": 0.15,
+  "league_top_players": 15,
+  "soft_reservation_factor": 0.4,
+
+  "workload_cap_factor": 1.2,
+  "workload_window": 16,
+  "max_weeks_in_window": 15,
+  "second_tour_factor": 0.5,
+  "max_tours_per_direction": 3,
+  "home_away_balance": 1.2,
+  "min_score": 0.0005,
+
+  "wtc": {"series_home": 3, "series_away": 3, "min_tests": 2, "bonus": 1.6, "done_factor": 0.85},
+  "reciprocity": {"return_bonus": 1.3, "repeat_penalty": 0.75},
+  "strength_weight": 0.4,
+
+  "tri_series": {"base_max_per_cycle": 1, "matches": 7, "days_between_matches": 1},
+
+  "pathway": {
+    "_doc": "The associates' one-day pathway (engine/ftp/pathway.py). wcl2: World Cup League 2, the associates with ODI status; cl: the Challenge League, the associates without (50-over matches, List A: not in the ODI ranking). Each plays rounds of tri-series (each pair twice; two sides: a pair twice) spread over a cycle after its World Cup Qualifier, about rounds_per_team rounds a side. League 2's top to_qualifier sides go to the next Qualifier (feeds) before the ranking fills it. At each cycle's start the Challenge League's top promote gain ODI status; while League 2 is over max_teams its bottom sides lose it.",
+    "days_between_matches": 1,
+    "wcl2": {"name": "ICC Men's Cricket World Cup League 2", "format": "odi", "rounds_per_team": 8, "max_teams": 10, "to_qualifier": 3, "feeds": "odi_wc_qualifier"},
+    "cl": {"name": "ICC Men's Cricket World Cup Challenge League", "format": "odi", "rounds_per_team": 4, "promote": 1}
+  },
+
+  "amend": {
+    "_doc": "Mid-cycle amendments (engine/ftp/amend.py): nothing within lead_weeks or with fixtures made is changed. Freed weeks (a cancelled tour, a scrapped ICC edition) of at least min_days are filled with a replacement series where an AI board can. A league edition moves off ICC events only when that saves more than league_gain (overlap weeks x players, + 0.5 a week moved).",
+    "lead_weeks": 4,
+    "min_days": 8,
+    "league_gain": 1.0
+  },
+
+  "politics": {
+    "_doc": "Political rows (engine/ftp/amend.py): each week each pair falls out with chance row_chance x its tension weight (series.json tensions, default 1) / affinity. A row lasts length_seasons (uniform between the two) with no bilateral cricket; the side that pulls out pays the other compensation_share of the host's lost gate (at most compensation_cap of its own normal revenue) and influence, and the pair's affinity is multiplied by affinity_hit.",
+    "row_chance": 0.00003,
+    "length_seasons": [1, 3],
+    "compensation_share": 0.5,
+    "compensation_cap": 0.1,
+    "influence": 8,
+    "affinity_hit": 0.8
+  },
+
+  "structural_rules": [
+    {"id": "odi_decline", "format": "odi", "below": 40, "cycles": 2,
+     "effect": {"max_odis": 3, "tri_series_extra": 2},
+     "doc": "Global ODI popularity under 40 at two consecutive FTP generations: bilateral ODI series capped at 3 and more multi-nation events."},
+    {"id": "test_decline", "format": "test", "below": 35, "cycles": 2,
+     "effect": {"max_tests_non_iconic": 3},
+     "doc": "Test popularity under 35 twice running: only iconic series keep 4-5 Tests."}
+  ],
+
+  "popularity": {
+    "initial": {"test": 55, "odi": 46, "t20": 80},
+    "long_run": {"test": 55, "odi": 45, "t20": 80},
+    "board_weight": 0.4,
+    "weekly_reversion": 0.005,
+    "weekly_sd": 0.35
+  },
+
+  "lobby": {
+    "base_success": 0.45,
+    "power_weight": 0.35,
+    "affinity_weight": 0.5,
+    "disruption": {"request_series": 0.15, "format_bias": 0.05, "protect_window": 0.15, "block_tour": 0.3, "host_event": 0.2},
+    "backlash_threshold": 0.15,
+    "backlash_factor": 0.9,
+    "affinity_recovery": 0.5,
+    "request_bonus": 4.0
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "_doc": "Players as professionals. Every player judges each team he is tied to (national board, franchise, domestic club) on five drivers measured from the world: money, opportunity, stage, status and success. Each driver is worth relationship points on its own scale (not a weighted average, so one driver can outweigh the others), plus a memory of events that fades. The relationship moves each week towards their total. There is no hidden personality: every difference between players comes from their situation. engine/people/drivers.py computes the drivers, engine/people/relations.py the relationship, engine/people/intentions.py what he wants to do.",
+
+  "money": {"scale": 18, "floor": 0.25, "poor_bonus": 1.0, "poor_ref": 400000},
+  "_money": "points = scale x kind multiplier x (1 + poor_bonus x (1 - min(1, his total pay / poor_ref))) x ln(pay / reference). Logarithmic and uncapped: doubling the pay always adds the same points, so a big enough contract can make up for other problems, but each step costs more. Reference = his worth to that team (engine/market/value.team_value); on a national side, the retainer of the grade his rank deserves (none deserved = no money term). Pay below floor x reference counts as floor. Low earners feel money more (poor_bonus).",
+
+  "opportunity": {"drop": 3.0, "gap_unit": 10, "gain": 6, "gain_base": 0.3, "youth_gain": 1.5, "prev_weight": 0.5},
+  "_opportunity": "points = gain x (gain_base + youth_gain x youth) x ln(1 + appearances) - drop x stature x omission gaps / gap_unit. Appearances: his matches for the team this season plus prev_weight x last season (a couple of games lift a youngster a lot). An omission: a match he was available for (not committed to another team or playing elsewhere that day, not sidelined) but left out while someone in his role in that format was picked whom he beats at batting overall, bowling overall and in most of the skills both have; its gap is the rating difference to the weakest such pick, the role's main suit in full and the other half (bowlers: bowling; others: batting). An overseas franchise player only counts against overseas picks when the league's overseas XI limit is full. Gaps are summed this season plus prev_weight x last season. Roles: pacer / spinner (front-line and secondary bowlers who bowl at least as well as they bat), keeper, else his batting role in that format.",
+
+  "stature": {"base": 0.5, "seasons_full": 30, "seasons_weight": 1.0, "peak_weight": 0.4},
+  "_stature": "how much of a legend he is: base + seasons_weight x min(1, seasons played across formats / seasons_full) + peak_weight x max(0, his best rating z). About 0.5 for a newcomer, 2.5 for an all-time great.",
+
+  "youth": {"full_until": 20, "zero_at": 28},
+  "_youth": "1 up to full_until, falling linearly to 0 at zero_at.",
+
+  "patriotism": {"in_squad": 1.0, "capped": 0.4, "scale": 24},
+  "_patriotism": "national sides only: representing the country adds scale x the board's patriotism (data/ftp/boards.json) x in_squad (in a national squad this season) or capped (capped before, not picked now).",
+
+  "stage": {"scale": 6, "ref_fans": 2000000, "z_slope": 1.4, "clip": 3.0},
+  "_stage": "points = scale x kind multiplier x ln(team's num_fans / the stage his ability expects), the log ratio clipped to +-clip. Expected fans = ref_fans x exp(z_slope x his best z): a star expects a big stage, a domestic regular does not.",
+
+  "status": {"scale": 10, "captain": 1.0, "starter": 0.6, "grades": {"A": 0.6, "B": 0.4, "C": 0.2, "D": 0.1}, "expect_per_stature": 0.35},
+  "_status": "points = scale x kind multiplier x (captain + starter x standing in the side + central grade - expect_per_stature x stature). Legends expect recognition. Public backing is a memory event, not part of this term.",
+
+  "success": {"scale": 5, "trophy": 0.5, "trophies_max": 2, "prev_weight": 0.5},
+  "_success": "points = scale x kind multiplier x ((win share this season and prev_weight x last season - 0.5) x 2 + trophy x trophies won this season and last, at most trophies_max). Deliberately small: winning matters least of the five.",
+
+  "kinds": {
+    "national":  {"money": 0.6, "opportunity": 1.3, "stage": 1.0, "status": 1.2, "success": 0.8},
+    "franchise": {"money": 1.3, "opportunity": 0.8, "stage": 1.2, "status": 0.8, "success": 0.8},
+    "domestic":  {"money": 1.0, "opportunity": 1.2, "stage": 0.6, "status": 0.9, "success": 0.7}
+  },
+  "_kinds": "how each driver expresses itself by kind of team (multiplies the driver's scale): representing the country is about opportunity and status, franchise cricket about money and stage, the domestic game about getting games and getting paid.",
+
+  "relationship": {"base": 10, "curve": 80, "drift": 0.15},
+  "_relationship": "target = 100 x tanh((base + sum of driver points + memory) / curve), so large totals saturate instead of clipping. Each week the relationship moves drift of the way to its target. Teams he is no longer tied to keep their last relationship (it is what he remembers of them).",
+
+  "memory": {"half_life": 26, "min": 1.0, "immediate": 0.5,
+             "events": {"noc_granted": 5, "noc_partial": 2, "noc_refused": -18, "released": -30, "not_renewed": -6, "sidelined": -20,
+                        "backed": 10, "criticised": -12, "demand_accepted": 10, "demand_refused": -15, "transfer_refused": -20,
+                        "compel_domestic": -15, "captaincy_lost": -10, "broken_promise": -10, "workload": -3, "extension": 5, "traded_against_will": -1}},
+  "_memory": "events a player remembers, in relationship points, halving every half_life weeks and forgotten below min. An event also moves the relationship at once by immediate x its points (so it registers even with a team he has left); afterwards it acts through the target. noc_refused is scaled by how much he wanted the league (his desire, at least 0.25; x1.5 if he wanted to skip national duty), compel_domestic by 0.5 + his best league desire; sidelined by his standing; traded_against_will by consent.unwilling x how far short of agreeing he was (market.json trades).",
+
+  "intentions": {"appeal_scale": 20, "noc_pull_curve": 50, "quit_relation": -40, "quit_appeal": 15, "quit_min_age": 26, "quit_chance": 0.01,
+                 "transfer_relation": -40, "demand_relation": -10, "demand_star": 0.6, "talks_week": 46, "extension_deadline": 4,
+                 "decline_relation": -20, "decline_appeal": 10, "decline_chance": 0.5, "pay_rise": 0.2, "min_z": -0.6},
+  "_intentions": "League appeal = the money and stage points he would get at an average franchise of that league (his league worth against his best current pay; the league's fan base against the stage he expects). NOC desire = 1 / (1 + exp(-appeal / appeal_scale)); national pull = 0.5 + 0.5 x tanh(national relationship / noc_pull_curve). He asks to skip national duty when desire beats pull (the NOC rules then apply the board's policy). Quits international cricket: national relationship below quit_relation, best appeal above quit_appeal, age quit_min_age+, quit_chance a week (halved if protected). Players make no demands mid-contract. Only when a domestic contract ends and the club means to renew it (from season week talks_week to the renewal in the last week) does he name terms: a star (standing >= demand_star) whose relationship with the club is below demand_relation asks for the fix to his biggest drag a club can give (money: pay_rise more than his worth; opportunity: a regular place, promised to 8 weeks into the next season; status: captaincy and backing; success: investment). Met, he signs on them; appeased with influence, on the usual terms; refused or unanswered, he leaves when the contract ends. Below transfer_relation he will not sign again at all. A manager who offers to extend a domestic contract early (at least the reject_below share of his worth) gets the same: a soured star names his terms instead of answering, the manager has extension_deadline weeks; met, the extension is signed on them (a pay rise asks at least the wage offered); appeased, on the offer as made; refused or unanswered, he stays on his current contract, and these are his terms for it this season (no new ones at renewal). Franchise (auction, draft, signing) and central contracts have no such terms. Declines a central contract: national relationship below decline_relation and best appeal above decline_appeal, with decline_chance. Intentions are computed for players whose best z is at least min_z.",
+
+  "effort": {"low": -20, "low_max": -0.05, "high": 60, "high_max": 0.015},
+  "_effort": "skill offset (log scale) in a match from his relationship with the team he plays for: below low it falls to low_max at -100; above high it rises to high_max at 100.",
+
+  "status_rank": {"top": 3, "z_star": 1.0},
+  "_status_rank": "standing in a side (0-1): 1 for its top players by format z, falling with rank; at least 0.8 if his best z is above z_star."
+}

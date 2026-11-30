@@ -1,0 +1,36 @@
+{
+  "_doc": "How cricket's rules are decided (engine/org/proposals.py). Three kinds of body: the ICC (every national board), each board's domestic game (the board and its clubs) and each franchise league (its host board and its franchises). A motion can be raised in the first open_weeks of the cricket season by a member of the body; it is decided at the start of the next season by weighted vote (passes with more than pass_share of the weight that voted) and applies then. Members lobby by spending influence on another member's vote (lobby).",
+  "open_weeks": 12,
+  "pass_share": 0.5,
+  "icc_votes": {"india": 5, "england": 4, "australia": 4, "pakistan": 2, "south-africa": 2, "new-zealand": 2, "sri-lanka": 2,
+                "bangladesh": 2, "west-indies": 2, "afghanistan": 1.5, "ireland": 1.5, "zimbabwe": 1.5, "associate": 0.5},
+  "_icc_votes": "ICC vote weights: the Big Three most, then the other Test nations, the newer full members, and each associate (associate). A board not listed with associate: false gets the full-member weight 2.",
+  "board_share": 0.5,
+  "_board_share": "in a domestic or league body the board holds this share of the vote; its clubs or franchises share the rest equally (a league with no host board in the game: the franchises alone).",
+  "lobby": {"base": 5, "certainty": 1.6, "weight": 6, "hold": 0.15, "certainty_scale": 0.6},
+  "_lobby": "turning a member's vote costs base x (0.4 + certainty x certainty_factor) x (1 + weight x its share of the body's vote) influence, where certainty (0-1) is how sure it is (|stance| / certainty_scale). A lobbied member then holds the new side with stance hold, so it can be turned back cheaply. Members run by a manager vote themselves and cannot be lobbied.",
+  "ai": {"icc_motion_chance": 0.15, "lobby_share": 0.3, "min_reserve": 25,
+         "league_motion_chance": 0.35, "league_motion_min": 0.3, "franchise_reserve": 5, "purse_step": 0.1, "new_club_free_agents": 0.6},
+  "_ai": "each season an AI board may raise one ICC motion it wants (icc_motion_chance); an AI proposer spends up to lobby_share of its influence above min_reserve turning the cheapest opponents. In each franchise league, with chance league_motion_chance a season, the AI franchise that wants a change most raises it if its stance beats league_motion_min and it keeps franchise_reserve influence after the fee (the salary cap moves purse_step either way, other rules a step). An AI board asks for one club more when it is flush and its unsigned players number new_club_free_agents x a squad (engine/org/proposals.py ai_domestic_motion; how often: influence.json ai.rule_proposal_chance).",
+  "expansion": {"purse": 0.1, "clubs": 0.12},
+  "_expansion": "cricket leans to growth: every member's stance on a bigger salary cap (purse) and on one more domestic club (clubs) is this much warmer than its interests alone say (a smaller cap this much cooler).",
+  "event_formats": {
+    "odi_world_cup": {
+      "super_six": {"label": "Groups, Super Six, semi-finals (2003, 2027)", "stages": {"kind": "super_six", "groups": 2, "advance": 3}, "teams": [12, 16], "direct_share": 0.72, "elite": 0},
+      "round_robin": {"label": "One league, semi-finals (2019, 2023)", "stages": {"kind": "round_robin"}, "teams": [8, 12], "direct_share": 0.8, "elite": 1},
+      "quarter_finals": {"label": "Two groups, quarter-finals (2011, 2015)", "stages": {"kind": "quarter_finals", "groups": 2, "advance": 4}, "teams": [12, 16], "direct_share": 0.72, "elite": -0.5}
+    },
+    "t20_world_cup": {
+      "super_eight": {"label": "Four groups, Super 8, semi-finals (2024, 2026)", "stages": {"kind": "super_eight", "groups": 4, "advance": 2}, "teams": [16, 24], "direct_share": 0.6, "elite": 0},
+      "quarter_finals": {"label": "Four groups, quarter-finals", "stages": {"kind": "quarter_finals", "groups": 4, "advance": 2}, "teams": [16, 24], "direct_share": 0.6, "elite": -0.5},
+      "groups": {"label": "Two groups, semi-finals (small field)", "stages": {"kind": "groups", "groups": 2, "advance": 2}, "teams": [8, 12], "direct_share": 0.75, "elite": 1}
+    },
+    "champions_trophy": {
+      "groups": {"label": "Two groups, semi-finals", "stages": {"kind": "groups", "groups": 2, "advance": 2}, "teams": [8, 10], "elite": 0},
+      "round_robin": {"label": "One league, semi-finals", "stages": {"kind": "round_robin"}, "teams": [6, 8], "elite": 1}
+    }
+  },
+  "_event_formats": "the formats an ICC motion can give an event: its stages (engine/icc.py), the range of teams it takes, the share of places that qualify directly (hosts, previous top, ranking; the rest from the qualifier), and elite (+1: more matches between the strongest sides, -0.5: more room for upsets), which the AI boards weigh by their ranking.",
+  "match_rules": {"ipl": {"impact_player": true}, "dom-india-t20": {"impact_player": true}},
+  "_match_rules": "per competition (intl-t20 for T20 internationals and ICC T20 events, dom-<board>-t20 for a board's domestic T20, a league id): impact_player (IPL rule: each side names substitutes and brings one in at the innings break) and format (t20 or hundred: 100 balls, the Hundred's rules) for the T20 ones; a league's format is its competition's. The bodies change these by motion; the values here are the start."
+}

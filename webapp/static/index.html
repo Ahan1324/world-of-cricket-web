@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The World of Cricket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script>try { const t = localStorage.getItem("cm.theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<div id="start" class="start launcher hidden">
+  <div class="lnSky" aria-hidden="true"><span class="lnLight l1"></span><span class="lnLight l2"></span><span class="lnOval"></span><span class="lnStrip"></span></div>
+  <div class="lnSide">
+    <div class="lnTitle">
+      <span class="lnBall" aria-hidden="true"></span>
+      <div><div class="lnKicker">The</div><h1>World of<br>Cricket</h1></div>
+    </div>
+    <div id="lnContinue" class="lnContinue hidden"></div>
+    <div id="lnUpdate" class="lnUpdate hidden"></div>
+    <nav class="lnMenu" id="startTabs">
+      <button data-t="challenges"><span class="k">01</span>Daily challenge<small>Take over a real match and rewrite history</small></button>
+      <button data-t="new"><span class="k">02</span>New game<small>Take charge of any side in the world</small></button>
+      <button data-t="saves"><span class="k">03</span>Load game<small>Your saved careers</small></button>
+      <button data-t="settings"><span class="k">04</span>Settings<small>Display, about, your files</small></button>
+      <a href="#" id="backToGame" class="hidden lnLink">Back to the game</a>
+      <a href="#" id="bugLink" class="lnLink">Report a bug or idea</a>
+      <a href="#" id="quitLink" class="lnLink">Save &amp; quit</a>
+    </nav>
+    <div class="lnFoot">Every other side is run by the AI. The world plays one day at a time and stops whenever you're needed.<div id="lnVersion" class="lnVersion"></div></div>
+  </div>
+  <div class="startPanel lnPanel">
+    <div id="startSaves" class="hidden">
+      <div class="lnHead"><h2>Load game</h2></div>
+      <div class="startBar" id="savesBar"></div>
+      <div id="saveList" class="saveList"></div>
+    </div>
+    <div id="startNew" class="hidden">
+      <div class="lnHead"><h2>New game</h2><span class="sub2">Pick the side you'll manage: a national team, a franchise or a domestic club.</span></div>
+      <div class="startBar">
+        <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="teamSearch" placeholder="Search teams, leagues, countries…" autocomplete="off"></div>
+        <label class="seed">Save name <input id="newName" placeholder="the team's name" maxlength="60"></label>
+        <label class="seed" title="Seed 1 starts from the prebuilt world in seconds; any other seed builds a new world first (a few minutes).">World seed <input id="newSeed" type="number" value="1" min="1"></label>
+      </div>
+      <div id="catSeg"></div>
+      <div id="grpChips" class="grpChips"></div>
+      <div id="teamList" class="teamList"></div>
+      <p id="worldState" class="sub2 worldState"></p>
+    </div>
+    <div id="startChallenges" class="hidden">
+      <div class="lnHead"><h2>Challenges</h2><span class="sub2">A real match, taken up at the moment it turned. Captain a side and change how it ends.</span></div>
+      <div id="chBody"></div>
+    </div>
+    <div id="startSettings" class="hidden">
+      <div class="lnHead"><h2>Settings</h2></div>
+      <div class="lnSetting"><div><b>Theme</b><div class="sub2">The look of the game's screens. The launcher stays dark.</div></div><div id="themeSeg"></div></div>
+      <div class="lnSetting"><div><b>Tours</b><div class="sub2">The short guided tours of the launcher, a career and the match screen.</div></div><button class="ghost" id="tourAgain">Show the tours again</button></div>
+      <div class="lnHead" style="margin-top:22px"><h2>About</h2></div>
+      <div id="aboutBox" class="aboutBox"></div>
+    </div>
+    <p id="startStatus" class="startStatus"></p>
+  </div>
+  <div id="teamPreview" class="tpWrap hidden"></div>
+</div>
+
+<div id="app" class="shell hidden">
+  <aside class="side">
+    <div class="brand"><span class="logo"></span><span>The World of Cricket</span></div>
+    <a class="teamCard" data-nav="home" id="teamCard"></a>
+    <nav id="menu" class="menu"></nav>
+    <div class="sideFoot">
+      <button class="ghost sm" id="themeBtn" title="Switch light / dark"></button>
+      <button class="ghost sm" id="soundBtn" title="Sound effects on / off"></button>
+      <a href="#" id="newGameLink">Saves &amp; new game</a>
+      <a href="#" id="bugLinkGame">Report a bug</a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <button class="iconBtn" id="backBtn" title="Back"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="crumbs" id="crumbs"></div>
+      <div class="topRight">
+        <button class="ghost feedBtn hidden" id="feedBtn" title="Results as they come in"></button>
+        <label class="lensBox" title="What the rating chips show everywhere: Ability (what he is), Playing at (ability with his form), Form (what his recent matches add or take, in rating points), Prime (his expected or past peak), or Stats only (no ratings: judge players on their numbers)">
+          <span>Ratings</span><select id="lensSel"></select></label>
+        <a class="nextChip" id="nextChip"></a>
+        <div class="dateBlock" id="dateBlock"></div>
+        <button class="ghost" id="dayBtn" title="Play a single day">Next day</button>
+        <button class="go" id="advanceBtn"><span id="advanceLabel">Continue</span><svg viewBox="0 0 24 24"><polygon points="6 4 18 12 6 20 6 4"/></svg></button>
+      </div>
+    </header>
+    <div class="runbar hidden" id="runbar">
+      <span class="pulse"></span><b>Simulating</b>
+      <span class="runDate" id="runDate"></span>
+      <span class="runStat"><b id="runDays">0</b> days</span>
+      <span class="runStat"><b id="runMatches">0</b> matches worldwide</span>
+      <span class="runSweep"></span>
+      <button class="stop" id="stopBtn"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>Stop</button>
+    </div>
+    <div class="feed panel hidden" id="feed"></div>
+    <main id="view" class="view"></main>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal"><div class="modalBox panel"><button class="iconBtn close" id="modalClose" title="Close"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><div id="modalBody"></div></div></div>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+<script src="/static/app.js"></script>
+<script src="/static/org.js"></script>
+<script src="/static/auction.js"></script>
+<script src="/static/trades.js"></script>
+</body>
+</html>
