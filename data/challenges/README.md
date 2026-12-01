@@ -35,6 +35,7 @@ match where one passage is (Headingley's last wicket, 30 off 30), and as one sid
 | `format_name` | `Test`, `ODI` or `T20` (`rules_key` to pick another rules set). |
 | `teams`, `team_names` | The two sides (home first) and their shown names. |
 | `country`, `ground`, `ground_name`, `week` | Where it is played (`ground`: a ground id from the start world), the week of the year for the weather. |
+| `rain` | Multi-day only: set rain in place of the climate's from the start on, `{overs, until}`: about `overs` lost (0.8-1.2x, one or two spells, drawn per attempt) before ball `until` of the match (540 a day, 180 a session; 2520 = the last session of day 5). |
 | `names` | Player id -> shown name, where the game's name is not the usual one. |
 | `tiers` | Player id -> bowler tier (`front`, `secondary`, `part`, `none`), for a bowler the record does not know. |
 | `playable` | The sides the player may captain (default both). |

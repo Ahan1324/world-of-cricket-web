@@ -59,7 +59,38 @@ def start_state(ch: dict) -> dict:
 def weather(ch: dict, seed) -> dict:
     """The attempt's weather at the ground (the country's climate for that week of the year)."""
     days = ch["rules"].get("days") or 1
-    return WX.draw(seed, f"challenge|{ch['id']}", ch.get("country"), ch.get("week", 26), days)
+    wx = WX.draw(seed, f"challenge|{ch['id']}", ch.get("country"), ch.get("week", 26), days)
+    if ch.get("rain") and days > 1:
+        set_rain(ch, wx, random.Random(f"{seed}|rain|{ch['id']}"))
+    return wx
+
+
+def set_rain(ch: dict, wx: dict, rng: random.Random) -> None:
+    """A multi-day challenge's set rain (`rain`: {overs, until}): about `overs` lost in one or two spells, drawn per
+    attempt between the start's clock and `until` (ball of the match), in place of the climate's rain from today on."""
+    spec, D = ch["rain"], WX.DAY
+    lo, hi = ch["state"].get("clock", 0), spec.get("until", len(wx["days"]) * D)
+    segs = [(max(lo, d * D), min(hi, (d + 1) * D)) for d in range(lo // D, len(wx["days"]))]
+    segs = [s for s in segs if s[1] - s[0] >= 6]
+    for d in wx["days"][lo // D:]:
+        d.update(rain=[], wet=False, light=False, mins=0)
+    if not segs:
+        return
+    total = 6 * max(1, round(spec["overs"] * (0.8 + 0.4 * rng.random())))
+    parts = [total] if rng.random() < 0.5 else [total // 12 * 6 + 6, total - (total // 12 * 6 + 6)]
+    free = list(segs)
+    for n in (p for p in parts if p > 0):
+        a, b = rng.choices(free, weights=[e - s for s, e in free])[0]
+        n = min(n, b - a)
+        at = a + 6 * rng.randrange((b - a - n) // 6 + 1)
+        free.remove((a, b))
+        free += [s for s in ((a, at), (at + n, b)) if s[1] - s[0] >= 6]
+        day = wx["days"][at // D]
+        day["rain"] = sorted(day["rain"] + [[at % D, n]])
+        day.update(wet=True, cloud=max(day["cloud"], 0.8), forecast=max(day["forecast"], round(0.6 + 0.3 * rng.random(), 2)),
+                   mins=round(sum(l for _, l in day["rain"]) / 6 * WX.MIN_PER_OVER))
+        if not free:
+            break
 
 
 def play(ch: dict, seed, control=None, log: list | None = None) -> dict:

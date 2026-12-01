@@ -1725,11 +1725,13 @@ function openLive(fid, first, review = false) {   // review: a played match's sc
     <div class="lvBoard" id="lvBoard"></div>
     <div class="lvMain"><div class="lvLeft"><section class="panel pad lvCard"><div class="lvTabs" id="lvTabs"></div><div id="lvTable"></div></section>
         <section class="panel pad lvFeed"><div class="ph">Ball by ball</div><div id="lvOver"></div></section></div>
-      <aside class="lvSide"><section class="panel pad"><div class="ph">At the crease <span id="lvFreeze"></span></div><div id="lvCrease"></div><div id="lvPart" class="lvPart"></div></section>
-        <section class="panel pad"><div class="ph">Bowling</div><div id="lvBowler"></div><div id="lvField"></div></section></aside></div>
+      <aside class="lvSide"><section class="panel pad lvCreaseSec"><div class="ph">At the crease <span id="lvFreeze"></span></div><div id="lvCrease"></div><div id="lvPart" class="lvPart"></div></section>
+        <section class="panel pad lvBowlSec"><div class="ph">Bowling</div><div id="lvBowler"></div><div id="lvField"></div></section></aside></div>
+    <nav class="lvPanes" id="lvPanes" aria-label="Match screen">${LV_PANES.map(([k, t]) => `<button class="ghost" data-lpane="${k}">${t}</button>`).join("")}</nav>
     <div class="lvPick hidden" id="lvPick"></div><div class="lvHub hidden" id="lvHub"></div><div class="lvPick lvMile hidden" id="lvMile"></div>
     <div class="lvFx" id="lvFx" aria-hidden="true"></div>`;
   el.onclick = liveClick;
+  lvPane(LV.pane);
   const tb = $("#lvTable", el);
   tb.onmousemove = e => { const t = !LV.drag && e.target.closest("[data-tip]"); t ? tip(e, t.dataset.tip) : hideTip(); };
   tb.onmouseleave = hideTip;
@@ -1805,11 +1807,21 @@ async function liveField(bowler, field) {
   const F = LV.d && LV.d.fields, batter = F && F.batter && !LV.fieldAll ? F.batter : undefined;
   try { drawLive(await lvPost("/api/live/orders", { fixture: LV.fid, bowler, field, batter })); } catch (e) { toast(`<b>Can't:</b> ${esc(e.message)}`); }
 }
+// a phone held sideways shows one pane at a time (style.css): the middle, the scorecard or the commentary
+const LV_PANES = [["play", "Middle"], ["card", "Scorecard"], ["feed", "Commentary"]];
+function lvPane(k) {
+  LV.pane = LV_PANES.some(([x]) => x === k) ? k : "play";
+  const el = $("#liveScreen"); if (!el) return;
+  el.dataset.pane = LV.pane;
+  $$("#lvPanes [data-lpane]").forEach(b => b.classList.toggle("on", b.dataset.lpane === LV.pane));
+  const main = $(".lvMain", el); if (main) main.scrollTop = 0;
+}
 function liveClick(e) {
-  const t = e.target.closest("[data-lvp], [data-lcmd], [data-ltab], [data-linn], [data-lpick], [data-lchange], [data-lclose], [data-lend], [data-lfield], [data-lfall], [data-lmenu], [data-lopt], [data-lreview], [data-lcard], [data-lcardx], [data-agg], [data-lfarm], [data-scrubx], [data-lsnd], [data-lauto], [data-chshare], [data-chagain], [data-lbug]");
+  const t = e.target.closest("[data-lpane], [data-lvp],[data-lcmd], [data-ltab], [data-linn], [data-lpick], [data-lchange], [data-lclose], [data-lend], [data-lfield], [data-lfall], [data-lmenu], [data-lopt], [data-lreview], [data-lcard], [data-lcardx], [data-agg], [data-lfarm], [data-scrubx], [data-lsnd], [data-lauto], [data-chshare], [data-chagain], [data-lbug]");
   if (!t || t.disabled) return;
   e.preventDefault(); e.stopPropagation();
   if (e.detail && t.blur && (t.dataset.lcmd || t.dataset.agg || t.dataset.lsnd !== undefined || t.dataset.lauto !== undefined)) t.blur();   // a mouse click: Space stays "next ball"
+  if (t.dataset.lpane) return lvPane(t.dataset.lpane);
   if (t.dataset.lsnd !== undefined) { SFX.toggle(); soundLabel(); LV.ctlKey = ""; return drawLive(LV.d); }
   if (t.dataset.agg) { const [pid, v] = t.dataset.agg.split(":"); return liveAggr(pid, +v); }
   if (t.dataset.lfarm !== undefined) return liveFarm(t.dataset.lfarm);
@@ -4724,28 +4736,37 @@ function chCanvas(card, share) {
 
   // where to get it
   x.fillStyle = "#e6dfd1"; x.fillRect(P, 598, W - 2 * P, 1.5);
-  text(fit(share.tagline || "Rewrite cricket history.", CH_FONT(600, 19), 520), P, 644, CH_FONT(600, 19), "#334155");
   const link = share.link_text || (share.download_url || "").replace(/^https?:\/\//, "");
+  let room = W - 2 * P;
   if (link) {
     const lead = (share.call || "Get the game") + "  →";
-    x.font = CH_FONT(600, 15); const lw = x.measureText(lead).width;
+    x.font = CH_FONT(600, 13); const lw = x.measureText(lead).width;
     x.font = CH_FONT(800, 19); const uw = x.measureText(link).width;
     const bw = Math.max(lw, uw) + 44, bxx = W - P - bw;
     rr(bxx, 612, bw, 54, 14); x.fillStyle = "#0f172a"; x.fill();
     text(lead, bxx + 22, 632, CH_FONT(600, 13), "#cbd5e1");
     text(link, bxx + 22, 655, CH_FONT(800, 19), "#ffd000");
+    room = bxx - P - 24;
   }
+  text(fit(share.tagline || "Rewrite cricket history.", CH_FONT(600, 19), room), P, 644, CH_FONT(600, 19), "#334155");
   return cv;
 }
 function chShareText(card, share) {
   const stars = "★".repeat(card.stars) + "☆".repeat(Math.max(0, card.max_stars - card.stars));
   const tags = (share.hashtags || []).map(h => "#" + h).join(" ");
-  return `${card.title}: I captained ${card.side} and ${card.outcome === "win" ? "rewrote history" : "gave it everything"}. ${card.result} ${stars}\n${share.call || "Can you do better?"}${tags ? "\n" + tags : ""}`;
+  const day = card.daily ? new Date(card.daily + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "";
+  const head = `${share.game_name || "The World of Cricket"} ${day ? `daily challenge, ${day}` : "challenge"}: ${card.title}`;
+  return `${head}\nI captained ${card.side}. ${String(card.result || "").replace(/\.$/, "")}. ${stars}\n${share.call || "Get the game"}${tags ? "\n" + tags : ""}`;
 }
+// the web version's footer for the card and the post: what the challenge is and where to play it, said plainly
+const CH_WEB_SHARE = {
+  tagline: "Daily challenge: take over a real match and try to change the result.",
+  call: "Play the daily challenge",
+};
 async function chShare(card) {
   if (!card) return toast("Nothing to share yet.");
   const base = (LV.d && LV.d.challenge && LV.d.challenge.share) || (CHD && CHD.share) || {};
-  const share = WEB ? Object.assign({}, base, { download_url: location.origin + "/", link_text: location.host, call: "Can you do better? Play it now" }) : base;
+  const share = WEB ? Object.assign({}, base, CH_WEB_SHARE, { download_url: location.origin + "/", link_text: location.host }) : base;
   const cv = chCanvas(card, share), png = cv.toDataURL("image/png"), url = share.download_url || "";
   const blob = await new Promise(r => cv.toBlob(r, "image/png"));
   const name = `world-of-cricket-${(card.title || "result").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.png`;
