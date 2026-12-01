@@ -6,7 +6,8 @@ by a page. A player is the random id his browser keeps (sent as X-Player) with t
 plus the id's first letters). The store is SQLite (CRICKET_BOARD_DB, default saves/challenge_board.db); on Render it
 sits on the persistent disk (render.yaml), or a redeploy would wipe it.
 
-A challenge's leaderboard counts attempts made on its own day (a daily challenge) or on any day (one without a date):
+A challenge's leaderboard counts attempts made on its own day (a daily challenge; with `closes`, any day up to it,
+since none can start after it) or on any day (one without a date):
 each player's best stars, then fewest attempts to first reach them, then who got there first. The overall board adds
 up each player's best stars over all challenges.
 """
@@ -95,7 +96,7 @@ def record(ch: dict, side: str, pid: str, out: dict, day: str) -> None:
         c.execute("INSERT INTO attempts (challenge, version, daily, player, side, outcome, stars, max_stars, played, at, on_day) "
                   "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                   (ch["id"], ch.get("version", 1), daily, pid, side, out["outcome"], int(out["stars"]), int(out["max_stars"]),
-                   day, time.time(), int(not daily or daily == day)))
+                   day, time.time(), int(not daily or daily == day or bool(ch.get("closes")) and daily <= day)))
 
 
 def _names(c, ids) -> dict:

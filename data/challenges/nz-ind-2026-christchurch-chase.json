@@ -1,7 +1,8 @@
 {
  "id": "nz-ind-2026-christchurch-chase",
- "version": 3,
+ "version": 5,
  "daily": "2026-11-30",
+ "closes": "2026-12-02T00:00:00+05:30",
  "title": "Christchurch: 418 to win",
  "hub_title": "India's chase begins",
  "subtitle": "New Zealand v India, 2nd Test, Hagley Oval, Christchurch, 2026",
@@ -27,7 +28,9 @@
  "ground": "7152cefb",
  "ground_name": "Hagley Oval, Christchurch",
  "week": 48,
- "rain": {"overs": 20, "until": 2520},
+ "rain": {"overs": 20, "from": 2160, "until": 2520},
+ "sky": {"cloud_max": 0.35, "humidity_max": 60},
+ "pitch_set": {"new_ball_pace": 0.95},
  "playable": [
   "india"
  ],
@@ -5750,7 +5753,7 @@
   "spin_wkt": 0.859,
   "pace_econ": 0.989,
   "spin_econ": 1.003,
-  "new_ball_pace": 0.989,
+  "new_ball_pace": 0.95,
   "wear_spin": 0.907
  },
  "rules": {

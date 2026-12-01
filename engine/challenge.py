@@ -62,17 +62,24 @@ def weather(ch: dict, seed) -> dict:
     wx = WX.draw(seed, f"challenge|{ch['id']}", ch.get("country"), ch.get("week", 26), days)
     if ch.get("rain") and days > 1:
         set_rain(ch, wx, random.Random(f"{seed}|rain|{ch['id']}"))
+    if ch.get("sky"):
+        today = ch["state"].get("clock", 0) // WX.DAY if days > 1 else 0
+        for d in wx["days"][today:]:
+            d["cloud"] = min(d["cloud"], ch["sky"].get("cloud_max", 1.0))
+            d["humidity"] = min(d["humidity"], ch["sky"].get("humidity_max", 100))
     return wx
 
 
 def set_rain(ch: dict, wx: dict, rng: random.Random) -> None:
-    """A multi-day challenge's set rain (`rain`: {overs, until}): about `overs` lost in one or two spells, drawn per
-    attempt between the start's clock and `until` (ball of the match), in place of the climate's rain from today on."""
+    """A multi-day challenge's set rain (`rain`: {overs, from, until}): about `overs` lost in one or two spells, drawn
+    per attempt between ball `from` (default the start's clock) and `until` of the match, in place of the climate's
+    rain from today on."""
     spec, D = ch["rain"], WX.DAY
-    lo, hi = ch["state"].get("clock", 0), spec.get("until", len(wx["days"]) * D)
+    clock = ch["state"].get("clock", 0)
+    lo, hi = max(clock, spec.get("from", 0)), spec.get("until", len(wx["days"]) * D)
     segs = [(max(lo, d * D), min(hi, (d + 1) * D)) for d in range(lo // D, len(wx["days"]))]
     segs = [s for s in segs if s[1] - s[0] >= 6]
-    for d in wx["days"][lo // D:]:
+    for d in wx["days"][clock // D:]:
         d.update(rain=[], wet=False, light=False, mins=0)
     if not segs:
         return
@@ -87,7 +94,7 @@ def set_rain(ch: dict, wx: dict, rng: random.Random) -> None:
         free += [s for s in ((a, at), (at + n, b)) if s[1] - s[0] >= 6]
         day = wx["days"][at // D]
         day["rain"] = sorted(day["rain"] + [[at % D, n]])
-        day.update(wet=True, cloud=max(day["cloud"], 0.8), forecast=max(day["forecast"], round(0.6 + 0.3 * rng.random(), 2)),
+        day.update(wet=True, forecast=max(day["forecast"], round(0.6 + 0.3 * rng.random(), 2)),
                    mins=round(sum(l for _, l in day["rain"]) / 6 * WX.MIN_PER_OVER))
         if not free:
             break

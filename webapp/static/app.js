@@ -4572,6 +4572,7 @@ const OUTCOME = { win: "Won", draw: "Drawn", tie: "Tied", loss: "Lost" };
 const chStars = (n, max = 3, cls = "") => `<span class="chStars ${cls}" title="${n} of ${max} stars">${Array.from({ length: max }, (_, i) => `<i class="${i < n ? "on" : ""}">★</i>`).join("")}</span>`;
 const chScore = c => `${esc(c.team)} ${c.runs}${c.wkts < 10 ? "/" + c.wkts : ""}${c.declared ? "d" : ""}`;
 const chIso = s => { const d = new Date(s + "T00:00:00Z"); return isNaN(d) ? s : d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
+const chCloses = c => { const d = c.closes && new Date(c.closes); return d && !isNaN(d) && c.status === "today" ? `Closes ${d.toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} your time` : ""; };
 let CHD = null;
 async function drawChallenges() {
   const box = $("#chBody");
@@ -4584,7 +4585,7 @@ async function drawChallenges() {
   const story = c => c.intro ? `<details class="chMore"><summary>The story so far</summary><p>${esc(c.intro)}</p>${c.real ? `<p class="sub2">${esc(c.real)}</p>` : ""}
       ${c.notes ? `<p class="sub2">${esc(c.notes)}</p>` : ""}${(c.sources || []).length ? `<p class="sub2">Sources: ${c.sources.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${i + 1}</a>`).join(" ")}</p>` : ""}</details>` : "";
   const today = t ? `<div class="chToday">
-      <div class="chKicker">Today's challenge · ${chIso(d.date)}</div>
+      <div class="chKicker">Today's challenge · ${chIso(d.date)}${chCloses(t) ? ` · ${chCloses(t)}` : ""}</div>
       <h3>${esc(t.title)}</h3><div class="sub2">${esc(t.subtitle || "")}</div>
       <div class="chScores">${t.score.map(chScore).join(" · ")}</div>
       <p class="chSit">${esc(t.situation || "")}</p>${story(t)}
@@ -4594,7 +4595,7 @@ async function drawChallenges() {
   const others = d.all.filter(c => !t || c.id !== t.id);
   const item = c => `<div class="chItem ${c.can_play ? "" : "locked"}">
       <div class="chItemHead"><b>${esc(c.title)}</b> ${c.status === "upcoming" ? `<span class="chip">Opens ${chIso(c.daily)}</span>` : c.status === "past" && !c.record ? `<span class="chip">Missed</span>` : rec(c)}</div>
-      <div class="sub2">${esc(c.subtitle || "")}${c.daily && c.status !== "upcoming" ? ` · daily challenge ${chIso(c.daily)}` : ""}</div>
+      <div class="sub2">${esc(c.subtitle || "")}${c.daily && c.status !== "upcoming" ? ` · daily challenge ${chIso(c.daily)}` : ""}${chCloses(c) ? ` · ${chCloses(c)}` : ""}</div>
       ${c.status === "upcoming" && !d.unlocked ? "" : `<div class="sub2">${c.score.map(chScore).join(" · ")}</div>${story(c)}`}
       ${c.can_play ? `<div class="chSides sm">${sideBtns(c)}</div>` : ""}
       ${d.board && c.status !== "upcoming" ? `<button class="ghost sm chBoardBtn" data-chboard="${esc(c.id)}">Leaderboard</button>` : ""}</div>`;

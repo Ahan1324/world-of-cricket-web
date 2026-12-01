@@ -6,7 +6,8 @@ The catalogue is every challenge file shipped with the game (data/challenges/*.j
 challenges folder next to the saves (saves/challenges/, packaged: %LOCALAPPDATA%\\CricketManager\\saves\\challenges),
 where downloaded challenges go; a file there with a challenge's id and a higher `version` wins.
 
-A daily challenge (one with a `daily` date) can be played on that day only: before it, it is hidden (the launcher
+A daily challenge (one with a `daily` date) can be played on that day only (or, with `closes`, from that day until
+that fixed instant, the same moment in every time zone): before it, it is hidden (the launcher
 learns only the next one's date), after it it is listed as played or missed. One without a date is open every day, and on a day with no daily challenge one of
 those is today's, picked by the date (the same for everyone). For testing, CRICKET_UNLOCK_CHALLENGES=1 opens them
 all and CRICKET_TODAY=YYYY-MM-DD sets the day (environment variables, read on each request). On the web server
@@ -105,13 +106,28 @@ def unlocked() -> bool:
     return os.environ.get("CRICKET_UNLOCK_CHALLENGES", "").strip().lower() in ("1", "true", "yes", "on")
 
 
+def closes(ch: dict) -> dt.datetime | None:
+    """A daily challenge's fixed closing instant (`closes`, ISO with its UTC offset), the same moment everywhere; None:
+    it closes at the end of its day on the player's own clock."""
+    try:
+        t = dt.datetime.fromisoformat(ch.get("closes") or "")
+    except ValueError:
+        return None
+    return t if t.tzinfo else None
+
+
 def status(ch: dict, day: dt.date | None = None) -> str:
-    """today (its day), upcoming, past, or open (no date: any day)."""
+    """today (its day, or from its day until `closes`), upcoming, past, or open (no date: any day)."""
     d = ch.get("daily")
     if not d:
         return "open"
     iso = (day or today()).isoformat()
-    return "today" if d == iso else "upcoming" if d > iso else "past"
+    if d > iso:
+        return "upcoming"
+    end = closes(ch)
+    if end:
+        return "today" if dt.datetime.now(dt.timezone.utc) < end else "past"
+    return "today" if d == iso else "past"
 
 
 def can_play(ch: dict) -> bool:
@@ -119,12 +135,16 @@ def can_play(ch: dict) -> bool:
 
 
 def today_id(day: dt.date | None = None) -> str | None:
-    """Today's challenge: the one dated today, else one of those with no date picked by the date, else none."""
+    """Today's challenge: the one dated today, else an earlier one still open (`closes`), else one of those with no
+    date picked by the date, else none."""
     iso = (day or today()).isoformat()
     cat = catalog()
     dated = [c for c in cat.values() if c.get("daily") == iso]
     if dated:
         return sorted(dated, key=lambda c: c["id"])[0]["id"]
+    running = [c for c in cat.values() if c.get("daily") and status(c, day) == "today"]
+    if running:
+        return sorted(running, key=lambda c: (c["daily"], c["id"]))[-1]["id"]
     ids = sorted(k for k, c in cat.items() if not c.get("daily"))
     return ids[int(hashlib.sha256(iso.encode()).hexdigest()[:8], 16) % len(ids)] if ids else None
 
@@ -259,6 +279,7 @@ def brief(ch: dict, rows: dict | None = None) -> dict:
     out = {k: ch.get(k) for k in keep}
     out["playable"] = playable(ch)
     out["status"], out["can_play"] = status(ch), can_play(ch)
+    out["closes"] = closes(ch) and ch["closes"]
     out["sides"] = {t: dict(goal=s.get("goal"), stars=s.get("stars"), xi=[ch["players"][x]["name"] for x in s["xi"]])
                     for t, s in ch["sides"].items()}
     st = ch.get("state") or {}

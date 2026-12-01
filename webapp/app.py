@@ -1751,6 +1751,10 @@ def challenge_start():
         return jsonify(error="this challenge is not played as that side"), 400
     if not CHL.can_play(ch):
         when = CHL.dt.date.fromisoformat(ch["daily"]).strftime("%a %d %b %Y")
+        end = CHL.closes(ch)
+        if end:
+            return jsonify(error=f"this is the daily challenge for {when}: it closed at {end.strftime('%H:%M %a %d %b')} "
+                                 f"(UTC{end.strftime('%z')[:3]}:{end.strftime('%z')[3:]})"), 403
         return jsonify(error=f"this is the daily challenge for {when}: it can only be played that day"), 403
     seed = secrets.randbelow(2 ** 31)
     fid = f"ch-{ch['id']}-{seed}"

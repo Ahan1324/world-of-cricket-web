@@ -29,13 +29,16 @@ match where one passage is (Headingley's last wicket, 30 off 30), and as one sid
 |---|---|
 | `id`, `version` | Unique id; raise `version` when an updated file should replace an older one. |
 | `daily` | `YYYY-MM-DD`: the day it is the daily challenge. On a day with none, one is picked from all of them by the date. |
+| `closes` | Optional, with `daily`: a fixed closing instant with its UTC offset, e.g. `2026-12-02T00:00:00+05:30` (the end of 1 December in IST). It opens on its `daily` date on the player's clock as usual, but closes at this one moment everywhere, not at each player's midnight; until then it stays playable (and is today's challenge on a day with no dated one). Use it for a match being played, to keep the challenge open until the real match ends. |
 | `title`, `subtitle`, `hub_title` | Names on the launcher, the share card and the match centre. |
 | `situation` | Where the match stands, shown before the first ball. |
 | `intro`, `real`, `notes`, `sources` | The story so far, what really happened, what the data lacked, links. |
 | `format_name` | `Test`, `ODI` or `T20` (`rules_key` to pick another rules set). |
 | `teams`, `team_names` | The two sides (home first) and their shown names. |
 | `country`, `ground`, `ground_name`, `week` | Where it is played (`ground`: a ground id from the start world), the week of the year for the weather. |
-| `rain` | Multi-day only: set rain in place of the climate's from the start on, `{overs, until}`: about `overs` lost (0.8-1.2x, one or two spells, drawn per attempt) before ball `until` of the match (540 a day, 180 a session; 2520 = the last session of day 5). |
+| `rain` | Multi-day only: set rain in place of the climate's from the start on, `{overs, from, until}`: about `overs` lost (0.8-1.2x, one or two spells, drawn per attempt) between balls `from` (default the start) and `until` of the match (540 a day, 180 a session; 2160 = the start of day 5, 2520 = its last session). |
+| `sky` | `{cloud_max, humidity_max}` caps the weather from the start on (cloud 0.35 and humidity 60 give the new ball no help from the air). |
+| `pitch_set` | Pitch values set by hand over the ground's (e.g. `new_ball_pace` 0.95: the new ball helps the quicks 5% less); `make_challenge.py` keeps them. |
 | `names` | Player id -> shown name, where the game's name is not the usual one. |
 | `tiers` | Player id -> bowler tier (`front`, `secondary`, `part`, `none`), for a bowler the record does not know. |
 | `playable` | The sides the player may captain (default both). |
