@@ -1336,7 +1336,7 @@ def live_view(w, f, lv: LiveMatch, since: int | None = None) -> dict:
                     session=("Morning", "Afternoon", "Evening")[(b % D) // S], overs_left_today=round((D - b % D) / 6, 1),
                     overs_left=round((s["clock"]["max"] - b) / 6, 1), brk=s["break_label"], lead=lead,
                     ball_age=round(s["ball_age"] / 6, 1), new_ball_due=s["new_ball_due"], newball_req=s["newball_req"],
-                    declare_req=s["declare_req"], lost=round(s["clock"].get("lost", 0) / 6),
+                    declare_req=s["declare_req"], can_declare=s.get("can_declare", False), lost=round(s["clock"].get("lost", 0) / 6),
                     weather=WX.words(s["weather"]["days"][min(b // D, len(s["weather"]["days"]) - 1)]) if s.get("weather") else None)
     toss = s["toss"] and f"{name(w, s['toss'][0])} won the toss and chose to {s['toss'][1]}"
     played = f["status"] == "played"
@@ -1739,7 +1739,8 @@ def challenge_name():
 
 @app.route("/api/challenge/start", methods=["POST"])
 def challenge_start():
-    """{"id", "side"}: a new attempt with a fresh seed, played on the match screen (/api/live?fixture=<its id>)."""
+    """{"id", "side", "replace"?}: a new attempt with a fresh seed, played on the match screen (/api/live?fixture=<its
+    id>). replace: the attempt being restarted, closed unfinished (not recorded)."""
     import secrets
     body = request.get_json(force=True) or {}
     ch = CHL.catalog().get(body.get("id"))
@@ -1782,6 +1783,9 @@ def challenge_start():
             except Exception as e:                     # the board never stops a result reaching the page
                 print(f"challenge board: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
     with CH_LOCK:
+        old = str(body.get("replace") or "")
+        if old.startswith("ch-") and old in CH_LIVE and (not WEB or CH_OWNER.get(old) == _who()):
+            _ch_drop(old)
         if WEB:
             who = _who()
             if not _ch_room(who):

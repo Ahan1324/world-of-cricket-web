@@ -1853,6 +1853,10 @@ function liveClick(e) {
   if (t.dataset.chshare !== undefined) return chShare(LV.d.challenge.card);
   if (t.dataset.lbug !== undefined) return openReport();
   if (t.dataset.chagain !== undefined) return chPlay(LV.d.challenge.id, LV.d.challenge.side);
+  if (t.dataset.chrestart !== undefined) {
+    if (!confirm("Restart this challenge from the beginning? This attempt is thrown away and not recorded.")) return;
+    return chPlay(LV.d.challenge.id, LV.d.challenge.side, LV.d.fixture.id);
+  }
   if (t.dataset.chboard !== undefined) return chBoard(t.dataset.chboard || null);
   if (t.dataset.lopt) { const [k, v] = t.dataset.lopt.split(":"); LV[k] = v === "1" ? true : v === "0" ? false : v; return lvDrawTable(LV.d); }
 }
@@ -1973,10 +1977,10 @@ function drawLive(d) {
         : T && T.lead ? `<div class="lvSticker">${esc(T.lead.team)}<small>${T.lead.runs >= 0 ? `lead by ${T.lead.runs}` : `trail by ${-T.lead.runs}`}</small></div>` : ""}
       <div class="lvRates2">${cc.balls ? `<span>Run rate</span><b>${(6 * cc.runs / cc.balls).toFixed(2)}</b>` : ""}${d.chase && d.chase.rate != null ? `<span>Req rate</span><b>${d.chase.rate}</b>` : ""}
         ${l5 ? `<span>Last ${l5[2]} ov</span><b>${l5[0]}/${l5[1]}</b>` : ""}</div></div>` : "";
-  const canDeclare = d.multi && myBat && !d.done, canNew = d.multi && myBowl && T && T.new_ball_due && !d.done;
+  const canDeclare = d.multi && myBat && !d.done && T && T.can_declare, canNew = d.multi && myBowl && T && T.new_ball_due && !d.done;
   $("#liveScreen").classList.toggle("lvReview", !!LV.review);
   const playing = ["over", "sim"].includes(d.mode) && !busy && !LV.auto;
-  const ctlKey = [busy, playing, d.restoring, canDeclare, T && T.declare_req, canNew, T && T.newball_req, d.between, LV.review, SFX.on, LV.auto].join("|");
+  const ctlKey = [busy, playing, d.restoring, canDeclare, T && T.declare_req, canNew, T && T.newball_req, d.between, LV.review, SFX.on, LV.auto, !!d.challenge && !d.done].join("|");
   const snd = `<button class="ghost lvSnd ${SFX.on ? "" : "off"}" data-lsnd title="Sound effects (M)" aria-pressed="${SFX.on}">${SFX.on ? "Sound on" : "Sound off"}</button>`;
   if (ctlKey !== LV.ctlKey && LV.review) {
     LV.ctlKey = ctlKey;
@@ -1985,6 +1989,7 @@ function drawLive(d) {
     LV.ctlKey = ctlKey;
     $("#lvCtl").innerHTML = `${d.restoring ? `<span class="sub2">Picking up the match…</span>` : ""}
       ${snd}<button class="ghost" data-lmenu="1">Match centre</button>
+      ${d.challenge && !d.done ? `<button class="ghost" data-chrestart title="Start this challenge again from the beginning, with a fresh draw">Restart</button>` : ""}
       ${canDeclare ? `<button class="ghost ${T.declare_req ? "on" : ""}" data-lcmd="declare" title="Declared at the end of this over">${T.declare_req ? "Declaring at end of over · undo" : "Declare"}</button>` : ""}
       ${canNew ? `<button class="ghost ${T.newball_req ? "on" : ""}" data-lcmd="newball" title="${d.between ? "Taken for the over about to start" : "Taken at the start of the next over"}">${T.newball_req ? `New ball ${d.between ? "this" : "next"} over · undo` : `Take the new ball (${T.ball_age} ov old)`}</button>` : ""}
       ${LV.auto ? `<span class="chip acc lvAutoTag">Autoplay</span><button class="go" data-lauto="0" title="Stops after this ball (A)">Stop autoplay <kbd>A</kbd></button>`
@@ -4668,9 +4673,9 @@ async function chBoard(id) {
   };
   $$("#modalBody [data-chboard]").forEach(b => b.onclick = () => chBoard(b.dataset.chboard || null));
 }
-async function chPlay(id, side) {
+async function chPlay(id, side, replace = null) {
   try {
-    const d = await lvPost("/api/challenge/start", { id, side });
+    const d = await lvPost("/api/challenge/start", replace ? { id, side, replace } : { id, side });
     closeModal();
     openLive(d.fixture.id, d);
   } catch (e) { toast(`<b>Challenge:</b> ${esc(e.message)}`); }

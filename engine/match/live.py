@@ -432,12 +432,24 @@ class LiveMatch:
             self.last_chosen = (inn_no, over, pick)
             return next(b for b in bowlers if b.id == pick)
 
+    def can_declare(self) -> bool:
+        """His side batting in a multi-day match, and not in the 4th innings or a 3rd innings still behind."""
+        st = self.st
+        if not (self.multi and self.bat_team == self.team and st is not None and not self.done):
+            return False
+        if st.inn_no >= 4:
+            return False
+        return st.inn_no != 3 or st.runs + st.lead > 0
+
     def declares(self, inn_no: int, over: int) -> bool:
         """Does the manager declare now (his side batting, between overs)?"""
         with self.cond:
             key = f"{inn_no}|{over}"
             if key in self.log["declare"]:
                 return True
+            if not self.can_declare():
+                self.declare_req = False
+                return False
             if self.auto and not self.restoring and self.st is not None and self.st.clock is not None:
                 keep = self.st.declare_at              # (should_declare moves the AI's own target: not ours)
                 self.declare_req = self.declare_req or T.should_declare(self.st, None)
@@ -703,8 +715,9 @@ class LiveMatch:
             elif cmd in ("ball", "over", "sim", "pause"):
                 self.auto, self.mode = False, cmd
             elif cmd == "declare":
-                if not (self.multi and self.bat_team == self.team):
-                    raise ValueError("you can only declare while your side is batting in a multi-day match")
+                if not self.can_declare():
+                    raise ValueError("you can only declare while your side is batting in a multi-day match, "
+                                     "not in the 4th innings or while still behind in the 3rd")
                 self.declare_req = not self.declare_req
             elif cmd == "newball":
                 if not (self.new_ball_due and self.bowl_team == self.team):
@@ -881,7 +894,7 @@ class LiveMatch:
                         next_bowler=nb, hub=self.hub and dict(self.hub), pitch=self.pitch, weather=self.weather,
                         restoring=self.restoring, done=self.done, error=self.error, result=self.result, pos=self.pos,
                         multi=self.multi, clock=self.clock and dict(self.clock), toss=self.toss and list(self.toss),
-                        declare_req=self.declare_req, newball_req=self.newball_req, new_ball_due=self.new_ball_due,
+                        declare_req=self.declare_req, can_declare=self.can_declare(), newball_req=self.newball_req, new_ball_due=self.new_ball_due,
                         ball_age=self.ball_age, break_label=self.break_label, day_balls=DAY, session_balls=SESSION,
                         rain_notes=list(self.rain_notes),
                         bpo=st.bpo if st is not None else (self.rules or {}).get("balls_per_over", 6),

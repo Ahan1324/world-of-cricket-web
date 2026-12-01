@@ -1785,18 +1785,19 @@ a.lnGo .saveIcon svg { width: 22px; height: 22px; }
 .lvTabs .seg button.on { background: var(--ink); color: var(--panel); }
 @container (min-width: 860px) { .lvTabs .seg { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
 
-/* ── a phone held sideways (the daily challenge on the web): the match on one screen. The score stays on top, the
-   controls sit in a rail on the right, and the middle, the scorecard and the commentary are one tap apart ── */
+/* ── small screens: a phone either way up, a tablet held upright, a narrow or short window, a high browser zoom.
+   The match on one screen: the score stays on top, the controls sit in a rail on the right (short screens) or a
+   bar along the foot (narrow ones), and the middle, the scorecard and the commentary are one tap apart ── */
 .lvPanes { display: none; }
-@media (orientation: portrait) and (max-width: 600px) {
-  #liveScreen:not(.lvReview)::before { content: "Turn your phone sideways for the match screen"; display: block; padding: 7px 12px; text-align: center;
-    background: var(--sun); color: #111318; font: 700 12.5px/1.3 var(--body); }
-}
-@media (orientation: landscape) and (max-height: 540px) {
+@media (max-height: 540px), (max-width: 900px) {
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  #liveScreen { --rail: 128px; display: flex; flex-direction: column; overflow: hidden; padding: 0; }
-  #liveScreen:not(.lvReview) { padding-right: var(--rail); }
+  #liveScreen { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
   #liveScreen button, #liveScreen a { touch-action: manipulation; }
+  .lvCtl kbd { display: none; }
+  #liveScreen:not(.lvReview) .lvCtl [data-lsnd] { order: 5; }
+  #liveScreen:not(.lvReview) .lvCtl [data-lmenu] { order: 6; }
+  .lvPanes button { justify-content: center; padding: 3px 4px; font-size: 12px; font-weight: 700; color: #ffffff; border-color: #4a505c; border-radius: 8px; }
+  .lvPanes button.on { background: var(--sun); color: #111318; border-color: var(--sun); }
 
   /* top bar: one line that scrolls sideways */
   .lvTop { flex: none; flex-wrap: nowrap; gap: 8px; padding: 5px 10px; }
@@ -1809,22 +1810,6 @@ a.lnGo .saveIcon svg { width: 22px; height: 22px; }
   .lvScore { padding: 4px 6px; font-size: 11.5px; white-space: nowrap; border-radius: 6px; }
   .lvTop .chip { font-size: 10.5px; padding: 2px 7px; }
   .lvDay { flex: none; flex-basis: auto; flex-wrap: nowrap; white-space: nowrap; font-size: 11.5px; gap: 6px; }
-
-  /* the rail: play controls first, sound and the match centre at the foot, the panes below it */
-  #liveScreen:not(.lvReview) .lvCtl { position: fixed; top: 0; right: 0; bottom: 104px; width: var(--rail); z-index: 2;
-    flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px; padding: 8px; overflow-y: auto; background: #111318; border-left: 1px solid #2a2f38; }
-  #liveScreen:not(.lvReview) .lvCtl > * { flex: none; }
-  #liveScreen:not(.lvReview) .lvCtl button { justify-content: center; min-height: 38px; padding: 6px 4px; font-size: 12.5px; line-height: 1.15; white-space: normal; text-align: center; }
-  #liveScreen:not(.lvReview) .lvCtl button.go { min-height: 46px; font-size: 13.5px; }
-  #liveScreen:not(.lvReview) .lvCtl [data-lsnd] { order: 5; margin-top: auto; }
-  #liveScreen:not(.lvReview) .lvCtl [data-lmenu] { order: 6; }
-  #liveScreen:not(.lvReview) .lvCtl [data-lsnd], #liveScreen:not(.lvReview) .lvCtl [data-lmenu] { min-height: 30px; font-size: 11.5px; }
-  #liveScreen:not(.lvReview) .lvCtl .sub2 { font-size: 11px; text-align: center; }
-  .lvCtl kbd { display: none; }
-  #liveScreen:not(.lvReview) .lvPanes { display: grid; gap: 4px; position: fixed; right: 0; bottom: 0; width: var(--rail); height: 104px; z-index: 2;
-    padding: 6px 8px 8px; background: #111318; border-left: 1px solid #2a2f38; border-top: 1px solid #2a2f38; }
-  .lvPanes button { justify-content: center; padding: 3px 4px; font-size: 12px; font-weight: 700; color: #ffffff; border-color: #4a505c; border-radius: 8px; }
-  .lvPanes button.on { background: var(--sun); color: #111318; border-color: var(--sun); }
 
   /* the board: one short strip */
   .lvBoard { flex: none; gap: 8px; padding: 6px 10px 0; }
@@ -1911,6 +1896,22 @@ a.lnGo .saveIcon svg { width: 22px; height: 22px; }
   .lvPop small { font-size: 10px; }
   .lvPop.p0 { font-size: 18px; } .lvPop.p1 { font-size: 22px; } .lvPop.p4 { font-size: 38px; }
   .lvPop.p6 { font-size: 48px; } .lvPop.pW { font-size: 44px; } .lvPop.pX, .lvPop.pD { font-size: 20px; }
+}
+/* a short screen (a phone sideways, a squat window, a high zoom): the controls in a rail on the right, play first,
+   sound and the match centre at its foot, the panes under it */
+@media (max-height: 540px) {
+  #liveScreen { --rail: 128px; }
+  #liveScreen:not(.lvReview) { padding-right: var(--rail); }
+  #liveScreen:not(.lvReview) .lvCtl { position: fixed; top: 0; right: 0; bottom: 104px; width: var(--rail); z-index: 2;
+    flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px; padding: 8px; overflow-y: auto; background: #111318; border-left: 1px solid #2a2f38; }
+  #liveScreen:not(.lvReview) .lvCtl > * { flex: none; }
+  #liveScreen:not(.lvReview) .lvCtl button { justify-content: center; min-height: 38px; padding: 6px 4px; font-size: 12.5px; line-height: 1.15; white-space: normal; text-align: center; }
+  #liveScreen:not(.lvReview) .lvCtl button.go { min-height: 46px; font-size: 13.5px; }
+  #liveScreen:not(.lvReview) .lvCtl [data-lsnd] { margin-top: auto; }
+  #liveScreen:not(.lvReview) .lvCtl [data-lsnd], #liveScreen:not(.lvReview) .lvCtl [data-lmenu] { min-height: 30px; font-size: 11.5px; }
+  #liveScreen:not(.lvReview) .lvCtl .sub2 { font-size: 11px; text-align: center; }
+  #liveScreen:not(.lvReview) .lvPanes { display: grid; gap: 4px; position: fixed; right: 0; bottom: 0; width: var(--rail); height: 104px; z-index: 2;
+    padding: 6px 8px 8px; background: #111318; border-left: 1px solid #2a2f38; border-top: 1px solid #2a2f38; }
 
   /* the launcher: a narrow menu beside the challenge, each scrolling on its own */
   .launcher { grid-template-columns: minmax(210px, 260px) minmax(0, 1fr); height: 100vh; height: 100dvh; min-height: 0; }
@@ -1932,7 +1933,23 @@ a.lnGo .saveIcon svg { width: 22px; height: 22px; }
   .chToday h3 { font-size: 20px; }
   .chStats b { font-size: 20px; }
 }
-@media (orientation: landscape) and (max-height: 380px) {
+/* a narrow screen held upright (a phone, a tablet, a narrow window): the controls in a bar along the foot, the panes under it */
+@media (min-height: 541px) and (max-width: 900px) {
+  #liveScreen:not(.lvReview) { padding-bottom: 106px; }
+  #liveScreen:not(.lvReview) .lvCtl { position: fixed; left: 0; right: 0; bottom: 48px; height: 58px; z-index: 2; flex-wrap: nowrap; align-items: stretch;
+    gap: 6px; padding: 8px 10px; overflow-x: auto; scrollbar-width: none; background: #111318; border-top: 1px solid #2a2f38; }
+  #liveScreen:not(.lvReview) .lvCtl::-webkit-scrollbar { display: none; }
+  #liveScreen:not(.lvReview) .lvCtl > * { flex: 1 0 auto; }
+  #liveScreen:not(.lvReview) .lvCtl button { justify-content: center; padding: 6px 10px; font-size: 13px; white-space: nowrap; }
+  #liveScreen:not(.lvReview) .lvCtl button.go { flex-grow: 2; }
+  #liveScreen:not(.lvReview) .lvCtl .sub2 { align-self: center; flex: none; font-size: 11px; }
+  #liveScreen:not(.lvReview) .lvPanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; position: fixed; left: 0; right: 0; bottom: 0;
+    height: 48px; z-index: 2; padding: 4px 10px 8px; background: #111318; }
+  .lvPanes button { font-size: 13px; }
+  /* the bowler and batter pickers rise from the foot, within reach of a thumb */
+  .lvPick { align-items: flex-end; }
+}
+@media (max-height: 380px) {
   #liveScreen:not(.lvReview) .lvCtl button { min-height: 32px; }
   #liveScreen:not(.lvReview) .lvCtl button.go { min-height: 38px; }
   #liveScreen:not(.lvReview) .lvCtl [data-lsnd], #liveScreen:not(.lvReview) .lvCtl [data-lmenu] { min-height: 28px; }
@@ -1955,11 +1972,14 @@ a.lnGo .saveIcon svg { width: 22px; height: 22px; }
   .lvCtl { flex: none; flex-wrap: nowrap; }
   .lvCtl button { white-space: nowrap; }
   .lvBoard { flex: none; gap: 12px; padding: 8px clamp(12px, 1.5vw, 20px) 0; }
-  .lvBig { flex-wrap: nowrap; gap: 8px 24px; padding: 8px 16px; }
-  .lvBigScore .num { font-size: 44px; }
-  .lvBigScore .ovs { font-size: 15px; }
-  .lvSticker { font-size: 17px; padding: 6px 12px; }
-  .lvSticker small { display: inline; margin-left: 5px; font-size: 13px; }
+  /* sizes follow the window's height between a short laptop and a tall monitor */
+  .lvBig { flex-wrap: nowrap; gap: 8px 24px; padding: clamp(6px, 0.9vh, 12px) 16px; }
+  .lvBigScore .num { font-size: clamp(36px, 4.8vh, 64px); }
+  .lvBigScore .ovs { font-size: clamp(14px, 1.6vh, 19px); }
+  .lvSticker { font-size: clamp(15px, 1.9vh, 22px); padding: 6px 12px; }
+  .lvSticker small { display: inline; margin-left: 5px; font-size: clamp(12px, 1.4vh, 15px); }
+  .lvRates2 { font-size: clamp(12px, 1.4vh, 15px); }
+  .lvChips .ball { min-width: clamp(28px, 3.4vh, 38px); height: clamp(28px, 3.4vh, 38px); font-size: clamp(12px, 1.4vh, 15px); }
   .lvRates2 { grid-auto-flow: column; grid-template-rows: auto auto; grid-template-columns: none; gap: 2px 18px; }
   .lvMain { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; gap: 12px; padding: 10px clamp(12px, 1.5vw, 20px) 12px; }
   .lvLeft, .lvSide { min-height: 0; overflow-y: auto; overscroll-behavior: contain; align-content: start; gap: 12px; padding: 0 4px 4px 0; }
@@ -1971,10 +1991,16 @@ a.lnGo .saveIcon svg { width: 22px; height: 22px; }
   .lvBat { gap: 6px; padding: 10px 12px; }
   .lvBat + .lvBat { margin-top: 10px; }
   .lvBatInfo { gap: 4px; }
-  .lvBatInfo .pcName { font-size: 17px; }
-  .lvNow b { font-size: 23px; }
-  .lvFields { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+  .lvBatInfo .pcName { font-size: clamp(15px, 1.9vh, 20px); }
+  .lvNow b { font-size: clamp(20px, 2.6vh, 30px); }
+  .lvFields { grid-template-columns: repeat(auto-fill, minmax(clamp(100px, 12vh, 150px), 1fr)); gap: 10px; }
   .lvFld.on { transform: translateY(-4px); }
+}
+/* a medium window (or a desktop at a high zoom): the controls give the header room */
+@media (min-width: 901px) and (max-width: 1439px) and (min-height: 541px) {
+  .lvCtl kbd { display: none; }
+  .lvCtl { gap: 6px; }
+  .lvCtl button { padding: 6px 10px; font-size: 12.5px; }
 }
 /* a wide window: three columns, the crease | this over, the commentary and the bowler | the scorecard and charts */
 @media (min-width: 1280px) and (min-height: 541px) {
@@ -1994,11 +2020,13 @@ a.lnGo .saveIcon svg { width: 22px; height: 22px; }
   #liveScreen:not(.lvReview) .lvFeed > .ph { position: sticky; top: 0; z-index: 1; margin: 0; padding: 12px 0 6px; background: var(--panel); }
   #liveScreen:not(.lvReview) .lvFeedHead { position: sticky; top: 38px; z-index: 1; margin: 0 0 6px; padding-bottom: 6px; background: var(--panel); border-bottom: 1px solid var(--line); }
 }
-/* a small phone: the middle in one column, this over first */
-@media (orientation: landscape) and (max-height: 540px) and (max-width: 720px) {
-  #liveScreen { --rail: 112px; }
+/* a small screen (a small phone sideways, any phone upright): the middle in one column, this over first */
+@media (max-width: 720px) {
   .lvMain { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   #liveScreen:not(.lvReview)[data-pane="play"] :is(.lvCreaseSec, .lvFeed, .lvBowlSec, .lvFieldSec) { grid-column: 1; grid-row: auto; }
   #liveScreen:not(.lvReview)[data-pane="play"] .lvFeed { order: -1; }
+}
+@media (max-height: 540px) and (max-width: 720px) {
+  #liveScreen { --rail: 112px; }
   .launcher { grid-template-columns: 200px minmax(0, 1fr); }
 }
