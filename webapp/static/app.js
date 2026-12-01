@@ -1726,7 +1726,8 @@ function openLive(fid, first, review = false) {   // review: a played match's sc
     <div class="lvMain"><div class="lvLeft"><section class="panel pad lvCard"><div class="lvTabs" id="lvTabs"></div><div id="lvTable"></div></section>
         <section class="panel pad lvFeed"><div class="ph">Ball by ball</div><div id="lvOver"></div></section></div>
       <aside class="lvSide"><section class="panel pad lvCreaseSec"><div class="ph">At the crease <span id="lvFreeze"></span></div><div id="lvCrease"></div><div id="lvPart" class="lvPart"></div></section>
-        <section class="panel pad lvBowlSec"><div class="ph">Bowling</div><div id="lvBowler"></div><div id="lvField"></div></section></aside></div>
+        <section class="panel pad lvBowlSec"><div class="ph">Bowling</div><div id="lvBowler"></div></section>
+        <section class="panel pad lvFieldSec"><div id="lvField"></div></section></aside></div>
     <nav class="lvPanes" id="lvPanes" aria-label="Match screen">${LV_PANES.map(([k, t]) => `<button class="ghost" data-lpane="${k}">${t}</button>`).join("")}</nav>
     <div class="lvPick hidden" id="lvPick"></div><div class="lvHub hidden" id="lvHub"></div><div class="lvPick lvMile hidden" id="lvMile"></div>
     <div class="lvFx" id="lvFx" aria-hidden="true"></div>`;
@@ -1738,6 +1739,8 @@ function openLive(fid, first, review = false) {   // review: a played match's sc
   const mi = $("#lvMile", el);
   mi.onmousemove = e => { const t = !LV.drag && e.target.closest("[data-tip]"); t ? tip(e, t.dataset.tip) : hideTip(); };
   mi.onmouseleave = hideTip;
+  el.onmouseover = e => { const h = e.target.closest("[data-lhelp]"); if (h) lvHelpShow(h); };
+  el.onmouseout = e => { if (e.target.closest("[data-lhelp]")) hideTip(); };
   lvGet(`/api/live/h2h?fixture=${encodeURIComponent(fid)}`).then(r => { if (LV.fid === fid) { LV.h2h = r; LV.tabKey = ""; if (LV.d) drawLive(LV.d); } }).catch(() => {});
   el.onchange = async e => {
     if (e.target.dataset.lfreeze) {
@@ -1817,7 +1820,10 @@ function lvPane(k) {
   const main = $(".lvMain", el); if (main) main.scrollTop = 0;
 }
 function liveClick(e) {
-  const t = e.target.closest("[data-lpane], [data-lvp],[data-lcmd], [data-ltab], [data-linn], [data-lpick], [data-lchange], [data-lclose], [data-lend], [data-lfield], [data-lfall], [data-lmenu], [data-lopt], [data-lreview], [data-lcard], [data-lcardx], [data-agg], [data-lfarm], [data-scrubx], [data-lsnd], [data-lauto], [data-chshare], [data-chagain], [data-lbug]");
+  const h = e.target.closest("[data-lhelp]");
+  if (h) { e.preventDefault(); e.stopPropagation(); return lvHelpShow(h); }     // a tap on a "?": its tip until the next tap
+  hideTip();
+  const t = e.target.closest("[data-lpane], [data-lvp], [data-lcmd],[data-ltab], [data-linn], [data-lpick], [data-lchange], [data-lclose], [data-lend], [data-lfield], [data-lfall], [data-lmenu], [data-lopt], [data-lreview], [data-lcard], [data-lcardx], [data-agg], [data-lfarm], [data-scrubx], [data-lsnd], [data-lauto], [data-chshare], [data-chagain], [data-lbug]");
   if (!t || t.disabled) return;
   e.preventDefault(); e.stopPropagation();
   if (e.detail && t.blur && (t.dataset.lcmd || t.dataset.agg || t.dataset.lsnd !== undefined || t.dataset.lauto !== undefined)) t.blur();   // a mouse click: Space stays "next ball"
@@ -1857,12 +1863,13 @@ const lvStam = s => !s ? "" : `<span class="stam ${s.spent ? "out" : s.pct < 35 
 // aggression: ten gears, set at once on screen, then sent. Under each his strike rate, balls until out and average
 // (from those two) from here, none highlighted: reading them is the manager's call
 const AG_LBL = ["", "Dig in", "Dig in", "Careful", "Careful", "Steady", "Push on", "Go hard", "Go hard", "Swing", "All out"];
-const AG_TIP = "The gears: dropping one buys balls before he gets out (more so the better his Defense) for runs; going up one buys runs (more so the better his Attack) for risk. His tempo is the gear with his best average on his skills alone: about 3 in an ODI and 4 in a T20 or a Test for an average batter, slower than a side can afford to bat for long (the format's normal pace is about 6.5 in limited overs, 5.5 in a Test), so the match decides how much average you give up for runs. A new batter scores slower at the same risk until he is set; the bowler moves both runs and risk.";
+const AG_TIP = "Each level is a gear. Dropping a gear buys him more balls before he gets out, more so the better his Defense, at the cost of runs. Going up a gear buys runs, more so the better his Attack, at the cost of risk. His tempo is the gear where his average is best on his skills alone: about 3 in an ODI and 4 in a T20 or a Test for an average batter. That is slower than a side can afford to bat for long, since the normal pace is about 6.5 in limited overs and 5.5 in a Test, so the match decides how much average you give up for runs. A new batter scores more slowly at the same risk until he is set, and the bowler moves both runs and risk.";
 const lvAvg = p => { const a = p.bpd * p.sr / 100; return a < 100 ? a.toFixed(1) : a.toFixed(0); };
-const lvAgg = b => {
+const lvAgg = (b, extra = "", projHelp = "") => {
   const t = b.tempo_lvl, P = b.proj || [];
   const row = (lab, f) => `<span class="agLab">${lab}</span>${P.map(p => `<span>${f(p)}</span>`).join("")}`;
-  return `<div class="agWrap"><div class="agHead"><span class="lab" title="${AG_TIP}">Aggression${t != null ? ` · his tempo ${t.toFixed(1)}` : ""}</span><b>${AG_LBL[b.aggr] || ""} · ${b.aggr}</b></div>
+  return `<div class="agWrap"><div class="agHead"><span class="lab">Aggression${t != null ? ` · his tempo ${t.toFixed(1)}` : ""} ${lvHelp(AG_TIP)}</span>${extra}
+    ${projHelp ? `<span class="agProjHelp sub2">Figures ${lvHelp(projHelp)}</span>` : ""}<b>${AG_LBL[b.aggr] || ""} · ${b.aggr}</b></div>
   <div class="agBtns" role="group" aria-label="Aggression for ${esc(b.name)}"><span class="agLab">Level</span>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(i =>
     `<button data-agg="${b.id}:${i}" class="${i <= b.aggr ? (i >= 8 ? "hot" : "on") : ""} ${i === b.aggr ? "cur" : ""}" aria-label="Aggression ${i}">${i}</button>`).join("")}</div>
   ${P.length ? `<div class="agProj">${row("SR", p => p.sr.toFixed(0))}${row("Balls", p => p.bpd.toFixed(0))}${row("Avg", lvAvg)}</div>` : ""}</div>`;
@@ -2071,17 +2078,33 @@ function lvPairOrder(prev, ids) {
   return ids;
 }
 const SET_WORD = g => g < 0.2 ? "New at the crease" : g < 0.45 ? "Getting his eye in" : g < 0.7 ? "Set" : "Well set";
-const lvSettled = g => g == null ? "" : `<div class="lvMeter" title="How confident he is: it grows with every ball he faces and with his score, moves with his last 10 balls (runs and well-hit shots up; plays and misses, edges and let-offs down) and with his control this innings, rises slowly and is very hard to fill. Drinks, a session break or stumps take a little away. A confident batter gets a little more out of every gear.">
-  <span class="lab">Settled</span><span class="mBar"><i style="width:${Math.round(100 * g)}%"></i></span><b>${Math.round(100 * g)}%</b><span class="sub2">${SET_WORD(g)}</span></div>`;
+// a "?" beside a control: its explanation in full sentences, shown on hover or on a tap (liveClick)
+const lvHelp = t => `<span class="lvHelp" role="button" tabindex="0" aria-label="${esc(t)}" data-lhelp="${esc(t)}">?</span>`;
+function lvHelpShow(h) {
+  const r = h.getBoundingClientRect(), t = $("#tip");
+  t.innerHTML = esc(h.dataset.lhelp); t.style.display = "block";
+  const w = t.offsetWidth, ht = t.offsetHeight;
+  t.style.left = Math.max(8, Math.min(r.left - 10, innerWidth - w - 8)) + "px";
+  t.style.top = (r.bottom + 8 + ht > innerHeight ? Math.max(8, r.top - ht - 8) : r.bottom + 8) + "px";
+}
+const SETTLED_HELP = "This is how confident he is. It grows with every ball he faces and with his score. It also moves with his last 10 balls: runs and well-hit shots push it up, while plays and misses, edges and let-offs pull it down. His control this innings counts too. It rises slowly and is very hard to fill, and drinks, a session break or stumps take a little away. A confident batter gets a little more out of every gear.";
+const lvSettled = g => g == null ? "" : `<div class="lvMeter">
+  <span class="lab">Settled ${lvHelp(SETTLED_HELP)}</span><span class="mBar"><i style="width:${Math.round(100 * g)}%"></i></span><b>${Math.round(100 * g)}%</b><span class="sub2">${SET_WORD(g)}</span></div>`;
 // the bowler's threat to this batter now (tactics.threat, log): his quality here, less tiredness, rhythm against the batter's read
 const THREAT = [[0.15, "Dangerous spell", "bad"], [0.05, "Testing", "warn"], [-0.05, "Ordinary", ""], [-0.15, "Below par", "good"], [-9, "There for the taking", "good"]];
 function lvThreat(t, bw) {
   if (t == null || !bw) return "";
   const [, word, cls] = THREAT.find(([x]) => t > x);
-  return `<span class="chip ${cls}" title="How dangerous ${esc(bw.name)} is to him now: his quality in these conditions, less his tiredness, his rhythm against how well the batter has read him. Against a dangerous spell going hard costs more and digging in saves more; a weak or tired bowler can be attacked for less risk, and a bowler who is hit is taken off sooner.">${esc(bw.name.split(" ").at(-1))}: ${word}</span>`;
+  return `<span class="chip ${cls}">${esc(bw.name.split(" ").at(-1))}: ${word}</span>${lvHelp(`This is how dangerous ${bw.name} is to him now. It is the bowler's quality in these conditions, less his tiredness, and his rhythm against how well the batter has read him. Against a dangerous spell, going hard costs more and digging in saves more. A weak or tired bowler can be attacked for less risk, and a bowler who is hit is taken off sooner.`)}`;
 }
-const lvFarmBtn = b => `<button class="ghost sm lvFarm ${b.farm ? "on" : ""}" data-lfarm="${b.farm ? "" : b.id}"
-  title="Batting with the tail: he turns down singles before the over's last ball and looks for one off it, and his partner tries to give him the strike back. It costs some singles, and a forced single can be a run out.">${b.farm ? "Keeping the strike · stop" : "Keep the strike"}</button>`;
+const lvFarmBtn = b => `<button class="ghost sm lvFarm ${b.farm ? "on" : ""}" data-lfarm="${b.farm ? "" : b.id}">${b.farm ? "Keeping the strike · stop" : "Keep the strike"}</button>${lvHelp("Use this when batting with the tail. He turns down singles before the over's last ball and looks for one off it, and his partner tries to give him the strike back. It costs some singles, and a forced single can end in a run out.")}`;
+const FREEZE_HELP = "When his aggression is frozen, he keeps one level for every bowler. When it is unfrozen, the level you set applies against the bowler on now, and it is remembered for that bowler.";
+function lvProjHelp(d, b, bwOn) {
+  return `The figures under each level are what this ball should bring on average at that level: his strike rate, the balls he would last before getting out, and the average the two make together. `
+    + `They take in his game, his confidence and his tiredness now${b.field ? `, and the ${b.field.name.toLowerCase()} field he faces` : ""}. `
+    + (bwOn ? `They are against ${bwOn.name} as he is now, which means his quality on this pitch with this ball, his tiredness and his rhythm.` : "They are against an average bowler.")
+    + (!b.frozen && d.bowler ? ` Because his aggression is unfrozen, the level you set applies only against ${d.bowler.name}.` : "");
+}
 function lvCrease(d) {
   const myBat = d.my_bat;
   $("#lvFreeze").innerHTML = "";
@@ -2097,15 +2120,14 @@ function lvCrease(d) {
     const box = $(`#lvCrease [data-bid="${b.id}"] .lvBatInfo`); if (!box) return;
     const n = b.now || { runs: 0, balls: 0, fours: 0, sixes: 0 }, c = b.career || {};
     box.parentElement.classList.toggle("striker", !!b.striker);
-    box.innerHTML = `<div class="pcName">${lvName(b)}${b.striker ? `<span class="chip acc">on strike</span>` : ""}${/^l/i.test(b.bat_hand || "") ? `<span class="chip">left-handed</span>` : ""}</div>
-      <div class="lvNow"><b>${n.runs}</b> <span class="sub2">(${n.balls})</span> · ${n.fours}×4 ${n.sixes}×6 · SR ${n.balls ? (100 * n.runs / n.balls).toFixed(0) : "–"}</div>
+    const faced = myBat && b.field ? `<span class="lvFaced sub2">Their field: <span class="chip">${esc(b.field.name)}</span>
+        <span class="lvFacedPic">${fieldPic(b.field.key, { nOut: d.n_out, multi: d.multi, left: /^l/i.test(b.bat_hand || "") })}</span>${b.field.desc ? lvHelp(b.field.desc) : ""}</span>` : "";
+    const freeze = myBat ? `<span class="lvFreezeBox"><label class="lvFreeze"><input type="checkbox" data-lfreeze="${b.id}" ${b.frozen ? "checked" : ""}> Freeze</label>${lvHelp(FREEZE_HELP)}</span>` : "";
+    box.innerHTML = `<div class="lvBatTop"><div class="pcName">${lvName(b)}${b.striker ? `<span class="chip acc">on strike</span>` : ""}${/^l/i.test(b.bat_hand || "") ? `<span class="chip">left-handed</span>` : ""}</div>
+      <div class="lvNow"><b>${n.runs}</b> <span class="sub2">(${n.balls})</span> · ${n.fours}×4 ${n.sixes}×6 · SR ${n.balls ? (100 * n.runs / n.balls).toFixed(0) : "–"}</div></div>
       ${lvSettled(b.settled)}
-      <div class="lvThreatRow">${lvThreat(b.threat, bwOn)}${myBat ? lvFarmBtn(b) : ""}</div>
-      ${myBat && b.field ? `<div class="lvFaced sub2">Their field to him: <span class="chip" title="${esc(b.field.desc)}">${esc(b.field.name)}</span>
-        <span class="lvFacedPic" title="${esc(b.field.desc)}">${fieldPic(b.field.key, { nOut: d.n_out, multi: d.multi, left: /^l/i.test(b.bat_hand || "") })}</span></div>` : ""}
-      ${myBat ? `<label class="lvFreeze" title="Frozen: he keeps one aggression for every bowler. Unfrozen: his aggression is set against the bowler on now and remembered for that bowler.">
-        <input type="checkbox" data-lfreeze="${b.id}" ${b.frozen ? "checked" : ""}> Freeze aggression</label>${lvAgg(b)}` : ""}
-      ${myBat && b.proj ? `<div class="lvProjRow"><span class="sub2">This ball, on average: strike rate, balls per dismissal and average (the two together) at each level${!b.frozen && d.bowler ? ` vs ${esc(d.bowler.name)}` : ""}${b.field ? ` against the ${esc(b.field.name.toLowerCase())} field` : ""}: his game, confidence and tiredness now, against ${bwOn ? `${esc(bwOn.name)} as he is now (his quality on this pitch with this ball, his tiredness and rhythm)` : "an average bowler"}</span></div>` : ""}
+      <div class="lvThreatRow">${lvThreat(b.threat, bwOn)}${myBat ? lvFarmBtn(b) : ""}${faced}</div>
+      ${myBat ? lvAgg(b, freeze, b.proj ? lvProjHelp(d, b, bwOn) : "") : ""}
       ${lvVsLine(d, b.id)}
       <div class="sub2">${FMT[d.format]} career: ${lvNum(c.inns)} inns · ${lvNum(c.runs)} runs · avg ${lvNum(c.avg)} · SR ${lvNum(c.sr)} · HS ${lvNum(c.hs)}</div>
       <div class="lvRates"><span>Bat ${R(b.bat, b.bat_conf)}</span>${Object.entries(b.bat_ratings || {}).filter(([k]) => k !== "ability").map(([k, v]) => `<span>${ATTR[k] || k} ${R(v, (b.conf || {})[k])}</span>`).join("")}</div>`;
@@ -2127,8 +2149,9 @@ function lvBallState(d) {
   const pct = Math.round(100 * B.h);
   const word = B.reverse ? "Old and rough: reversing for the quicks" : B.h >= 0.8 ? "New: hard, swinging and seaming, coming onto the bat"
     : B.h >= 0.55 ? "Still hard: some movement" : B.h >= 0.35 ? "Softening: less movement, harder to time" : "Old and soft: little movement, hard to hit";
-  return `<div class="lvMeter lvBallSt" title="The ball's condition: a hard new ball swings and seams for the quicks and comes onto the bat; it softens with every ball and every run hit into the outfield${B.multi ? ", and an old, rough one reverses" : ""}. The innings' average ball is ${Math.round(100 * B.mean)}%.">
-    <span class="lab">Ball</span><span class="mBar"><i style="width:${pct}%"></i><s style="left:${Math.round(100 * B.mean)}%"></s></span><b>${pct}%</b>
+  const help = `This is the ball's condition, where 100% is new. A hard new ball swings and seams for the quicks and comes onto the bat. It softens with every ball and with every run hit into the outfield${B.multi ? ", and an old, rough ball reverses" : ""}. The mark on the bar is the innings' average ball, ${Math.round(100 * B.mean)}%.`;
+  return `<div class="lvMeter lvBallSt">
+    <span class="lab">Ball ${lvHelp(help)}</span><span class="mBar"><i style="width:${pct}%"></i><s style="left:${Math.round(100 * B.mean)}%"></s></span><b>${pct}%</b>
     <span class="sub2">${word} · ${B.overs} overs old${B.two ? ` · ball at the other end ${Math.round(100 * B.other)}%` : ""}</span></div>`;
 }
 function lvBowlerPanel(d) {
@@ -2150,9 +2173,10 @@ function lvBowlerPanel(d) {
     LV.fieldKey = fk;
     const all = LV.fieldAll || !F || !F.batter, shown = F && F.set;    // highlighted: the field he bowls to the striker with
     const sk = F && d.crease.find(b => b.id === F.batter), pic = { nOut: d.n_out, multi: d.multi, left: !!sk && /^l/i.test(sk.bat_hand || "") };
-    $("#lvField").innerHTML = !F ? "" : `<div class="lvFieldHead"><span class="ph" style="margin:0">Field for ${esc(F.name)}</span>
-        <span class="sub2">his stamina, rhythm and stage of the innings, vs an average batter on an average pitch. Drawn from behind the bowler,
-          ${pic.left ? "for the left-handed striker" : "for a right-hander"}${d.multi ? "" : `, ${d.n_out} allowed outside the circle`}</span></div>
+    const help = `The figures under each field are his expected economy, strike rate and average with it. They take in his stamina, his rhythm and the stage of the innings, against an average batter on an average pitch. `
+      + `The pictures are drawn from behind the bowler, ${pic.left ? "for the left-handed striker" : "for a right-handed striker"}.${d.multi ? "" : ` ${d.n_out} fielders are allowed outside the circle now.`}`;
+    $("#lvField").innerHTML = !F ? "" : `<div class="lvFieldHead"><span class="ph" style="margin:0">Field for ${esc(F.name)} ${lvHelp(help)}</span>
+        ${d.multi ? "" : `<span class="sub2">${d.n_out} out</span>`}</div>
       ${F.batter ? `<div class="seg lvFieldTo"><button class="${all ? "on" : ""}" data-lfall="1">To every batter</button><button class="${all ? "" : "on"}" data-lfall="0">Only to ${esc(F.batter_name)}${F.own ? " (own field)" : ""}</button></div>` : ""}
       ${F.now !== F.set ? `<div class="sub2 warnText">${esc((F.options.find(o => o.key === F.set) || {}).why_not || "")}: balanced field for now.</div>` : ""}
       <div class="lvFields">${F.options.map(o => `<button class="lvFld ${o.key === shown ? "on" : ""}" data-lfield="${F.bowler}:${o.key}" ${o.why_not ? "disabled" : ""}
@@ -2220,8 +2244,8 @@ const lvBallChip = c => {
 // it, since the feed reads latest first
 const lvNotes = ns => (ns || []).map(t => `<div class="lvNote">${esc(t)}</div>`).join("");
 const lvBallLine = b => lvNotes((b.after || []).slice().reverse()) + `<div class="ballLine ${b.wkt ? "wk" : b.runs >= 4 ? "bd" : ""}${b.fresh ? " fresh" : ""}"><span class="bbN">${b.over}.${b.ball}</span><span>${lvBallText(b)}</span></div>` + lvNotes(b.before);
-function lvFeed(d) {                       // under the scorecard: this over and the last, ball by ball with commentary, latest first
-  const os = lvOversOf(d.current.inn).slice(-2).reverse();
+function lvFeed(d) {                       // under the scorecard: this over and the three before it, ball by ball with commentary, latest first
+  const os = lvOversOf(d.current.inn).slice(-4).reverse();
   if (!os.length) return d.over.length ? `<div class="lvFeedLines">${d.over.slice().reverse().map(b => lvNotes((b.after || []).slice().reverse()) + `<div class="ballLine"><span>${esc(b.text)}${b.comm ? ", " + esc(b.comm) : ""}</span></div>` + lvNotes(b.before)).join("")}</div>` : "";
   return `<div class="lvFeedLines">${os.map(o => `<div class="lvFeedOver"><div class="sub2 lvFeedOvHead">Over ${o.over + 1} · ${esc(lvNm(o.bowl))} · ${o.runs} run${o.runs === 1 ? "" : "s"}${o.wkts ? `, ${o.wkts} wkt${o.wkts > 1 ? "s" : ""}` : ""}</div>
     ${o.balls.slice().reverse().map(lvBallLine).join("")}</div>`).join("")}</div>`;

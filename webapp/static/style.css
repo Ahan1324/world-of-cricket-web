@@ -1007,9 +1007,6 @@ body.running #advanceBtn, body.running #dayBtn { opacity: .45; }
 .scrubG circle { pointer-events: none; }
 .scrubOut { min-height: 20px; margin: 4px 0 6px; font-size: 13px; }
 .lvFreeze { float: right; display: inline-flex; align-items: center; gap: 6px; font: 600 12.5px/1 var(--body); text-transform: none; letter-spacing: 0; cursor: pointer; margin-left: auto; }
-.lvProjRow { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 12px; background: var(--raise); border-radius: 10px; padding: 9px 11px; }
-.lvProj { font: 700 15px/1.3 var(--mono); color: var(--accentText); }
-.lvProj b { font-weight: 700; }
 .lvField:not(:empty) { margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed var(--line2); }
 .lvFieldHead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .lvFields { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; padding-top: 10px; }
@@ -1762,6 +1759,32 @@ a.lnGo .saveIcon svg { width: 22px; height: 22px; }
 .ctlBar > div { flex: 1; font-size: 13px; }
 .ctlBar.live { border: 2px solid var(--edge); border-radius: 12px; box-shadow: 3px 3px 0 var(--shadowC); }
 
+/* the match screen's "?" tips (app.js lvHelp): shown on hover or a tap, in place of long notes on the cards */
+.lvHelp { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; margin-left: 4px; border-radius: 50%; border: 1.5px solid var(--line2);
+  color: var(--muted); font: 800 10px/1 var(--body); letter-spacing: 0; text-transform: none; vertical-align: middle; cursor: help; user-select: none; }
+.lvHelp:hover, .lvHelp:focus { border-color: var(--edge); color: var(--ink); background: var(--raise); outline: none; }
+/* a batter's card: name and score on one line, the field he faces small beside the bowler's threat */
+.lvBatTop { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 10px; }
+.lvBatTop .lvNow { white-space: nowrap; }
+.lvThreatRow { gap: 4px 6px; }
+.lvThreatRow .lvFaced { margin-left: auto; gap: 3px; }
+.lvFacedPic { width: 40px; margin-left: 2px; }
+.agHead { flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.agHead b { margin-left: auto; }
+.lvFreezeBox, .agProjHelp { display: inline-flex; align-items: center; }
+.lvFreezeBox .lvFreeze { float: none; margin-left: 0; }
+.agProjHelp { font-size: 11.5px; }
+.lvFieldHead { align-items: center; }
+.lvFieldSec:has(> #lvField:empty) { display: none; }
+/* the scorecard tabs: an even grid, two rows of five or one row of ten, never a ragged wrap */
+.lvCard { container-type: inline-size; }
+.lvTabs .seg { flex: 1 1 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5px; background: var(--edge); }
+.lvTabs .seg button { min-width: 0; padding: 7px 4px; border: none; background: var(--panel); justify-content: center; text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lvTabs .seg button:hover:not(.on) { background: var(--raise); }
+.lvTabs .seg button.on { background: var(--ink); color: var(--panel); }
+@container (min-width: 860px) { .lvTabs .seg { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+
 /* ── a phone held sideways (the daily challenge on the web): the match on one screen. The score stays on top, the
    controls sit in a rail on the right, and the middle, the scorecard and the commentary are one tap apart ── */
 .lvPanes { display: none; }
@@ -1827,13 +1850,14 @@ a.lnGo .saveIcon svg { width: 22px; height: 22px; }
   #liveScreen:not(.lvReview)[data-pane="play"] .lvCreaseSec { grid-column: 1; grid-row: 1 / span 2; }
   #liveScreen:not(.lvReview)[data-pane="play"] .lvFeed { grid-column: 2; grid-row: 1; }
   #liveScreen:not(.lvReview)[data-pane="play"] .lvBowlSec { grid-column: 2; grid-row: 2; }
+  #liveScreen:not(.lvReview)[data-pane="play"] .lvFieldSec { grid-column: 1 / -1; grid-row: 3; }
   /* in the middle the feed keeps this over and its latest ball */
   [data-pane="play"] .lvFeed > .ph, [data-pane="play"] .lvFeedLines .lvNote, [data-pane="play"] .lvFeedOvHead,
   [data-pane="play"] .lvFeedOver ~ .lvFeedOver, [data-pane="play"] .lvFeedLines .ballLine ~ .ballLine { display: none; }
   [data-pane="play"] .lvFeedLines .ballLine { border-bottom: none; padding-bottom: 0; }
   [data-pane="play"] .lvFeedHead { margin: 0 0 4px; }
-  #liveScreen:not(.lvReview)[data-pane="card"] :is(.lvFeed, .lvCreaseSec, .lvBowlSec) { display: none; }
-  #liveScreen:not(.lvReview)[data-pane="feed"] :is(.lvCard, .lvCreaseSec, .lvBowlSec) { display: none; }
+  #liveScreen:not(.lvReview)[data-pane="card"] :is(.lvFeed, .lvCreaseSec, .lvBowlSec, .lvFieldSec) { display: none; }
+  #liveScreen:not(.lvReview)[data-pane="feed"] :is(.lvCard, .lvCreaseSec, .lvBowlSec, .lvFieldSec) { display: none; }
   #liveScreen:not(.lvReview)[data-pane="card"] .lvCard, #liveScreen:not(.lvReview)[data-pane="feed"] .lvFeed { grid-column: 1 / -1; grid-row: 1 / -1; }
 
   /* tighter cards */
@@ -1846,7 +1870,6 @@ a.lnGo .saveIcon svg { width: 22px; height: 22px; }
   .lvNow { font-size: 12px; }
   .lvNow b { font-size: 21px; }
   .lvMeter { grid-template-columns: auto 70px auto 1fr; gap: 6px; font-size: 11px; }
-  .lvProjRow { font-size: 10.5px; padding: 6px 8px; }
   .lvRates { font-size: 10.5px; }
   .agBtns button { height: 34px; }
   .agProj { font-size: 10.5px; }
@@ -1918,11 +1941,19 @@ a.lnGo .saveIcon svg { width: 22px; height: 22px; }
    its own, so the controls, the crease and the bowler never go below the fold ── */
 @media (min-width: 901px) and (min-height: 541px) {
   #liveScreen { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
-  .lvTop { flex: none; gap: 8px 16px; padding: 8px clamp(12px, 1.5vw, 20px); }
-  .lvHead { gap: 6px 14px; }
+  /* the header in two lines whatever the controls take: the title and the day, then every innings in one row */
+  .lvTop { flex: none; flex-wrap: nowrap; gap: 8px 16px; padding: 7px clamp(12px, 1.5vw, 20px); }
+  .lvHead { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "t d" "s s"; align-items: center; gap: 5px 14px; }
+  .lvTitle { grid-area: t; flex-wrap: nowrap; min-width: 0; white-space: nowrap; }
   .lvTitle b { font-size: 15px; }
+  .lvTitle .sub2 { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .lvDay { grid-area: d; flex-basis: auto; flex-wrap: nowrap; min-width: 0; overflow: hidden; white-space: nowrap; font-size: 12.5px; }
+  .lvScores { grid-area: s; flex-wrap: nowrap; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .lvScores::-webkit-scrollbar { display: none; }
+  .lvScore, .lvTop .chip { flex: none; white-space: nowrap; }
   .lvScore { padding: 5px 8px; }
-  .lvDay { font-size: 12.5px; }
+  .lvCtl { flex: none; flex-wrap: nowrap; }
+  .lvCtl button { white-space: nowrap; }
   .lvBoard { flex: none; gap: 12px; padding: 8px clamp(12px, 1.5vw, 20px) 0; }
   .lvBig { flex-wrap: nowrap; gap: 8px 24px; padding: 8px 16px; }
   .lvBigScore .num { font-size: 44px; }
@@ -1932,6 +1963,9 @@ a.lnGo .saveIcon svg { width: 22px; height: 22px; }
   .lvRates2 { grid-auto-flow: column; grid-template-rows: auto auto; grid-template-columns: none; gap: 2px 18px; }
   .lvMain { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; gap: 12px; padding: 10px clamp(12px, 1.5vw, 20px) 12px; }
   .lvLeft, .lvSide { min-height: 0; overflow-y: auto; overscroll-behavior: contain; align-content: start; gap: 12px; padding: 0 4px 4px 0; }
+  /* the scorecard over the commentary, each scrolling, so the latest balls are always in view */
+  #liveScreen:not(.lvReview) .lvLeft { overflow: hidden; grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); align-content: stretch; }
+  #liveScreen:not(.lvReview) .lvLeft > section { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   .lvMain .panel.pad { padding: 12px 14px; }
   .lvMain .ph { font-size: 15px; margin-bottom: 8px; }
   .lvBat { gap: 6px; padding: 10px 12px; }
@@ -1945,13 +1979,17 @@ a.lnGo .saveIcon svg { width: 22px; height: 22px; }
 /* a wide window: three columns, the crease | this over, the commentary and the bowler | the scorecard and charts */
 @media (min-width: 1280px) and (min-height: 541px) {
   #liveScreen:not(.lvReview) .lvMain { grid-template-columns: minmax(330px, 1fr) minmax(330px, 1fr) minmax(460px, 1.35fr);
-    grid-template-rows: minmax(0, 2fr) minmax(0, 3fr); }
+    grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); }
   #liveScreen:not(.lvReview) :is(.lvLeft, .lvSide) { display: contents; }
-  #liveScreen:not(.lvReview) :is(.lvCard, .lvFeed, .lvCreaseSec, .lvBowlSec) { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  #liveScreen:not(.lvReview) :is(.lvCard, .lvFeed, .lvCreaseSec, .lvBowlSec, .lvFieldSec) { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   #liveScreen:not(.lvReview) .lvCreaseSec { grid-column: 1; grid-row: 1 / -1; }
   #liveScreen:not(.lvReview) .lvFeed { grid-column: 2; grid-row: 1; padding-top: 0; }
   #liveScreen:not(.lvReview) .lvBowlSec { grid-column: 2; grid-row: 2; }
   #liveScreen:not(.lvReview) .lvCard { grid-column: 3; grid-row: 1 / -1; }
+  /* your side bowling: the field picker under the batters, whose cards are short without the aggression controls */
+  #liveScreen:not(.lvReview):has(#lvField:not(:empty)) .lvMain { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  #liveScreen:not(.lvReview):has(#lvField:not(:empty)) .lvCreaseSec { grid-row: 1; }
+  #liveScreen:not(.lvReview) .lvFieldSec { grid-column: 1; grid-row: 2; }
   /* the over's chips stay in view while the commentary under them scrolls */
   #liveScreen:not(.lvReview) .lvFeed > .ph { position: sticky; top: 0; z-index: 1; margin: 0; padding: 12px 0 6px; background: var(--panel); }
   #liveScreen:not(.lvReview) .lvFeedHead { position: sticky; top: 38px; z-index: 1; margin: 0 0 6px; padding-bottom: 6px; background: var(--panel); border-bottom: 1px solid var(--line); }
@@ -1960,7 +1998,7 @@ a.lnGo .saveIcon svg { width: 22px; height: 22px; }
 @media (orientation: landscape) and (max-height: 540px) and (max-width: 720px) {
   #liveScreen { --rail: 112px; }
   .lvMain { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  #liveScreen:not(.lvReview)[data-pane="play"] :is(.lvCreaseSec, .lvFeed, .lvBowlSec) { grid-column: 1; grid-row: auto; }
+  #liveScreen:not(.lvReview)[data-pane="play"] :is(.lvCreaseSec, .lvFeed, .lvBowlSec, .lvFieldSec) { grid-column: 1; grid-row: auto; }
   #liveScreen:not(.lvReview)[data-pane="play"] .lvFeed { order: -1; }
   .launcher { grid-template-columns: 200px minmax(0, 1fr); }
 }

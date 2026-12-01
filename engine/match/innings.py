@@ -588,8 +588,12 @@ def play_innings(rng, rules: dict, inn: Innings, fielders: list, *, target: int 
                     if captain is not None:
                         captain.crease(order[striker], order[non])
                 continue
-            if rng.random() < cell["bye_rate"]:
+            bye = rng.random() < cell["bye_rate"]
+            if bye:
                 n = 4 if rng.random() < max(0.0, (cell.get("bye_runs", 1.0) - 1) / 3) else 1
+                if st.farm is not None and n == 1 and keep_strike(rng, st, bat.id, legal, bpo, 1)[1] == 0:
+                    bye, runs = False, 0                   # a bye that would give his partner the strike is not run
+            if bye:
                 inn.runs += n
                 inn.extras += n
                 over_runs += n
@@ -657,7 +661,7 @@ def _resume(st, inn: Innings, order: list, r: dict) -> tuple[int, int, int]:
     return len(out), len(out) + 1, len(out) + 2
 
 
-FARM_REFUSE, FARM_SEEK, FARM_GIVE, FARM_RISK = 0.75, 0.4, 0.4, 0.06
+FARM_REFUSE, FARM_SEEK, FARM_GIVE, FARM_RISK = 0.98, 0.85, 0.9, 0.06
 
 
 def keep_strike(rng, st, bat_id: str, ball: int, bpo: int, runs: int, legal: bool = True) -> tuple[str, int]:
@@ -668,7 +672,8 @@ def keep_strike(rng, st, bat_id: str, ball: int, bpo: int, runs: int, legal: boo
     A no-ball (legal False, ball the legal balls so far) does not end the over. The innings' last ball and a run
     that wins the chase are run in full. -> (kind, runs) of the ball: an odd run turned down (FARM_REFUSE), a two
     cut to one (FARM_REFUSE), or a single forced off a dot (FARM_SEEK, his partner FARM_GIVE), sometimes a run out
-    (FARM_RISK)."""
+    (FARM_RISK). The order is a hard one: they all but never give the partner the strike (a single bye is not run
+    either); the partner faces only when a boundary or a dot they could not turn into a run leaves him there."""
     inn = st.inn
     ends = legal and ball >= bpo
     if ends and st.limit and inn.balls + 1 >= st.limit:
