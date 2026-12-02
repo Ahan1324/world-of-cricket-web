@@ -10,6 +10,7 @@ the clock and changes how each day plays.
 """
 from __future__ import annotations
 
+from . import fast as FAST
 from . import tactics as T
 from .. import weather as W
 from .data import NEUTRAL_PITCH
@@ -52,7 +53,7 @@ def impact_swap(side: tuple, role: str, bench: list, val: dict):
 
 def simulate(rng, rules: dict, home: tuple, away: tuple, pitch: dict | None = None, rec: dict | None = None,
              tactics: dict | None = None, log: list | None = None, control=None, weather: dict | None = None,
-             wx_key: str = "", impact: dict | None = None, start: dict | None = None) -> dict:
+             wx_key: str = "", impact: dict | None = None, start: dict | None = None, fast: bool = False) -> dict:
     """
     home / away: (team id, XI in batting order as SimPlayers). tactics: team id -> TeamTactics (or dict) for
     manager orders; the AI decides everything else. log: if a list, every delivery is appended to it.
@@ -63,6 +64,8 @@ def simulate(rng, rules: dict, home: tuple, away: tuple, pitch: dict | None = No
     start: a match taken up part way (engine/challenge.py): {toss: [team, decision] or None, done: [cards of the
     finished innings], current: {card, striker, non, ball_age, new_day} or None (the innings in progress), clock:
     balls of a multi-day match gone, follow_on}. No toss is drawn and a limited-overs day's rain plan is skipped.
+    fast: each innings on the quick model (engine/match/fast.py), for a match nobody watches; only without a captain,
+    a ball log or a start.
     -> result dict: winner, margin, type, toss, decision, innings cards (and rain: what the weather did).
     """
     pitch = pitch or NEUTRAL_PITCH
@@ -103,9 +106,10 @@ def simulate(rng, rules: dict, home: tuple, away: tuple, pitch: dict | None = No
     if control is not None and start is not None and hasattr(control, "resumed"):
         control.resumed(pre, start)
     kw = dict(pitch=pitch, rec=rec, log=log)
+    play = FAST.play_innings if fast and control is None and log is None and start is None else play_innings
 
     def inn(bat, bowl, **more):
-        return play_innings(rng, rules, Innings(bat[0], bat[1], bowl[1]), bowl[1], tac_bat=tac.get(bat[0]),
+        return play(rng, rules, Innings(bat[0], bat[1], bowl[1]), bowl[1], tac_bat=tac.get(bat[0]),
                             tac_bowl=tac.get(bowl[0]), captain=control, bat_team=bat[0], bowl_team=bowl[0],
                             **kw, **more)
 

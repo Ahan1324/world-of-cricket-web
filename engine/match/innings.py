@@ -77,6 +77,7 @@ class Innings:
         self.bat = {p.id: dict(id=p.id, runs=0, balls=0, fours=0, sixes=0, out=False, how=None, batted=False) for p in batters}
         self.bowl = {p.id: dict(id=p.id, balls=0, runs=0, wkts=0, maidens=0, wides=0, noballs=0) for p in bowlers}
         self.order = [p.id for p in batters]
+        self.bowl_order: list = []       # bowlers in the order they came on, for the card
         self.fow: list = []
         self.speeds: dict = {}
         self.cvap = False                # limited overs: batting and bowling cards carry CVAP (engine/match/cvap.py)
@@ -96,8 +97,16 @@ class Innings:
         for b in card.get("bowling", []):
             self.bowl[b["id"]] = dict(id=b["id"], balls=b.get("balls"), runs=b["runs"], wkts=b["wkts"],
                                       maidens=b.get("maidens"), wides=b.get("wides", 0), noballs=b.get("noballs", 0))
+        self.bowl_order = [b["id"] for b in card.get("bowling", [])]
         self.fow = [dict(x) for x in card.get("fow", [])]
         return self
+
+    def came_on(self, pid: str):
+        if pid not in self.bowl_order:
+            self.bowl_order.append(pid)
+
+    def bowl_on(self, pid: str) -> int:
+        return self.bowl_order.index(pid) if pid in self.bowl_order else len(self.bowl_order)
 
     def card(self) -> dict:
         cv = (lambda v: dict(v, cvap=round(v.get("cvap", 0.0), 2))) if self.cvap else dict
@@ -105,7 +114,7 @@ class Innings:
             base = cv
             cv = lambda v: dict(base(v), ph=_ph_round((self.ph_bat if "fours" in v else self.ph_bowl).get(v["id"])))
         bowling = []
-        for v in self.bowl.values():
+        for v in sorted(self.bowl.values(), key=lambda v: self.bowl_on(v["id"])):
             if v["balls"] or v["wides"] or v["noballs"] or v["runs"]:
                 s = self.speeds.get(v["id"])
                 bowling.append(dict(cv(v), speed_avg=round(s[0] / s[1], 1), speed_max=round(s[2], 1)) if s else cv(v))
@@ -388,6 +397,7 @@ def play_innings(rng, rules: dict, inn: Innings, fielders: list, *, target: int 
         st.spell[bw.id] = k
         st.last_over[bw.id] = over
         st.last_bowler = bw.id
+        inn.came_on(bw.id)
         st.fat0, st.legal = dict(st.fat), 0
         for p in bowlers:                              # the others rest (the bowler at the other end hardly)
             if p is not bw and st.fat.get(p.id):

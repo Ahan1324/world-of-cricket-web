@@ -1695,7 +1695,9 @@ function lvFx(fresh, d) {                           // the balls just bowled, pl
 // keys: Space next ball (or close the card, resume play), O end of over, S simulate over (at once), A autoplay on / off, P stop, M sound
 document.addEventListener("keydown", e => {
   if (!LV.fid || LV.review || e.ctrlKey || e.metaKey || e.altKey || (e.repeat && e.key !== " ")) return;
-  if (!$("#modal").classList.contains("hidden") || (e.target.closest && e.target.closest("input, select, textarea, button, a, [contenteditable]"))) return;
+  const on = e.target.closest && e.target.closest("input, select, textarea, button, a, [contenteditable]");
+  if (!$("#modal").classList.contains("hidden") || (on && on.offsetParent)) return;   // a hidden one that kept the focus doesn't count
+  if (on && on.blur) on.blur();
   const press = sel => {
     const b = $(sel);
     if (!b || b.disabled || !b.offsetParent) return false;
@@ -1823,10 +1825,10 @@ function liveClick(e) {
   const h = e.target.closest("[data-lhelp]");
   if (h) { e.preventDefault(); e.stopPropagation(); return lvHelpShow(h); }     // a tap on a "?": its tip until the next tap
   hideTip();
-  const t = e.target.closest("[data-lpane], [data-lvp], [data-lcmd],[data-ltab], [data-linn], [data-lpick], [data-lchange], [data-lclose], [data-lend], [data-lfield], [data-lfall], [data-lmenu], [data-lopt], [data-lreview], [data-lcard], [data-lcardx], [data-agg], [data-lfarm], [data-scrubx], [data-lsnd], [data-lauto], [data-chshare], [data-chagain], [data-lbug]");
+  const t = e.target.closest("[data-lpane], [data-lvp], [data-lcmd],[data-ltab], [data-linn], [data-lpick], [data-lchange], [data-lclose], [data-lend], [data-lfield], [data-lfall], [data-lmenu], [data-lopt], [data-lreview], [data-lcard], [data-lcardx], [data-agg], [data-lfarm], [data-scrubx], [data-lsnd], [data-lauto], [data-chshare], [data-chagain], [data-chrestart], [data-lbug]");
   if (!t || t.disabled) return;
   e.preventDefault(); e.stopPropagation();
-  if (e.detail && t.blur && (t.dataset.lcmd || t.dataset.agg || t.dataset.lsnd !== undefined || t.dataset.lauto !== undefined)) t.blur();   // a mouse click: Space stays "next ball"
+  if (e.detail && t.blur) t.blur();   // a mouse click: Space stays "next ball" (a picker's button is hidden, not removed, and kept the focus)
   if (t.dataset.lpane) return lvPane(t.dataset.lpane);
   if (t.dataset.lsnd !== undefined) { SFX.toggle(); soundLabel(); LV.ctlKey = ""; return drawLive(LV.d); }
   if (t.dataset.agg) { const [pid, v] = t.dataset.agg.split(":"); return liveAggr(pid, +v); }
@@ -1855,7 +1857,7 @@ function liveClick(e) {
   if (t.dataset.chagain !== undefined) return chPlay(LV.d.challenge.id, LV.d.challenge.side);
   if (t.dataset.chrestart !== undefined) {
     if (!confirm("Restart this challenge from the beginning? This attempt is thrown away and not recorded.")) return;
-    return chPlay(LV.d.challenge.id, LV.d.challenge.side, LV.d.fixture.id);
+    return chPlay(LV.d.challenge.id, LV.d.challenge.side, LV.fid);
   }
   if (t.dataset.chboard !== undefined) return chBoard(t.dataset.chboard || null);
   if (t.dataset.lopt) { const [k, v] = t.dataset.lopt.split(":"); LV[k] = v === "1" ? true : v === "0" ? false : v; return lvDrawTable(LV.d); }
@@ -2824,7 +2826,10 @@ function lvHub(d) {
     lead = `You ${esc(q.reason)}. Make them bat again now, or bat yourselves and set a target. Your bowlers have just been in the field.`;
     acts = q.options.map(o => `<button class="go big" data-lpick="follow_on:${o.id}">${esc(o.name)}</button>`).join("");
   } else if (H) {
-    lead = [H.text, H.next || (H.kind === "start" ? d.toss || "" : H.kind === "break" ? "Play resumes after the break." : H.kind === "rain" ? "Play resumes when the weather clears." : "")]
+    const D = d.days, resume = !D ? "Play resumes after the break."
+      : /Stumps/.test(H.title) ? `Day ${D.day} starts with ${D.overs_left_today} overs to bowl.`
+      : `The ${D.session.toLowerCase()} session is next: ${D.overs_left_today} overs left today.`;
+    lead = [H.text, H.next || (H.kind === "start" ? d.toss || "" : H.kind === "break" ? resume : H.kind === "rain" ? "Play resumes when the weather clears." : "")]
       .filter(Boolean).map(esc).join(" ");
     if (C && H.kind === "start") lead += `<div class="chGoal"><span class="chip acc">You captain ${esc(C.side_name)}</span> ${esc(C.goal || "")}</div>`;
     acts = `<button class="go big" data-lcmd="continue">${H.kind === "start" ? "Start play" : "Resume play"} ${icon("play")}</button>`;

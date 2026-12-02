@@ -47,7 +47,7 @@ def play(job: dict) -> tuple:
     """One match from its job (matches.setup_fixture). -> (result, evidence record, ball log or None, rng after)."""
     rec, log = {}, ([] if job["log"] else None)
     res = simulate(job["rng"], job["rules"], job["home"], job["away"], pitch=job["pitch"], rec=rec, tactics=job["tactics"],
-                   log=log, weather=job["weather"], wx_key=job["wx_key"], impact=job["impact"])
+                   log=log, weather=job["weather"], wx_key=job["wx_key"], impact=job["impact"], fast=job.get("fast", False))
     return res, rec, log, job["rng"]
 
 

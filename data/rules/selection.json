@@ -34,13 +34,12 @@
       {"name": "four front-line bowlers and two part-timers", "front": 4, "options": 6, "penalty": {"t20": 0.04, "odi": 0.08}}
     ],
     "test": [
-      {"name": "five front-line bowlers", "front": 5, "options": 5, "penalty": 0.0},
       {"name": "four front-line bowlers and a secondary bowler", "front": 4, "front_secondary": 5, "options": 5, "penalty": 0.0},
-      {"name": "four front-line bowlers and part-timers", "front": 4, "options": 6, "penalty": 0.06},
+      {"name": "four front-line bowlers and a part-timer", "front": 4, "options": 5, "penalty": 0.02},
       {"name": "three front-line and two secondary bowlers", "front": 3, "front_secondary": 5, "options": 6, "penalty": 0.1}
     ]
   },
-  "_composition": "the XI shapes the selectors may use. front: front-line bowlers at least; front_secondary: front-line + secondary at least; options: bowlers of any tier (part-time included) at least. penalty: a share of the score, or per format. Each shape is filled with the best players for it (the front-line attack balanced by `attack`) and scored on batting and bowling quality, minus its penalty; the best shape wins. If the squad cannot fill any shape, the selectors fall back to the most bowlers they can find.",
+  "_composition": "the XI shapes the selectors may use. front: front-line bowlers at least (and at most: no more come in to bowl); front_secondary: front-line + secondary at least; options: bowlers of any tier (part-time included) at least. penalty: a share of the score, or per format. Each shape is filled with the best players for it (the front-line attack balanced by `attack`) and scored on batting and bowling quality, minus its penalty; the best shape wins. If the squad cannot fill any shape, the selectors fall back to the most bowlers they can find. Tests have no five front-line shape (a design choice, 2026-11-30): a Test side plays four front-line bowlers and one more option (a secondary bowler, a part-timer, or two secondary with three front-line); a sixth bowler adds nothing, so the place goes to a batter or a batting all-rounder. A fifth front-line bowler plays only when he wins a top-seven batting place on his batting alone (engine/selection.pick_xi_tiered).",
 
   "squad": {"pace": {"t20": 4, "odi": 4, "test": 5}, "spin": {"t20": 3, "odi": 3, "test": 2}, "bowlers": {"t20": 7, "odi": 7, "test": 8}, "keepers": 2,
             "potential": 0.25, "incumbent": 0.3},

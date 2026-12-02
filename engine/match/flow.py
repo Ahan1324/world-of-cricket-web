@@ -40,11 +40,13 @@ from functools import lru_cache
 BALL_TAU = {"t20": 26.0, "odi": 34.0, "test": 130.0}     # legal balls (with that ball) for the new ball to fade
 BALL_RUN = {"t20": 0.004, "odi": 0.004, "test": 0.003}   # wear per run hit into the outfield
 BALL_BOUNDARY = 0.012                                     # extra wear when it hits the rope or the stands
-NEW_W = {"t20": 0.08, "odi": 0.2, "test": 0.25}    # log pace wickets per unit of h above the innings' average ball (real
+NEW_W = {"t20": 0.08, "odi": 0.2, "test": 0.32}    # log pace wickets per unit of h above the innings' average ball (real
                                                  # T20Is: the powerplay's overs 2-6 lose wickets as the middle overs do,
                                                  # the first fewest; ODIs: the first ten overs about a fifth more wickets
                                                  # than the middle overs at the same runs: openers bat at the middle
-                                                 # overs' tempo with two out, tactics.PP_PATH, flow.CIRCLE_GEAR)
+                                                 # overs' tempo with two out, tactics.PP_PATH, flow.CIRCLE_GEAR; Tests:
+                                                 # real overs 80-90, the second new ball against set batters, lose a
+                                                 # quarter more wickets than overs 20-80, tactics.MD_NEW_BALL)
 NEW_R = {"test": 0.15}   # log runs per unit of h above the innings' average ball (a design choice, Tests): a hard red ball
                          # comes on to the bat and races away, a soft old one is hard to time and to get off the square
                          # (new ball about +12%, an old ball about -3%; the second new ball brings runs as well as
@@ -108,9 +110,13 @@ SHAKE_SD, SHAKE_DECAY = 0.15, 0.8                           # extra log noise ri
 # thousand balls, spin 12.4, 16.1, 17.7, 19.6 (day 5: batting out time): the first day is the best to bat on, then
 # every bowler gets a little more and spin a lot more. Log wickets on every bowler and on spin besides; a ground's own
 # wear (its profile's wear_spin, measured in the third and fourth innings) comes in at WEAR_GROUND's share.
+# WEAR_PACE and WEAR_RUNS are design choices: seam does less on the last day (log wickets, pace only) and runs come a
+# little easier off every bowler (log runs, both econs), so a fourth-innings chase or rearguard is not a seamers' rout.
 WEAR_ALL = (-0.1, 0.03, 0.0, -0.04, 0.0)
 WEAR_SPIN = (-0.26, 0.04, 0.12, 0.2, 0.2)
 WEAR_GROUND = (0.0, 0.5, 1.0, 1.4, 1.6)
+WEAR_PACE = (0.0, 0.0, 0.0, 0.0, -0.15)
+WEAR_RUNS = (0.0, 0.0, 0.0, 0.0, 0.05)
 
 
 def _by_day(xs: tuple, day: int, days: int) -> float:
@@ -124,9 +130,12 @@ def wear_pitch(pitch: dict, day: int, days: int) -> dict:
     spin_wkt so nothing counts it again."""
     p = dict(pitch)
     a = _by_day(WEAR_ALL, day, days)
-    p["pace_wkt"] = p.get("pace_wkt", 1.0) * math.exp(a)
+    p["pace_wkt"] = p.get("pace_wkt", 1.0) * math.exp(a + _by_day(WEAR_PACE, day, days))
     p["spin_wkt"] = (p.get("spin_wkt", 1.0) * math.exp(a + _by_day(WEAR_SPIN, day, days))
                      * p.get("wear_spin", 1.0) ** _by_day(WEAR_GROUND, day, days))
+    r = math.exp(_by_day(WEAR_RUNS, day, days))
+    p["pace_econ"] = p.get("pace_econ", 1.0) * r
+    p["spin_econ"] = p.get("spin_econ", 1.0) * r
     p["wear_spin"] = 1.0
     return p
 

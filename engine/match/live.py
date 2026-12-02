@@ -380,8 +380,9 @@ class LiveMatch:
             if not self.restoring:
                 if self.pending_hub is None:
                     self.pending_hub = dict(kind="break", title=self.break_label)
-                else:
+                else:                                  # rain that ran into the break: play resumes after it
                     self.pending_hub["title"] += f" · {self.break_label}"
+                    self.pending_hub["kind"] = "break"
         self.last_session = sk
 
     def _after_ball(self, ev) -> None:

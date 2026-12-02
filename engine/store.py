@@ -64,7 +64,7 @@ def load_keepers() -> tuple[dict, dict]:
     return real, manual
 
 
-TIERS_VERSION = 4
+TIERS_VERSION = 5
 
 
 def apply_lifecycle_defaults(w: World) -> None:
@@ -470,7 +470,17 @@ def apply_shown(w: World) -> None:
 def load_world(path: Path) -> World:
     """Loads a save, migrating it to the current stats model if it was saved with an older one."""
     with gzip.open(path, "rb") as fh:
-        w = World.from_dict(json.loads(fh.read()))
+        return world_from_json(json.loads(fh.read()))
+
+
+def world_from_text(text: str) -> World:
+    """A world from an encoded save (encode_world), as load_world would make it: a copy of a world in memory."""
+    return world_from_json(json.loads(text))
+
+
+def world_from_json(obj: dict) -> World:
+    """A save's decoded JSON as a world, migrated and with the manual files applied (load_world)."""
+    w = World.from_dict(obj)
     from .migrate import migrate
     migrate(w, DATA / "seed" / "world_seed.json.gz")
     if w.cards and not w.match_log:            # saved before the match log existed: keep what the cards still hold

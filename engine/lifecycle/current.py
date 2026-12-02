@@ -15,8 +15,9 @@ Fitted numbers come from player_attributes/progression.py (lifecycle_seed "curre
            and the year each side) the level he is expected to reach in it, from his ability, what his other formats
            say of this one (xf_other: e.g. ODI ability from T20 tempo / defense and Test ability / defense, each
            format by the evidence behind it, Player.current[fmt]["n"]) and his top-level opportunities (matches in
-           internationals and franchise leagues, fading); in and after it, his mean season-end ability in the window
-           (his prime mark, Player.prime).
+           internationals and franchise leagues, fading), on top of his expected improvement by age, with a boost
+           for being picked at the top level (selection_boost); in and after it, his mean season-end ability in the
+           window (his prime mark, Player.prime).
   subsets  vs pace / vs spin / new ball: his ability in the format x a fitted factor (vs pace and vs spin by his
            country too) + his own departure on those balls (the state, L.is_dep), so they move with his batting;
            their prime is his batting prime with the same departure.
@@ -356,13 +357,23 @@ def drift(C: dict, p, fmt: str, a: str, age: float) -> float:
     return prof[_age_index(ea + 1)] - prof[_age_index(ea)]
 
 
+def selection_boost(C: dict, opp: float, sd: float) -> float:
+    """Potential for being picked at the top level over others (settings.json progression.selection_boost): sd pool
+    sds x log(1 + his top-level matches, fading) / log(1 + matches), at most sd pool sds."""
+    sb = C.get("selection_boost") or {}
+    if not sb.get("sd") or opp <= 0 or sd <= 0:
+        return 0.0
+    return sb["sd"] * sd * min(math.log1p(opp) / math.log1p(sb.get("matches", 40)), 1.0)
+
+
 def prime(C: dict, p, fmt: str, a: str, age: float, abil: float, other: float | None, opp: float,
-          mark: float | None, n: float) -> float:
+          mark: float | None, n: float, sd: float = 0.0) -> float:
     """His prime, one number read by age (player_attributes progression.prime_level):
-      - before his prime window: the level he is expected to reach in it, his ability moved along the age profile
-        and his departure from it by his ability, what his other formats say (other: xf_other) and top-level
-        opportunities; it is revised as
-        he plays, and his real prime may come out above or below it;
+      - before his prime window: the level he is expected to reach in it, his ability plus his expected improvement
+        (the age profile's gain to his peak, x growth_scale), the prime fit's departure from that by his ability,
+        what his other formats say (other: xf_other) and top-level opportunities (only the part above zero:
+        prime_fit_down of a negative one), and a boost for being picked at the top level (selection_boost, sd the
+        pool's spread); it is revised as he plays, and his real prime may come out above or below it;
       - through the window: blended into what he is there (his prime mark so far, else his ability now);
       - after: his prime mark (mark, over n seasons); without one, his ability moved back along the profile."""
     kd = kind(p, a)
@@ -371,7 +382,9 @@ def prime(C: dict, p, fmt: str, a: str, age: float, abil: float, other: float | 
         return abil
     ea = age - peak_shift(C, p)
     rel = ea - pk
-    proj = base = abil + prof[int(pk) - 17] - prof[_age_index(ea)]
+    gain = prof[int(pk) - 17] - prof[_age_index(ea)]
+    base = abil + gain
+    proj = base + (C.get("growth_scale", 1.0) - 1.0) * max(gain, 0.0)
     m = _by_kind(C["prime_fit"], fmt, a, kd)
     if m:
         rz = (abil - m["mu"]) / m["sd"]
@@ -379,7 +392,9 @@ def prime(C: dict, p, fmt: str, a: str, age: float, abil: float, other: float | 
         r_, d_ = rz - m["rz_mu"], (oz - rz) - m["d_mu"]
         op = math.log1p(max(opp, 0.0)) - m["lo_mu"]
         yrs = max(-1.0 - rel, 0.0)
-        proj += sum(b * v for b, v in zip(m["beta"], (r_, yrs * r_, d_, yrs * d_, op, yrs * op)))
+        dep = sum(b * v for b, v in zip(m["beta"], (r_, yrs * r_, d_, yrs * d_, op, yrs * op)))
+        proj += dep if dep > 0 else C.get("prime_fit_down", 1.0) * dep
+    proj += selection_boost(C, opp, sd)
     if n > 0 and mark is not None:
         obs = mark
     elif -1 <= rel < 2:
@@ -534,7 +549,7 @@ def numbers(C: dict, L, p, t: float) -> dict:
             else:
                 other = max((ab[g][a] for g in MAIN if g != f and a in ab[g]), default=None)
             row[a] = (x, form(C, f, cs, a, t, x, ab[f].get("defense", 0.0)),
-                      prime(C, p, f, a, age, x, other, opp, *_mark(p, f, a)) + upside(p, f, a))
+                      prime(C, p, f, a, age, x, other, opp, *_mark(p, f, a), sd=L._musd(a, f)[1]) + upside(p, f, a))
         for a, x in ab[f].items():       # a subset's potential: his batting prime, with his departure
             if L.is_dep(a):
                 fm = form(C, f, cs, a, t, x, ab[f].get("defense", 0.0))

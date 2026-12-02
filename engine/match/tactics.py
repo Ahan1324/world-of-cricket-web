@@ -71,11 +71,14 @@ PP_PATH = ("odi",)                           # the par path in the powerplay no 
 # (tools/flow_report.py) lose more powerplay wickets on bowling pitches and fewer on roads; read in the powerplay too, the
 # plan had sides keep wickets on a slow pitch and go hard on a road there, so the pitch decided the powerplay both ways.
 # Tests: a good attack is met by losing wickets more than by stopping scoring (real Test run rates hardly move with the
-# attack: about 3 an over against the best). Digging in against the bowler (MD_THREAT_DOWN) and to see off the new ball
-# (MD_NEW_BALL, which comes on to the bat: flow.NEW_R) is small, and away from saving the match or the day's last overs
-# the plan is at most MD_DIG_MAX (a level) below home; before, the three stacked to level 1-2 against a strong attack
-# with a new ball, 1.5-2 an over.
-MD_THREAT_DOWN, MD_NEW_BALL, MD_DIG_MAX = 0.1, 0.05, 0.13
+# attack: about 3 an over against the best). Digging in against the bowler (MD_THREAT_DOWN) is small; a batter not yet
+# in sees off the new ball (MD_NEW_BALL, fading over his first MD_NEW_BALL_IN balls: openers, not set batters at the
+# second new ball, which takes its wickets as in real Tests); away from saving the match or the day's last overs the plan
+# is at most MD_DIG_MAX (a level) below home. Before, the digs stacked to level 1-2 against a strong attack with a new
+# ball, 1.5-2 an over. Real Tests since 2016 against the engine (150-250 matches): first ten overs 3.12 / 2.95 an over,
+# openers average 32.9 / 34.3 at SR 51 / 54, innings of 30+ overs below 2.5 an over 9% / 14% (17% before).
+MD_THREAT_DOWN, MD_NEW_BALL, MD_DIG_MAX = 0.1, 0.25, 0.13
+MD_NEW_BALL_IN = 60.0
 NEW_BATTER = {True: 0.12, False: 0.05}       # limited / multi-day: a new batter plays himself in over his first balls (real
                                              # T20Is: out as often in his first 5 balls as later, so only a little below
                                              # home; his slow start is his confidence, flow.SETTLE_NEW; flow.played_in)
@@ -393,7 +396,8 @@ def _md_intent(st, striker, thr: float = 0.0) -> float:
         shut = True
     if st.recent_wkts(30) >= 2:
         x -= 0.05
-    x -= MD_NEW_BALL * (st.ball_h - F.h_profile("test")[1])         # see off the new ball, a little
+    x -= (MD_NEW_BALL * (st.ball_h - F.h_profile("test")[1])        # a batter not yet in sees off the new ball
+          * math.exp(-_faced(st, striker) / MD_NEW_BALL_IN))
     x -= MD_THREAT_DOWN * max(0.0, thr)
     if not save and st.wkts >= 7 and striker.pos < 7 and F.played_in(st.fmt, _faced(st, striker)) > 0.6:
         x += 0.15                                                   # the tail is in: the set batter takes it on

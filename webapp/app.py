@@ -39,7 +39,7 @@ from engine.store import name_matches  # noqa: E402
 from engine.dates import abs_day, abs_week, d_abs, day_of, season_of, w_abs, week_of  # noqa: E402
 from engine.lifecycle import model as LM  # noqa: E402
 from engine.paths import GAME  # noqa: E402  (the bundle's folder when packaged)
-from engine.store import encode_world, load_world, write_save  # noqa: E402
+from engine.store import encode_world, load_world, world_from_text, write_save  # noqa: E402
 from engine.match.live import LiveMatch  # noqa: E402
 from engine.match import shot as S  # noqa: E402
 from engine.match import data as MD, flow as MF  # noqa: E402
@@ -59,6 +59,7 @@ import team_preview as TP  # noqa: E402  (the start screen's team preview)
 import challenges as CHL  # noqa: E402  (daily challenges: catalogue, history)
 import challenge_board as BOARD  # noqa: E402  (web: global challenge stats and leaderboards)
 import support as SUP  # noqa: E402  (log file, bug reports, update notice)
+import ahead as AH  # noqa: E402  (days played ahead while the manager does nothing)
 from engine import challenge as ECH  # noqa: E402
 
 HERE = GAME / "webapp"
@@ -82,6 +83,11 @@ PRE: dict = {}                                    # the last game played, loaded
 
 
 # ── helpers ──────────────────────────────────────────────────────────────────
+# The game's worlds play other countries' domestic and franchise cricket on the quick match model
+# (engine/match/fast.py, engine/systems/matches.py fast_match); CRICKET_FAST_SIM=0 plays every match in full.
+FAST_SIM = os.environ.get("CRICKET_FAST_SIM", "1").strip().lower() not in ("0", "false", "no", "off")
+
+
 def W():
     w = STATE["world"]
     slot = STATE["slot"]
@@ -92,6 +98,8 @@ def W():
                 w = _load_slot(slot)
                 STATE["saved_date"] = dict(w.date.__dict__)
                 STATE["world"] = w
+    if w is not None and bool(w.meta.get("fast_sim")) != FAST_SIM:
+        w.meta["fast_sim"] = FAST_SIM
     return w
 
 
@@ -122,6 +130,7 @@ def preload(slot):
 def close_game():
     """Puts the game being played away: its pending save written, the day's games and any captain's match stopped
     (the match's log stays in its side file and the save, so it carries on when the slot is opened again)."""
+    AHEAD.reset()
     t = BG["thread"]
     if t is not None:
         t.join()
@@ -598,6 +607,7 @@ def _encode_save(w):
     so the next click does not wait for the compression and the disk."""
     sync_live(w)
     text = encode_world(w)
+    AHEAD.encoded(text, AHEAD.ver)
     STATE["saved_date"] = dict(w.date.__dict__)
     t = my_team(w)
     meta = dict(team=t and t.id, team_name=t and t.name, kind=t and t.kind, date=dict(w.date.__dict__), seed=w.seed)
@@ -707,6 +717,34 @@ def crashed(e):
 WEB_ROUTES = {"index", "static", "status", "challenges_list", "challenge_start", "live_get", "live_cmd", "live_pick",
               "live_aggr", "live_orders", "live_player", "live_balls", "live_h2h", "about", "bug_report", "update_check",
               "challenge_global", "challenge_name"}
+
+
+AHEAD_FREE = {"advance", "save_now", "static"}      # POSTs that leave the world as it is (or see to the copy themselves)
+
+
+def _changes_world() -> bool:
+    return request.method not in ("GET", "HEAD", "OPTIONS") and request.endpoint not in AHEAD_FREE
+
+
+@app.before_request
+def ahead_watch():
+    """Days played ahead (webapp/ahead.py) wait while the page is busy, and anything that may change the world
+    throws away a copy made before it (a run being handed over becomes the world first)."""
+    if WEB:
+        return None
+    AHEAD.request_started()
+    if _changes_world():
+        AHEAD.bump()
+    return None
+
+
+@app.teardown_request
+def ahead_done(_exc=None):
+    if WEB:
+        return
+    if _changes_world():
+        AHEAD.bump()
+    AHEAD.request_ended()
 
 
 @app.before_request
@@ -1333,8 +1371,9 @@ def live_view(w, f, lv: LiveMatch, since: int | None = None) -> dict:
             other = next(t for t in (f["home"], f["away"]) if t != cur["team_id"])
             lead = dict(team=cur["team"], runs=tot.get(cur["team_id"], 0) - tot.get(other, 0))
         days = dict(day=min(b // D + 1, s["clock"]["max"] // D), of=s["clock"]["max"] // D,
-                    session=("Morning", "Afternoon", "Evening")[(b % D) // S], overs_left_today=round((D - b % D) / 6, 1),
-                    overs_left=round((s["clock"]["max"] - b) / 6, 1), brk=s["break_label"], lead=lead,
+                    # whole overs: an over that ran past a session's or day's time leaves the rest a ball or two short
+                    session=("Morning", "Afternoon", "Evening")[(b % D) // S], overs_left_today=-(-(D - b % D) // 6),
+                    overs_left=max(0, -(-(s["clock"]["max"] - b) // 6)), brk=s["break_label"], lead=lead,
                     ball_age=round(s["ball_age"] / 6, 1), new_ball_due=s["new_ball_due"], newball_req=s["newball_req"],
                     declare_req=s["declare_req"], can_declare=s.get("can_declare", False), lost=round(s["clock"].get("lost", 0) / 6),
                     weather=WX.words(s["weather"]["days"][min(b // D, len(s["weather"]["days"]) - 1)]) if s.get("weather") else None)
@@ -2022,60 +2061,140 @@ def lineup_stats():
     return jsonify(players=out, comp=cn, opp=opp, family=STATS.FAMILY_NAME[fam])
 
 
+def advance_gate(w, play_today: bool = False):
+    """Why the clock cannot move today, as (code, message), or None. The page answers each code (409)."""
+    if MS.live_fixture(w) is not None:
+        return None, "Finish your captain's match first."
+    due = squad_due(w)
+    if due is not None:
+        return "squad_due", f"The selectors need your {FMT_NAME.get(due['format'])} squad for {due['comp_name']}."
+    if G.todays_matches(w, USER) and not play_today:
+        return "match_choice", "Match day: simulate the match or play it as captain."
+    room = LMK.live_room(w)
+    if room is not None:
+        return "market_room", f"The {comp_name(w, room['league'])} {room['kind']} is waiting for you."
+    me = my_team(w)
+    ret = LMK.retention_due(w, me.id) if me else None
+    if ret and not ret["submitted"] and ret["deadline"] is not None and \
+            abs_week(w.date.season, w.date.week) + (w.date.day == 7) >= ret["deadline"]:
+        return "retentions", f"Today is the {comp_name(w, ret['league'])} retention deadline: submit your retentions."
+    return None
+
+
+def play_day(w, xi: dict | None = None) -> dict:
+    """One day of the manager's game and the page's answer for it (reason "day": nothing needed him). Played on the
+    world by /api/advance with the lock held, and on a copy ahead of time by webapp/ahead.py."""
+    me = my_team(w)
+    t0 = time.time()
+    before = set(k for k, f in w.fixtures.items() if f["status"] == "played")
+    out = G.advance(w, USER, xi=xi or {}, until="day", orders=ORG.take_queued(w))
+    inbox(w, out["events"])
+    note_squads(w, out["events"])
+    played = [f for k, f in w.fixtures.items() if f["status"] == "played" and k not in before]
+    views = [fixture_view(w, f, me.id) for f in played]      # every result of the day, for the page's results feed
+    mine = [v for v in views if v["mine"]]
+    if my_team(w) is not me:                         # sacked: a new side, and the old side's orders lapse
+        me = my_team(w)
+        w.meta.pop("queued_orders", None)
+    org = w.orgs.get(me.id)
+    return dict(date=dict(w.date.__dict__), my_results=mine, played=views, matches=len(played), days=out["days"],
+                reason=out["reason"], seconds=round(time.time() - t0, 1), next=next_brief(w, me), inbox_n=inbox_n(w),
+                squad_due=squad_due(w), org=org_brief(w, org), retention=retention_brief(w, me),
+                room=(LMK.live_room(w) or {}).get("id"), pending=len(ORG.pending_list(w)), trades=ORG.trade_brief(w, me))
+
+
 @app.route("/api/advance", methods=["POST"])
 def advance():
     """
     Plays ONE day per call, so the page can show each day pass. body: {"until": "stop" | "day"}.
     reason "running" = nothing needed the manager today: the page calls again (until "stop").
-    The XI comes from the manager's saved lineup (autosaved as he edits it).
+    The XI comes from the manager's saved lineup (autosaved as he edits it). A run to the next stop takes its days
+    from those played ahead while the manager was idle (webapp/ahead.py) when there are any ("ahead": true).
     """
     body = request.get_json(force=True) or {}
     until = "day" if body.get("until") == "day" else "stop"
-    with LOCK:
-        w = W()
-        me = my_team(w)
-        if MS.live_fixture(w) is not None:
-            return jsonify(error="Finish your captain's match first."), 409
-        if BG["thread"] is not None and BG["thread"].is_alive():
-            return jsonify(error="The day's other games are still being played."), 409
-        due = squad_due(w)
-        if due is not None:
-            return jsonify(error=f"The selectors need your {FMT_NAME.get(due['format'])} squad for {due['comp_name']}.",
-                           code="squad_due", format=due["format"]), 409
-        if G.todays_matches(w, USER) and not body.get("play_today"):
-            return jsonify(error="Match day: simulate the match or play it as captain.", code="match_choice"), 409
-        room = LMK.live_room(w)
-        if room is not None:
-            return jsonify(error=f"The {comp_name(w, room['league'])} {room['kind']} is waiting for you.", code="market_room"), 409
-        ret = LMK.retention_due(w, me.id)
-        if ret and not ret["submitted"] and ret["deadline"] is not None and                 abs_week(w.date.season, w.date.week) + (w.date.day == 7) >= ret["deadline"]:
-            return jsonify(error=f"Today is the {comp_name(w, ret['league'])} retention deadline: submit your retentions.",
-                           code="retentions"), 409
-        xi = {fid: {me.id: ids} for fid, ids in (body.get("xi") or {}).items()}
-        t0 = time.time()
-        before = set(k for k, f in w.fixtures.items() if f["status"] == "played")
-        out = G.advance(w, USER, xi=xi, until="day", orders=ORG.take_queued(w))
-        inbox(w, out["events"])
-        note_squads(w, out["events"])
-        reason = "running" if out["reason"] == "day" and until == "stop" else out["reason"]
-        played = [f for k, f in w.fixtures.items() if f["status"] == "played" and k not in before]
-        views = [fixture_view(w, f, me.id) for f in played]      # every result of the day, for the page's results feed
-        mine = [v for v in views if v["mine"]]
-        if my_team(w) is not me:                         # sacked: a new side, and the old side's orders lapse
+    play_today = bool(body.get("play_today"))
+    day = None
+    if until == "stop" and not play_today and not body.get("xi"):
+        day = AHEAD.serve()
+    if day is None:
+        AHEAD.stop()
+        with LOCK:
+            w = W()
+            if BG["thread"] is not None and BG["thread"].is_alive():
+                return jsonify(error="The day's other games are still being played."), 409
+            gate = advance_gate(w, play_today)
+            if gate is not None:
+                code, msg = gate
+                return (jsonify(error=msg, code=code) if code else jsonify(error=msg)), 409
             me = my_team(w)
-            w.meta.pop("queued_orders", None)
+            xi = {fid: {me.id: ids} for fid, ids in (body.get("xi") or {}).items()}
+            day = play_day(w, xi)
+        AHEAD.bump()
+        save_soon(SAVE_IDLE)                             # written once the manager stops clicking (each click puts it off)
+    else:
+        day = dict(day, ahead=True)
+    if day["reason"] == "day" and until == "stop":
+        day["reason"] = "running"
+    return jsonify(day)
 
-    save_soon(SAVE_IDLE)                                 # written once the manager stops clicking (each click puts it off)
-    org = w.orgs.get(me.id)
-    return jsonify(date=w.date.__dict__, my_results=mine, played=views, matches=len(played), days=out["days"], reason=reason,
-                   seconds=round(time.time() - t0, 1), next=next_brief(w, me), inbox_n=inbox_n(w), squad_due=squad_due(w),
-                   org=org_brief(w, org), retention=retention_brief(w, me),
-                   room=(LMK.live_room(w) or {}).get("id"), pending=len(ORG.pending_list(w)), trades=ORG.trade_brief(w, me))
+
+class _AheadHooks:
+    """The app's side of webapp/ahead.py."""
+
+    @staticmethod
+    def snapshot(ver, text):
+        with LOCK:
+            w = STATE["world"]
+            if w is None or WEB or AHEAD.ver != ver or STATE["slot"] is None or my_team(w) is None:
+                return None
+            if (BG["thread"] is not None and BG["thread"].is_alive()) or LIVE or advance_gate(w) is not None:
+                return None
+            if text is None:
+                text = encode_world(w)
+            return text, STATE["slot"], dict(w.date.__dict__)
+
+    @staticmethod
+    def decode(text):
+        return world_from_text(text)
+
+    @staticmethod
+    def gate(w):
+        return advance_gate(w)
+
+    @staticmethod
+    def day(w):
+        return play_day(w)
+
+    @staticmethod
+    def commit(w):
+        with LOCK:
+            STATE["world"] = w
+            _forget_world_caches()
+        save_soon(SAVE_IDLE)
+
+    @staticmethod
+    def forget(w):
+        _forget_world_caches()
+
+
+def _forget_world_caches():
+    """Caches keyed by a world's id: a world that is let go may lend its id to the next one."""
+    from engine import rankings as _RK
+    from engine.market import trades as _TRD
+    _RK._CACHE.clear()
+    _TRD._CACHE.clear()
+    _TRD._EDS.clear()
+    _BRIEF.update(key=None, rows={})
+
+
+AHEAD = AH.Ahead(_AheadHooks)
 
 
 @app.route("/api/save", methods=["POST"])
 def save_now():
-    """After the manager stops a run mid-way."""
+    """After the manager stops a run mid-way (a run played ahead ends where its copy got to)."""
+    AHEAD.end_replay()
     if W() is not None:
         save_soon(SAVE_IDLE)
     return jsonify(ok=True)
@@ -2817,6 +2936,7 @@ def main(port: int | None = None, on_ready=None):
         elif slot:                                     # the last game played, so Continue is quick
             preload(slot)
         threading.Thread(target=LM.load, daemon=True).start()   # the ratings model too
+        AHEAD.start()                                  # days played ahead while the manager is idle
     port = port or int(os.environ.get("PORT", 8070))
     url = f"http://127.0.0.1:{port}"
     print(f"Cricket manager on {url}", flush=True)

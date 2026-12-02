@@ -25,8 +25,8 @@ under way are with the national side; players at a franchise league are not avai
 XI (AI): with bowler tiers (engine/bowler_tiers.py, data/rules/selection.json) the XI follows a composition shape
 (its front-line bowlers exactly, so no extra one comes in as a batter): limited overs four or five front-line bowlers
 and six options (or batting to eight with three front-line and two
-secondary); Tests five front-line bowlers, or four and a secondary bowler (or part-timers, or three front-line and two
-secondary). The front-line attack has at least two quicks (Tests three, two on a turner) and the spinners the pitch
+secondary); Tests four front-line bowlers and a secondary bowler (or a part-timer, or three front-line and two
+secondary), a fifth front-line bowler only as a batter who wins his place on batting alone. The front-line attack has at least two quicks (Tests three, two on a turner) and the spinners the pitch
 wants, never more than it allows (a spinner beyond that only if he bats). The league's overseas limit is kept while
 filling (pick_xi_tiered); its batting places go by position, two openers first, then 3, 4,
 ... Without tiers: 5 frontline bowlers (at least 3 quicks in Tests, 2 in white-ball cricket, and a frontline spinner
@@ -695,8 +695,9 @@ def pick_xi_tiered(world, players, f: str, pitch: dict | None = None, overseas: 
     """
     The XI by the composition shapes in data/rules/selection.json. Limited overs: four front-line bowlers, a
     secondary bowler and one more option; five front-line and one more; batting to eight with three front-line, two
-    secondary and two more options; four front-line and two part-timers. Tests: five front-line bowlers; four and a
-    secondary bowler; four and part-timers; three front-line and two secondary. Each shape is filled in order: the
+    secondary and two more options; four front-line and two part-timers. Tests: four front-line and a secondary
+    bowler; four and a part-timer; three front-line and two secondary (no fifth front-line bowler for his bowling: one
+    plays only if his batting alone wins a top-seven place). Each shape is filled in order: the
     keeper; the front-line attack (the spinners the pitch wants, the minimum of quicks, then the best in these
     conditions, never more spinners than the pitch allows); secondary bowlers who also bat best; the batting places
     by position (slots 1-2 the two best openers, then 3, 4, ... by slot_rating; anyone may fill any position, and
@@ -735,11 +736,12 @@ def pick_xi_tiered(world, players, f: str, pitch: dict | None = None, overseas: 
         def nf(typ=None):
             return sum(1 for q in xi if tiers[q.id] == "front" and (typ is None or q.bowl_type == typ))
 
-        def ok(p, strict=True):
+        def ok(p, strict=True, batter=False):
             if local is not None and p.nationality != local and sum(1 for q in xi if q.nationality != local) >= cap:
                 return False
             if strict and tiers[p.id] == "front" and nf() >= n_front:     # the shape's attack is full
-                return False
+                if not (test and batter):                 # Tests: unless his batting alone wins a top-order place
+                    return False
             if tiers[p.id] != "front" or p.bowl_type != "spin":
                 return True
             ns = nf("spin")
@@ -804,7 +806,7 @@ def pick_xi_tiered(world, players, f: str, pitch: dict | None = None, overseas: 
                 cands = sorted((p for p in players if p not in xi), key=lambda p: (-at(p, pos), p.id))
             else:
                 cands = [p for p in by_bat if p not in xi]
-            cands = [p for p in cands if ok(p)] or [p for p in cands if ok(p, strict=False)]
+            cands = [p for p in cands if ok(p, batter=pos is not None)] or [p for p in cands if ok(p, strict=False)]
             if not cands:
                 break
             xi.append(cands[0])

@@ -258,6 +258,32 @@ def impact_bench(world, f: dict, xis: dict, busy: dict, commit: dict, ed) -> dic
     return out
 
 
+def watched_countries(world) -> set:
+    """The countries whose domestic and franchise cricket is played on the full model: each manager's own (his
+    side's home country and its board's)."""
+    from ..org.common import home_country, team_board
+    out = set()
+    for t in world.teams.values():
+        if t.manager != "ai":
+            out.add(home_country(world, t.id))
+            b = team_board(world, t.id)
+            if b in world.teams:
+                out.add(world.teams[b].name)
+    out.discard(None)
+    return out
+
+
+def fast_match(world, f: dict, watched: set | None = None) -> bool:
+    """A match nobody watches, played on the quick model (engine/match/fast.py): only in a world that asks for it
+    (meta "fast_sim", the game's own worlds), and then domestic and franchise cricket outside every manager's country
+    without a manager's side. Internationals and the managers' own countries are always played in full."""
+    if not world.meta.get("fast_sim") or f["source"]["kind"] not in ("domestic", "league"):
+        return False
+    if any(world.teams[t].manager != "ai" for t in (f["home"], f["away"]) if t in world.teams):
+        return False
+    return f.get("country") not in (watched if watched is not None else watched_countries(world))
+
+
 def weather_for(world, f: dict) -> dict:
     """The fixture's weather (engine/weather.py): the same whenever it is asked for, so the forecast before the
     match is what the match plays in."""
@@ -276,7 +302,7 @@ def play_fixture(world, f: dict, xis: dict, L, center, rec: dict, tac=None, cont
     return finish_fixture(f, job, res, draws, bench)
 
 
-def setup_fixture(world, f: dict, xis: dict, L, center, tac=None, bench=None) -> tuple:
+def setup_fixture(world, f: dict, xis: dict, L, center, tac=None, bench=None, watched: set | None = None) -> tuple:
     """Everything a fixture's match needs from the world, set up: the job (engine/match/pool.py play: its random
     stream, rules, sides as SimPlayers, pitch, weather, tactics, Impact Player substitutes), the skill values drawn
     for each player, and each side's substitutes. -> (job, draws, bench)"""
@@ -324,7 +350,7 @@ def setup_fixture(world, f: dict, xis: dict, L, center, tac=None, bench=None) ->
                for side in [s for _, s in sides] + list(subs.values()) for sp in side}
         impact = {t: (s, val) for t, s in subs.items()}
     job = dict(rng=rng, rules=rules, home=sides[0], away=sides[1], pitch=pitch, tactics=tac, weather=wx,
-               wx_key=f"{world.seed}|weather|{f['id']}", impact=impact, log=False)
+               wx_key=f"{world.seed}|weather|{f['id']}", impact=impact, log=False, fast=fast_match(world, f, watched))
     return job, draws, bench
 
 
@@ -441,6 +467,7 @@ def play_due(world, d, events: list, skip_live: bool = True) -> tuple:
     L, center = LM.load(), match_model()["center_log"]
     user_xi = world.meta.setdefault("pending_xi", {})
     parallel = len(games) > 1
+    watched = watched_countries(world) if world.meta.get("fast_sim") else set()
     pending: list = []
     played = 0
 
@@ -489,7 +516,7 @@ def play_due(world, d, events: list, skip_live: bool = True) -> tuple:
         _note_managed_xi(world, f, xis)
         tac = world.meta.get("pending_tactics", {}).pop(f["id"], None)
         bench = impact_bench(world, f, xis, busy, commit, ed)
-        job, draws, bench = setup_fixture(world, f, xis, L, center, tac, bench)
+        job, draws, bench = setup_fixture(world, f, xis, L, center, tac, bench, watched)
         job["log"] = any(world.teams[t].manager != "ai" for t in (f["home"], f["away"]))
         if pending and pending[-1][3] is None:                   # the one before goes to a worker
             g = pending[-1]

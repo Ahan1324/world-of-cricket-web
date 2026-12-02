@@ -166,6 +166,12 @@
   "peak_shift_sd": 1.0,
   "idle_growth": 0.5,
   "decline_share": 0.5,
+  "growth_scale": 1.0,
+  "prime_fit_down": 0.0,
+  "selection_boost": {
+   "sd": 0.4,
+   "matches": 40
+  },
   "aging": {
    "off_day_size": 1.0,
    "off_day_max": 0.5,
@@ -180,11 +186,28 @@
    "shape": 2.0
   }
  },
- "_progression": "ability / form / prime (engine/lifecycle/current.py, season.py absorb). peak_shift_sd: the spread, in years, of a player's own peak age around his kind's (the data give the average peak, not how far players differ from it). idle_growth: the share of a young player's expected yearly gain he still makes in a format he is not playing (the data cannot separate playing from being picked). decline_share: the share of the age profile's fall from the peak that is real decline (the profile is survivor-corrected and counts those who dropped out); 0.5 matches real veterans' year-on-year moves (tools/progression_report.py, 'year on year, older'). aging (current.playing_level): past his peak a player's good days stay at his level then and that fall comes as off days, off_day_size of the pool's spread lower (1.0: real T20 batters at 36+ have poor days 30.5% -> 33.4% and brilliant days 15.8% -> 14.1% of their 26-31 rates; this gives 33.2% and 14.5%), at most off_day_max of his matches; decline_spread: each player's own multiple of it is uniform on 1 +- this (some hardly decline, some twice the average). onset_age by kind (all = batting), onset_sd: when a player's game starts to go, his own normal draw; from then his level falls to the one rated 0.5 ** ((years / half_years) ** shape) of his rating then: slow at first, half three years on, and on down (about 0.93, 0.73, 0.5, 0.29, 0.15 a year apart). Real top-level careers that ended before 2024 ended at a median 33-35 (90% by 36-37; pace earliest, batters latest) with their last seasons only about 10% below their prime: players are dropped before they fall far, so the fall itself cannot be measured; the owner's call is batters at about half by 39-40, still falling after.",
- "shock": {
-  "rate": 1.0
+ "_progression": "ability / form / prime (engine/lifecycle/current.py, season.py absorb). peak_shift_sd: the spread, in years, of a player's own peak age around his kind's (the data give the average peak, not how far players differ from it). idle_growth: the share of a young player's expected yearly gain he still makes in a format he is not playing (the data cannot separate playing from being picked). decline_share: the share of the age profile's fall from the peak that is real decline (the profile is survivor-corrected and counts those who dropped out); 0.5 matches real veterans' year-on-year moves (tools/progression_report.py, 'year on year, older'). aging (current.playing_level): past his peak a player's good days stay at his level then and that fall comes as off days, off_day_size of the pool's spread lower (1.0: real T20 batters at 36+ have poor days 30.5% -> 33.4% and brilliant days 15.8% -> 14.1% of their 26-31 rates; this gives 33.2% and 14.5%), at most off_day_max of his matches; decline_spread: each player's own multiple of it is uniform on 1 +- this (some hardly decline, some twice the average). onset_age by kind (all = batting), onset_sd: when a player's game starts to go, his own normal draw; from then his level falls to the one rated 0.5 ** ((years / half_years) ** shape) of his rating then: slow at first, half three years on, and on down (about 0.93, 0.73, 0.5, 0.29, 0.15 a year apart). Real top-level careers that ended before 2024 ended at a median 33-35 (90% by 36-37; pace earliest, batters latest) with their last seasons only about 10% below their prime: players are dropped before they fall far, so the fall itself cannot be measured; the owner's call is batters at about half by 39-40, still falling after. Potential before the prime window (current.prime; the owner's design, 2026-11-30): his ability + his expected improvement (the age profile's gain from his age to his peak, x growth_scale) + the prime fit's departure where it is above zero (prime_fit_down: the share of a negative one kept; 0, because the negative departures were a learned ceiling on players at lower levels) + selection_boost: sd pool sds x log(1 + top-level matches) / log(1 + matches), at most sd, for being picked in internationals and franchise leagues over others (fading as the prime fit's opportunities do), blended out through the prime window as the forecast is.",
+ "specialist_floor": {
+  "rating": 35,
+  "knee": 50,
+  "batter": {
+   "fc_innings": 10,
+   "fc_runs_per_innings": 22,
+   "odi": {"outs": 6, "balls": 300, "average": 22, "avg_x_sr": 17},
+   "t20": {"outs": 6, "balls": 200, "average": 16, "avg_x_sr": 22}
+  }
  },
- "_shock": "Evidence below the top level that looks too good to be true (a design choice, the owner's; engine/lifecycle/season.shock, player_attributes/progression.shock_factor for the start world). A season's evidence in a format that puts him d pool sds above both the pool's average and his own estimate counts as exp(-rate x (1 - level) x d) of itself, level the evidence-weighted level of those matches (levels: international 1, IPL 0.82, franchise 0.65; a domestic game its own, e.g. Bangladesh 0.36): at rate 1 a Bangladesh domestic season two sds above average counts as a quarter of itself, three sds as a seventh. International evidence is never discounted. What it holds back is upside on his shown potential (see potential).",
+ "_specialist_floor": "Specialists' ratings at the start (pipeline/export_lifecycle.specialist_floor; the owner's design, 2026-11-30): a skill a player does for a living runs from about rating to 100. A batter's batting skills (Ability, Defense, Tempo, Power, Rotation, every format) and a front-line bowler's Attack and Control (in each format he is front-line in, or has no tier in but is front-line elsewhere; data/seed/bowler_tiers.json, then data/manual/bowler_tiers.csv) below knee are scaled into rating..knee on the 1-99 scale (r -> rating + (knee - rating) r / knee), so order is kept and nothing at knee or above moves. His prime mark moves the same way. A batter: in first-class cricket fc_innings or more with fc_runs_per_innings or more, or in ODI / List A or T20 at least outs dismissals and balls faced with that average and average x SR / 100 (ODI 22 at SR 77, T20 16 at SR 138 or 22 at SR 100). Everyone else keeps his number, so a bowler's batting and a batter's bowling can still read low.",
+ "tail_stretch": {
+  "knee": 50,
+  "stretch": 1.0,
+  "skills": {"test": ["ability", "defense"]}
+ },
+ "_tail_stretch": "Tail-enders' Test batting at the start (pipeline/export_lifecycle.stretch_tail; asked for by the owner, 2026-11-30): a bowler (pace / spin) who is not a batter by his real record (specialist_floor's batter test) has a batting mark resting on a few balls a match, which the ratings model holds near the pool, so in the game Nos. 9-11 averaged about 20 / 19 / 14 against real Tests' 15 / 12 / 8 (tools/test_report.py, position section). Each listed skill and format below rating knee is moved down on the z scale: z -> z_knee + (1 + stretch) (z - z_knee), his prime mark too. Defense decides how long he lasts, so it carries the fix; Ability moves with it so the shown rating says the same. Tempo is left alone (the tail's strike rates already match real ones).",
+ "shock": {
+  "rate": 0.3
+ },
+ "_shock": "Evidence below the top level that looks too good to be true (a design choice, the owner's; engine/lifecycle/season.shock, player_attributes/progression.shock_factor for the start world). A season's evidence in a format that puts him d pool sds above both the pool's average and his own estimate counts as exp(-rate x (1 - level) x d) of itself, level the evidence-weighted level of those matches (levels: international 1, IPL 0.82, franchise 0.65; a domestic game its own, e.g. Bangladesh 0.36): at rate 0.3 a Bangladesh domestic season two sds above average counts as 0.68 of itself, three sds as 0.56 (at the old rate 1: a quarter and a seventh, a hard ceiling on players not picked at the top level; the owner asked for a soft discount and a boost for being picked instead, 2026-11-30: progression.selection_boost). International evidence is never discounted. What it holds back is upside on his shown potential (see potential).",
  "potential": {
   "spread": 1.0,
   "fade": 0.5,
